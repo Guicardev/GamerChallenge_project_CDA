@@ -118,15 +118,15 @@ Base de données relationnel :
 
 Tâche Description Responsable (à définir)
 
-- [] 📋 Créer un repo GitHub (mono-repo ou deux repos séparés front/back)
+- [x] 📋 Créer un repo GitHub (mono-repo ou deux repos séparés front/back)
 
-- [] Créer le Github Project Dev
+- [x] Créer le Github Project Dev
 
-- [] 📌 Définir les rôles de l'équipe PO, Scrum Master, Devs, Référent Git, etc. Tous
+- [] 📌 Définir les rôles de l'équipe PO, équipe Front / équipe Back
 
-- [] 🧱 Choix de la stack technique Front (React/Next), Back (Node/Express), BDD, outils, etc. Tous
+- [x] 🧱 Choix de la stack technique Front (React/Next), Back (Node/Express), BDD, outils, etc. Tous
 
-- [] 🧭 Organisation des outils Trello/Notion/Jira + Discord + GitHub Projects Scrum Master
+- [x] 🧭 Organisation des outils Trello/Notion/Jira + Discord + GitHub Projects Scrum Master
 
 - [] 🗂️ Structure de base du projet Arborescence des dossiers front & back + README initiaux Devs
 
