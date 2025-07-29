@@ -112,6 +112,12 @@ Base de données relationnel :
 - Tester les entrées utilisateurs (fuzzing, dirbuster).
 - Former les développeurs a la sécurité (DevSecOps) et les autres aussi.
 
+## Securité 
+
+- Vérification des informations entrées pour les challenges, vidéos
+- vérification de connexion sécurisé 
+- Droit d'accès de chaque rôles 
+
 ### Todo list :
 
 ✅ TO-DO LIST Sprint 0
