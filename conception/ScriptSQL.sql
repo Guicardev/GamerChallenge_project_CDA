@@ -2,7 +2,48 @@
 
 
 /* TODO Script brut , a verifier avant lancement */ 
+/*
+BEGIN;
 
+CREATE TABLE visitor (
+    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "email" TEXT UNIQUE NOT NULL,
+    "password" TEXT NOT NULL CHECK ("password" ~ '^.{8,}$'),
+    "name" TEXT NOT NULL, 
+    "address" TEXT NOT NULL,
+    "zip_code" TEXT NOT NULL CHECK ("zip_code" ~ '^\d{5}$'),
+    "city" TEXT NOT NULL 
+);
+
+CREATE INDEX idx_visitor_email ON visitor(email);
+
+CREATE TABLE product (
+    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "label" TEXT NOT NULL,
+    "price" FLOAT NOT NULL CHECK ("price" > 0),
+    "price_with_taxes" FLOAT NOT NULL CHECK ("price_with_taxes" > "price")
+);
+
+CREATE TABLE invoice (
+    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "issued_at" TIMESTAMPTZ NOT NULL,
+    "paid_at" TIMESTAMPTZ NULL,
+    "visitor_id" INT REFERENCES visitor(id)
+);
+
+CREATE INDEX idx_invoice_visitor_id ON invoice(visitor_id);
+CREATE INDEX idx_invoice_issued_at ON invoice(issued_at);
+CREATE INDEX idx_invoice_paid_at ON invoice(paid_at);
+
+CREATE TABLE invoice_line (
+    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "quantity" INT NOT NULL,
+    "invoice_id" INT REFERENCES invoice(id),
+    "product_id" INT REFERENCES product(id)
+);
+
+COMMIT;
+*/
 
 CREATE TABLE role(
    id_role INT,
