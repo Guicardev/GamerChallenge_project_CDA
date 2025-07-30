@@ -1,48 +1,67 @@
-@startuml 
+@startuml Usescase
 left to right direction
 actor User as  U
 actor Member as M
 actor Moderateur as Mo
 actor Admin as A
 
-    rectangle "Connexion" {
+    package "Connexion" {
         usecase "Se connecter" as L1
         usecase "S'inscrire" as L2
         usecase " se deconnecter " as L3
     }
 
-package MemberActions {
-
-    rectangle "Challenges" {
+    package "Challenges" as C {
         usecase "Voir les challenges" as C1
         usecase "soumettre un challenge" as C2
     }
 
-    rectangle "Jeux" {
+    package "Jeux" as J{
         usecase "Voir les jeux" as J1
-
     }
 
-    rectangle "Profil"{
+    package "Profil" as P {
         usecase "Mes infos" as P1
         usecase "Mes Challenges" as P2
         usecase "Mes Soumissions" as P3
     }
-}
 
-package "Moderation"{
+    package "Moderation" as MOD{
+        usecase "Voir les Signalements" as M1
+        usecase "traiter les signalements" as M3
+        usecase "Restreindre Membre" as M2
+        usecase "valider un challenge" as MC3
+        usecase "retirer un Challenge" as MC4
+        usecase "retirer un jeu" as MJ3
+        usecase "Ajouter un jeu " as MJ2
+    } 
 
-}
-
-package "administration" {
-
-}
-
+    package "administration" as ADM{        
+        usecase "Gestion Roles" as A4
+        usecase "Statistique" as A5
+        usecase "Gestion Site" as A6
+    } 
 
 U --> L1
 U --> L2
 
+L1 --> M
 
+L2 --> M
+L2 --> Mo
+L2 --> A
+
+M --> P 
+M --> C
+M --> J 
+
+Mo --> MOD
+
+A --> MOD
+A --> ADM
+
+M --> Mo
+M --> A
 @enduml
 
 
