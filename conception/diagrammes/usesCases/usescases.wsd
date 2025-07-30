@@ -1,0 +1,48 @@
+@startuml 
+left to right direction
+actor User as  U
+actor Member as M
+actor Moderateur as Mo
+actor Admin as A
+
+    rectangle "Connexion" {
+        usecase "Se connecter" as L1
+        usecase "S'inscrire" as L2
+        usecase " se deconnecter " as L3
+    }
+
+package MemberActions {
+
+    rectangle "Challenges" {
+        usecase "Voir les challenges" as C1
+        usecase "soumettre un challenge" as C2
+    }
+
+    rectangle "Jeux" {
+        usecase "Voir les jeux" as J1
+
+    }
+
+    rectangle "Profil"{
+        usecase "Mes infos" as P1
+        usecase "Mes Challenges" as P2
+        usecase "Mes Soumissions" as P3
+    }
+}
+
+package "Moderation"{
+
+}
+
+package "administration" {
+
+}
+
+
+U --> L1
+U --> L2
+
+
+@enduml
+
+

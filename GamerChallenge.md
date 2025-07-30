@@ -13,13 +13,13 @@
 
 ### Besoins Fonctionnels (Minimum Viable Product - MVP)
 
-- **Page d'accueil** : présentation de GamerChallenges, des défis en cours et populaires.
-- **Système d'inscription et de connexion** : gestion des utilisateurs.
-- **Proposition de challenge** : les utilisateurs peuvent soumettre des défis à réaliser.
-- **Page de détail d'un challenge** : description, règles et vidéos des participations
-- **Votations** : possibilité de voter pour les défis proposés et les meilleures participations.
-- **Soumission de participations** : les utilisateurs peuvent envoyer leurs vidéos pour prouver la réalisation des challenges.
-- **Tableau des leaders** : affichage des utilisateurs ayant réalisé le plus de défis et obtenu le plus de votes.
+- [] **Page d'accueil** : présentation de GamerChallenges, des défis en cours et populaires.
+- [] **Système d'inscription et de connexion** : gestion des utilisateurs.
+- [] **Proposition de challenge** : les utilisateurs peuvent soumettre des défis à réaliser.
+- [] **Page de détail d'un challenge** : description, règles et vidéos des participations
+- [] **Votations** : possibilité de voter pour les défis proposés et les meilleures participations.
+- [] **Soumission de participations** : les utilisateurs peuvent envoyer leurs vidéos pour prouver la réalisation des challenges.
+- [] **Tableau des leaders** : affichage des utilisateurs ayant réalisé le plus de défis et obtenu le plus de votes.
 
 ### Propositions d’évolutions possibles
 
