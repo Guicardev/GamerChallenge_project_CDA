@@ -2,8 +2,7 @@ sp0-suivi-conception.md
 TemplateReadme.md
 planquoti.md
 pointHebdo.md
-#ignore tout
-conception/ERD/*
-#sauf ceux la
-!conception\ERD\ERD.png
-!conception\ERD\ERD.puml
+conception\ERD\erd_backup.mermaid
+conception\ERD\erd-uml.wsd
+conception\ERD\erd.mermaid
+conception\ERD\erdtest.png
