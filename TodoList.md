@@ -136,10 +136,10 @@ Tâche Description Responsable (à définir)
 
 - [] 🗂️ Structure de base du projet Arborescence des dossiers front & back + README initiaux Devs
 
-- [] 🧪 Environnement local Docker ou simple npm run dev pour lancer le projet Dev
+- [] 🧪 Environnement local Docker
 
-- [] 🧠 Backlog MVP Rédiger 5 à 10 user stories pour le premier sprint PO
+- [x] 🧠 Backlog MVP Rédiger 5 à 10 user stories pour le premier sprint PO
 
-- [] 🔐 Charte de projet Petites règles internes : conventions Git, branches, commit msg Tous
+- [x] 🔐 Charte de projet Petites règles internes : conventions Git, branches, commit msg Tous
 
 - [] ⚖️ Mentions légales (brouillon) Page RGPD, conditions d’utilisation à ajouter plus tard
