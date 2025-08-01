@@ -1,0 +1,92 @@
+@startuml
+!theme plain
+title Création d'un challenge par un utilisateur connecté
+
+actor Utilisateur as U
+participant "Interface Web" as IHM
+participant "Service Auth" as Auth
+participant "Contrôleur Challenge" as CC
+participant "Contrôleur Games" as GC
+participant "Contrôleur Status" as SC
+participant "Base de données" as DB
+
+
+note across : Création d'un challenge par un utilisateur connecté
+
+U -> IHM : Clic sur "Créer un challenge"
+
+IHM -> Auth : Vérifier session utilisateur
+Auth --> IHM : Session valide (id_user)
+
+IHM -> GC : Récupérer liste des jeux
+activate GC
+GC -> DB : SELECT * FROM Games
+DB --> GC : Liste des jeux
+GC --> IHM : Jeux disponibles
+deactivate GC
+
+IHM -> SC : Récupérer statuts disponibles
+activate SC
+SC -> DB : SELECT * FROM Status WHERE name='ouvert'
+DB --> SC : Statut par défaut
+SC --> IHM : Statut initial
+deactivate SC
+
+IHM --> U : Afficher formulaire de création
+
+U -> IHM : Saisir données du challenge
+note right of U
+  Nom, description, règles,
+  dates, jeu sélectionné
+end note
+
+IHM -> IHM : Validation côté client
+note over IHM
+  Vérifier champs obligatoires,
+  dates cohérentes
+end note
+
+IHM -> CC : Créer challenge (données)
+activate CC
+
+CC -> CC : Validation métier
+note over CC
+  Vérifier dates
+  (ouverture < fermeture)
+end note
+
+CC -> DB : BEGIN TRANSACTION
+activate DB
+
+CC -> DB : INSERT INTO Challenge
+note right of DB
+  (name, description, rules_games,
+  date_create, date_open, date_finish,
+  id_status, id_games)
+end note
+DB --> CC : id_challenge généré
+
+CC -> DB : INSERT INTO Créer
+note right of DB
+  (id_user, id_challenge)
+end note
+DB --> CC : Relation créée
+
+CC -> DB : COMMIT TRANSACTION
+DB --> CC : Transaction validée
+deactivate DB
+
+CC --> IHM : Challenge créé avec succès
+deactivate CC
+
+IHM --> U : Afficher message de confirmation
+note over U
+  "Challenge créé avec succès !
+  En attente de validation modérateur
+  ID: #123"
+end note
+
+IHM -> IHM : Redirection vers page du challenge
+IHM --> U : Afficher le nouveau challenge
+
+@enduml

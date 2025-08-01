@@ -42,7 +42,7 @@ CREATE TABLE invoice_line (
 COMMIT;
 */
 
-DROP TABLE IF EXISTS 
+DROP TABLE IF EXISTS "role", "users", "status", "games", "categories", "platform", "challenge", "participation";
 
 CREATE TABLE role(
    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -78,7 +78,7 @@ CREATE TABLE categories(
    "name" VARCHAR(50) NOT NULL,
 );
 
-CREATE TABLE plateform(
+CREATE TABLE platform(
    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
    "name" VARCHAR(50) NOT NULL,
 );
@@ -102,13 +102,13 @@ CREATE TABLE participation(
    "temps_realise" TIME NOT NULL,
    "vidéo STRING" NOT NULL,
    "id_challenge" INT NOT NULL REFERENCES challenge(id),
-   "id_users" INT NOT NULL REFERENCES users(id),
+   "id_user" INT NOT NULL REFERENCES users(id),
 );
 
 CREATE TABLE Créer(
-   "id_users" INT NOT NULL REFERENCES users(id),
+   "id_user" INT NOT NULL REFERENCES users(id),
    "id_challenge" INT NOT NULL REFERENCES challenge(id),
-   PRIMARY KEY("id_users", "id_challenge"),
+   PRIMARY KEY("id_user", "id_challenge"),
 );
 
 CREATE TABLE Contient(
@@ -124,13 +124,13 @@ CREATE TABLE Supporte(
 );
 
 CREATE TABLE Liker(
-   "id_users" INT NOT NULL REFERENCES users(id),
+   "id_user" INT NOT NULL REFERENCES users(id),
    "id_challenge" INT NOT NULL REFERENCES challenge(id),
-   PRIMARY KEY("id_users", "id_challenge"),
+   PRIMARY KEY("id_user", "id_challenge"),
 );
 
 CREATE TABLE Vote(
-   "id_users" INT NOT NULL REFERENCES users(id),
+   "id_user" INT NOT NULL REFERENCES users(id),
    "id_participation" INT NOT NULL REFERENCES participation(id),
-   PRIMARY KEY("id_users", "id_participation"),
+   PRIMARY KEY("id_user", "id_participation"),
 );
