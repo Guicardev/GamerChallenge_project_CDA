@@ -2,27 +2,27 @@
 
 ## Utilisateur
 
-| En tant que              | Je veux                                              | Afin de                                                                  |
-| ------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------ |
-| Utilisateur non connecte | accèder à s'inscrire                                 | me créer un compte utilisateur                                           |
-| Utilisateur non connecte | accèder à l'accueil                                  | voir l'accueil uniquement                                                |
-| Utilisateur non connecté | accéder au feed public                               | Voir la pertinence des challenges et du site                             |
-|                          |                                                      |                                                                          |
-| Utilisateur connecté     | accèder à mon pannel profil                          | modifier mon compte utilisateurs (mdp, avatar, bio, profil public/privé) |
-| Utilisateur connecté     | accèder aux challenge                                | voir les challenges en cours                                             |
-| Utilisateur connecté     | accèder aux challenge                                | proposer/créer un défis                                                  |
-| Utilisateur connecté     | accèder à mes challenges                             | modifier mon défis                                                       |
-| Utilisateur connecté     | accèder à mes challenges                             | supprimer / clôturer un défis                                            |
-| Utilisateur connecté     | accèder aux contact                                  | contacter le support                                                     |
-| Utilisateur connecté     | accèder aux commentaires défis                       | poster un commentaire                                                    |
-| Utilisateur connecté     | accèder à mes commentaires                           | modifier mes commentaires                                                |
-| Utilisateur connecté     | accèder au tableaux des leaders                      | voir les classements                                                     |
-| Utilisateur connecté     | accèder au ajouter une preuve (vidéo, lien, capture) | prouver ma participation à un défi                                       |
-| Utilisateur connecté     | signaler un défi ou commentaire                      | alerter les modérateurs sur un contenu inapproprié                       |
-| Utilisateur connecté     | enregistrer des défis en favoris                     | retrouver facilement les défis qui m'intéressent                         |
-| Utilisateur connecté     | voir l’historique de mes participations              | consulter tous les défis que j’ai rejoints ou créés                      |
-| Utilisateur connecté     | rechercher un défi par filtre/tag                    | trouver facilement les défis qui m’intéressent                           |
-| Utilisateur connecté     | pouvoir me déconnecter                               | assurer la sécurité de mon compte sur des machines non personnels        |
+| En tant que              | Je veux                                      | Afin de                                                                  |
+| ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------ |
+| Utilisateur non connecte | accèder au formulaire s'inscrire             | me créer un compte utilisateur                                           |
+| Utilisateur non connecte | accèder à la page l'accueil                  | voir l'accueil uniquement                                                |
+| Utilisateur non connecté | accéder au feed public                       | Voir la pertinence des challenges et du site                             |
+|                          |                                              |                                                                          |
+| Utilisateur connecté     | accèder à mon pannel profil                  | modifier mon compte utilisateurs (mdp, avatar, bio, profil public/privé) |
+| Utilisateur connecté     | accéder à la page de la liste des challenges | voir les challenges en cours, proposer et créer un défis                 |
+
+| Utilisateur connecté | accèder à mes challenges | modifier mon défis |
+| Utilisateur connecté | accèder à mes challenges | supprimer / clôturer un défis |
+| Utilisateur connecté | accèder aux contact | contacter le support |
+| Utilisateur connecté | accèder aux commentaires défis | poster un commentaire |
+| Utilisateur connecté | accèder à mes commentaires | modifier mes commentaires |
+| Utilisateur connecté | accèder au tableaux des leaders | voir les classements |
+| Utilisateur connecté | accèder au ajouter une preuve (vidéo, lien, capture) | prouver ma participation à un défi |
+| Utilisateur connecté | signaler un défi ou commentaire | alerter les modérateurs sur un contenu inapproprié |
+| Utilisateur connecté | enregistrer des défis en favoris | retrouver facilement les défis qui m'intéressent |
+| Utilisateur connecté | voir l’historique de mes participations | consulter tous les défis que j’ai rejoints ou créés |
+| Utilisateur connecté | rechercher un défi par filtre/tag | trouver facilement les défis qui m’intéressent |
+| Utilisateur connecté | pouvoir me déconnecter | assurer la sécurité de mon compte sur des machines non personnels |
 
 ## Modérateur
 

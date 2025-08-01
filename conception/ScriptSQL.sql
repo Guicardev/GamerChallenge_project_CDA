@@ -42,113 +42,95 @@ CREATE TABLE invoice_line (
 COMMIT;
 */
 
+DROP TABLE IF EXISTS 
+
 CREATE TABLE role(
-   "id_role" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-   "name_role" VARCHAR(30) NOT NULL,
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name" VARCHAR(30) NOT NULL,
 );
 
-CREATE TABLE Users(
-   "id_user" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-   "pseudo" VARCHAR(30) NOT NULL,
+CREATE TABLE users(
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "pseudo" VARCHAR(30) NOT NULL UNIQUE,
    "mail" VARCHAR(50) NOT NULL UNIQUE,
    "mot_de_passe" VARCHAR(50) NOT NULL UNIQUE,
    "Avatar" VARCHAR(50),
    "biography" VARCHAR(50),
    "profil_public" VARCHAR(50),
-   "id_role" INT NOT NULL REFERENCES "role" ("id_role")
+   "id_role" INT NOT NULL REFERENCES role(id)
 );
 
-CREATE TABLE Status(
-   id_status INT,
-   name VARCHAR(50) NOT NULL,
-   color VARCHAR(50) NOT NULL,
-   PRIMARY KEY(id_status)
+CREATE TABLE status(
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name" VARCHAR(50) NOT NULL,
+   "color" VARCHAR(50) NOT NULL,
 );
 
-CREATE TABLE Games(
-   id_games INT,
-   name VARCHAR(100) NOT NULL,
-   description VARCHAR(500) NOT NULL,
-   release_date DATE NOT NULL,
-   PRIMARY KEY(id_games)
+CREATE TABLE games(
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name" VARCHAR(100) NOT NULL,
+   "description" VARCHAR(500) NOT NULL,
+   "release_date" DATE NOT NULL,
 );
 
 CREATE TABLE categories(
-   id_categories INT,
-   name VARCHAR(50) NOT NULL,
-   PRIMARY KEY(id_categories)
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name" VARCHAR(50) NOT NULL,
 );
 
 CREATE TABLE plateform(
-   id_platform INT,
-   name VARCHAR(50) NOT NULL,
-   PRIMARY KEY(id_platform)
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name" VARCHAR(50) NOT NULL,
 );
 
-CREATE TABLE Challenge(
-   id_challenge INT,
-   name VARCHAR(100) NOT NULL,
-   description VARCHAR(500) NOT NULL,
-   rules_games VARCHAR(50) NOT NULL,
-   name_autor VARCHAR(50) NOT NULL,
-   date_create DATETIME NOT NULL,
-   date_open DATETIME NOT NULL,
-   date_finish DATETIME NOT NULL,
-   id_status INT NOT NULL,
-   id_games INT NOT NULL,
-   PRIMARY KEY(id_challenge),
-   FOREIGN KEY(id_status) REFERENCES Status(id_status),
-   FOREIGN KEY(id_games) REFERENCES Games(id_games)
+CREATE TABLE challenge(
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name" VARCHAR(100) NOT NULL,
+   "description" VARCHAR(500) NOT NULL,
+   "rules_games" VARCHAR(50) NOT NULL,
+   "name_autor" VARCHAR(50) NOT NULL,
+   "date_create" DATETIME NOT NULL,
+   "date_open" DATETIME NOT NULL,
+   "date_finish" DATETIME NOT NULL,
+   "id_status" INT NOT NULL REFERENCES status(id),
+   "id_games" INT NOT NULL REFERENCES games(id),
 );
 
-CREATE TABLE Participation(
-   id_participation INT,
-   date_inscription DATETIME NOT NULL,
-   temps_realise TIME NOT NULL,
-   vidéo STRING NOT NULL,
-   id_challenge INT NOT NULL,
-   id_user INT NOT NULL,
-   PRIMARY KEY(id_participation),
-   FOREIGN KEY(id_challenge) REFERENCES Challenge(id_challenge),
-   FOREIGN KEY(id_user) REFERENCES Users(id_user)
+CREATE TABLE participation(
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "date_inscription" DATETIME NOT NULL,
+   "temps_realise" TIME NOT NULL,
+   "vidéo STRING" NOT NULL,
+   "id_challenge" INT NOT NULL REFERENCES challenge(id),
+   "id_users" INT NOT NULL REFERENCES users(id),
 );
 
 CREATE TABLE Créer(
-   id_user INT,
-   id_challenge INT,
-   PRIMARY KEY(id_user, id_challenge),
-   FOREIGN KEY(id_user) REFERENCES Users(id_user),
-   FOREIGN KEY(id_challenge) REFERENCES Challenge(id_challenge)
+   "id_users" INT NOT NULL REFERENCES users(id),
+   "id_challenge" INT NOT NULL REFERENCES challenge(id),
+   PRIMARY KEY("id_users", "id_challenge"),
 );
 
 CREATE TABLE Contient(
-   id_games INT,
-   id_categories INT,
-   PRIMARY KEY(id_games, id_categories),
-   FOREIGN KEY(id_games) REFERENCES Games(id_games),
-   FOREIGN KEY(id_categories) REFERENCES categories(id_categories)
+   "id_games" INT NOT NULL REFERENCES games(id),
+   "id_categories" INT NOT NULL REFERENCES categories(id),
+   PRIMARY KEY("id_games", "id_categories"),
 );
 
 CREATE TABLE Supporte(
-   id_games INT,
-   id_platform INT,
-   PRIMARY KEY(id_games, id_platform),
-   FOREIGN KEY(id_games) REFERENCES Games(id_games),
-   FOREIGN KEY(id_platform) REFERENCES plateform(id_platform)
+   "id_games" INT NOT NULL REFERENCES games(id),
+   "id_platform" INT NOT NULL REFERENCES paltform(id),
+   PRIMARY KEY("id_games", "id_platform"),
 );
 
 CREATE TABLE Liker(
-   id_user INT,
-   id_challenge INT,
-   PRIMARY KEY(id_user, id_challenge),
-   FOREIGN KEY(id_user) REFERENCES Users(id_user),
-   FOREIGN KEY(id_challenge) REFERENCES Challenge(id_challenge)
+   "id_users" INT NOT NULL REFERENCES users(id),
+   "id_challenge" INT NOT NULL REFERENCES challenge(id),
+   PRIMARY KEY("id_users", "id_challenge"),
 );
 
 CREATE TABLE Vote(
-   id_user INT,
-   id_participation INT,
-   PRIMARY KEY(id_user, id_participation),
-   FOREIGN KEY(id_user) REFERENCES Users(id_user),
-   FOREIGN KEY(id_participation) REFERENCES Participation(id_participation)
+   "id_users" INT NOT NULL REFERENCES users(id),
+   "id_participation" INT NOT NULL REFERENCES participation(id),
+   PRIMARY KEY("id_users", "id_participation"),
 );
