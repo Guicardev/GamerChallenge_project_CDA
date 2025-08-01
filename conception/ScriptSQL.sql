@@ -53,7 +53,7 @@ CREATE TABLE users(
    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
    "pseudo" VARCHAR(30) NOT NULL UNIQUE,
    "mail" VARCHAR(50) NOT NULL UNIQUE,
-   "mot_de_passe" VARCHAR(50) NOT NULL UNIQUE,
+   "password" VARCHAR(50) NOT NULL UNIQUE,
    "Avatar" VARCHAR(50),
    "biography" VARCHAR(50),
    "profil_public" VARCHAR(50),

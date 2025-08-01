@@ -134,7 +134,7 @@ Tâche Description Responsable (à définir)
 
 - [x] 🧭 Organisation des outils Trello/Notion/Jira + Discord + GitHub Projects Scrum Master
 
-- [] 🗂️ Structure de base du projet Arborescence des dossiers front & back + README initiaux Devs
+- [x] 🗂️ Structure de base du projet Arborescence des dossiers front & back + README initiaux Devs
 
 - [x] 🧪 Environnement local Docker
 
