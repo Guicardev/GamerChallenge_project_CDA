@@ -136,7 +136,7 @@ Tâche Description Responsable (à définir)
 
 - [] 🗂️ Structure de base du projet Arborescence des dossiers front & back + README initiaux Devs
 
-- [] 🧪 Environnement local Docker
+- [x] 🧪 Environnement local Docker
 
 - [x] 🧠 Backlog MVP Rédiger 5 à 10 user stories pour le premier sprint PO
 
