@@ -46,7 +46,7 @@
 
 ## 5. 📱 Ambiance & ton
 
-- **Cible** : Gamers entre 16 et 35 ans
+- **Cible** : Gamers tout ages confondu
 - **Univers visuel** : Gaming, rétro gaming, ambiance sombre/futuriste
 - **Ton** : Dynamique, sombre et décomplexé
 - **Accessibilité** : Contrastes élevés pour une meilleure lisibilité
