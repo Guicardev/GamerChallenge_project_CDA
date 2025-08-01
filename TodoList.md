@@ -128,7 +128,7 @@ Tâche Description Responsable (à définir)
 
 - [x] Créer le Github Project Dev
 
-- [] 📌 Définir les rôles de l'équipe PO, équipe Front / équipe Back
+- [x] 📌 Définir les rôles de l'équipe PO, équipe Front / équipe Back
 
 - [x] 🧱 Choix de la stack technique Front (React/Next), Back (Node/Express), BDD, outils, etc. Tous
 
