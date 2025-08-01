@@ -1,18 +1,19 @@
-role = (id_role INT, name_role VARCHAR(30));
+role = (id_role INT, name_role TEXT);
 
-Users = (id_user INT, pseudo VARCHAR(30), mail VARCHAR(50), mot_de_passe VARCHAR(50), Avatar VARCHAR(50), biography VARCHAR(50), profil_public VARCHAR(50), #id_role);
+Users = (id_user INT, pseudo TEXT, mail TEXT, mot_de_passe TEXT, Avatar VARCHAR(50), biography TEXT, profil_public BOLEAN, #id_role);
 
-Status = (id_status INT, name VARCHAR(50), color VARCHAR(50));
+Status = (id_status INT, name TEXT, color VARCHAR(50));
 
-Games = (id_games INT, name VARCHAR(100), description VARCHAR(500), release_date DATE);
+Games = (id_games INT, name TEXT, description TEXT, release_date TIMESTAMP);
 
-categories = (id_categories INT, name VARCHAR(50), description VARCHAR(500));
+categories = (id_categories INT, name TEXT);
 
-plateform = (id_platform INT, name VARCHAR(50));
+plateform = (id_platform INT, name TEXT);
 
-Participation = (id_participation INT, date_inscription DATETIME, temps_realise TIME, vidéo STRING, score INT);
+Challenge = (id_challenge INT, name TEXT, description TEXT, rules_games TEXT, name_autor TEXT,
+date_create TIMESTAMP, date_open TIMESTAMP, date_finish TIMESTAMP, #id_status, #id_games);
 
-Challenge = (id_challenge INT, name VARCHAR(100), description VARCHAR(500), rules_games VARCHAR(50), name_autor VARCHAR(50), date_create DATETIME, date_open DATETIME, date_finish DATETIME, ranking INT, #id_status, #id_games);
+Participation = (id_participation INT, date_inscription TIMESTAMP, temps_realise TIME, vidéo STRING, #id_challenge, #id_user);
 
 Créer = (#id_user, #id_challenge);
 
@@ -20,6 +21,6 @@ Contient = (#id_games, #id_categories);
 
 Supporte = (#id_games, #id_platform);
 
-Soumettre = (#id_user, #id_participation);
+Liker = (#id_user, #id_challenge);
 
-Provient = (#id_challenge, #id_participation);
+Vote = (#id_user, #id_participation);

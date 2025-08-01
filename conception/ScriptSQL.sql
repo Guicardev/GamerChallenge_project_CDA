@@ -1,6 +1,3 @@
-
-
-
 /* TODO Script brut , a verifier avant lancement */ 
 /*
 BEGIN;
@@ -46,24 +43,19 @@ COMMIT;
 */
 
 CREATE TABLE role(
-   id_role INT,
-   name_role VARCHAR(30) NOT NULL,
-   PRIMARY KEY(id_role)
+   "id_role" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name_role" VARCHAR(30) NOT NULL,
 );
 
 CREATE TABLE Users(
-   id_user INT,
-   pseudo VARCHAR(30) NOT NULL,
-   mail VARCHAR(50) NOT NULL,
-   mot_de_passe VARCHAR(50) NOT NULL,
-   Avatar VARCHAR(50),
-   biography VARCHAR(50),
-   profil_public VARCHAR(50),
-   id_role INT NOT NULL,
-   PRIMARY KEY(id_user),
-   UNIQUE(mail),
-   UNIQUE(mot_de_passe),
-   FOREIGN KEY(id_role) REFERENCES role(id_role)
+   "id_user" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "pseudo" VARCHAR(30) NOT NULL,
+   "mail" VARCHAR(50) NOT NULL UNIQUE,
+   "mot_de_passe" VARCHAR(50) NOT NULL UNIQUE,
+   "Avatar" VARCHAR(50),
+   "biography" VARCHAR(50),
+   "profil_public" VARCHAR(50),
+   "id_role" INT NOT NULL REFERENCES "role" ("id_role")
 );
 
 CREATE TABLE Status(
@@ -84,7 +76,6 @@ CREATE TABLE Games(
 CREATE TABLE categories(
    id_categories INT,
    name VARCHAR(50) NOT NULL,
-   description VARCHAR(500),
    PRIMARY KEY(id_categories)
 );
 
@@ -92,15 +83,6 @@ CREATE TABLE plateform(
    id_platform INT,
    name VARCHAR(50) NOT NULL,
    PRIMARY KEY(id_platform)
-);
-
-CREATE TABLE Participation(
-   id_participation INT,
-   date_inscription DATETIME NOT NULL,
-   temps_realise TIME NOT NULL,
-   vidéo STRING NOT NULL,
-   score INT NOT NULL,
-   PRIMARY KEY(id_participation)
 );
 
 CREATE TABLE Challenge(
@@ -112,12 +94,23 @@ CREATE TABLE Challenge(
    date_create DATETIME NOT NULL,
    date_open DATETIME NOT NULL,
    date_finish DATETIME NOT NULL,
-   ranking INT NOT NULL,
    id_status INT NOT NULL,
    id_games INT NOT NULL,
    PRIMARY KEY(id_challenge),
    FOREIGN KEY(id_status) REFERENCES Status(id_status),
    FOREIGN KEY(id_games) REFERENCES Games(id_games)
+);
+
+CREATE TABLE Participation(
+   id_participation INT,
+   date_inscription DATETIME NOT NULL,
+   temps_realise TIME NOT NULL,
+   vidéo STRING NOT NULL,
+   id_challenge INT NOT NULL,
+   id_user INT NOT NULL,
+   PRIMARY KEY(id_participation),
+   FOREIGN KEY(id_challenge) REFERENCES Challenge(id_challenge),
+   FOREIGN KEY(id_user) REFERENCES Users(id_user)
 );
 
 CREATE TABLE Créer(
@@ -144,18 +137,18 @@ CREATE TABLE Supporte(
    FOREIGN KEY(id_platform) REFERENCES plateform(id_platform)
 );
 
-CREATE TABLE Soumettre(
+CREATE TABLE Liker(
+   id_user INT,
+   id_challenge INT,
+   PRIMARY KEY(id_user, id_challenge),
+   FOREIGN KEY(id_user) REFERENCES Users(id_user),
+   FOREIGN KEY(id_challenge) REFERENCES Challenge(id_challenge)
+);
+
+CREATE TABLE Vote(
    id_user INT,
    id_participation INT,
    PRIMARY KEY(id_user, id_participation),
    FOREIGN KEY(id_user) REFERENCES Users(id_user),
-   FOREIGN KEY(id_participation) REFERENCES Participation(id_participation)
-);
-
-CREATE TABLE Provient(
-   id_challenge INT,
-   id_participation INT,
-   PRIMARY KEY(id_challenge, id_participation),
-   FOREIGN KEY(id_challenge) REFERENCES Challenge(id_challenge),
    FOREIGN KEY(id_participation) REFERENCES Participation(id_participation)
 );
