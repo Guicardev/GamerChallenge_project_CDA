@@ -13,7 +13,8 @@ WORKDIR /app
 COPY package*.json tsconfig.json ./
 
 # Après avoir copier les fichier, on lance le npm install
-RUN npm i --frozen-lockfile
+# RUN npm i --frozen-lockfile
+RUN npm ci
 
 # On copie le reste des fichiers de l'application
 COPY . .
