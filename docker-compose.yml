@@ -21,7 +21,7 @@ services:
   #     - database
   frontend:
     build:
-      context: /FrontEnd-SPA
+      context: ./FrontEnd-SPA
       dockerfile: Dockerfile
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
     ports:
@@ -34,7 +34,7 @@ services:
 
   backend:
     build:
-      context: /BackEnd-API
+      context: ./BackEnd-API
       dockerfile: Dockerfile
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
     #ports:
