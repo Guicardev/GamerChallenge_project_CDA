@@ -10,4 +10,4 @@ conception\userStories\userStories_ancien.md
 
 node_modules/
 
-env
+.env
