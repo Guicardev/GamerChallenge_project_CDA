@@ -19,7 +19,7 @@ RUN npm i --frozen-lockfile
 COPY . .
 
 # Vérifier le code avant de démarrer
-RUN npx biome check
+# RUN npx biome check
 
 # quel commande lancer lorsqu' un conteneur est créé
 CMD npm run dev

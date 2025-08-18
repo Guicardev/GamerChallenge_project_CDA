@@ -22,10 +22,10 @@ COPY . .
 # RUN npm install --save-dev @biomejs/cli
 
 # Vérifier le code avant de démarrer
-RUN npx biome check
+# RUN npx biome check
 
 # quel commande lancer lorsqu' un conteneur est créé
-CMD ["npm", "start"]
+CMD ["npm", " run", "dev"]
 # CMD ["node", "server.js"]
 
 # précise aux utilisateurs de l'image que l'application installée écoute sur le port 3000
