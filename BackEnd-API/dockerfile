@@ -18,6 +18,12 @@ RUN npm i
 # On copie le reste des fichiers de l'application
 COPY . .
 
+# Installer Biome
+# RUN npm install --save-dev @biomejs/cli
+
+# Vérifier le code avant de démarrer
+RUN npx biome check
+
 # quel commande lancer lorsqu' un conteneur est créé
 CMD ["npm", "start"]
 # CMD ["node", "server.js"]
