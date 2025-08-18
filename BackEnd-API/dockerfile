@@ -25,7 +25,7 @@ COPY . .
 # RUN npx biome check
 
 # quel commande lancer lorsqu' un conteneur est créé
-CMD ["npm", " run", "dev"]
+CMD ["npm", "run", "dev"]
 # CMD ["node", "server.js"]
 
 # précise aux utilisateurs de l'image que l'application installée écoute sur le port 3000
