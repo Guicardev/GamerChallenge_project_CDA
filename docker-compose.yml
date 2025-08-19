@@ -1,17 +1,34 @@
 services:
-   database:
-     image: postgres:latest
-     volumes:
-       - ./BackEnd-API/data/create_db:/docker-entrypoint-initdb.d/init.sql
-       - ./database:/var/lib/postgresql/data
-     env_file:
-       - docker.env
-     healthcheck:
-       test: ["CMD-SHELL", "pg_isready -U dbochaos -d dbochaos"]
-       interval: 15s
-       timeout: 5s
-       retries: 5
-       start_period: 15s
+  database:
+    image: postgres:latest
+    container_name: gamerchallenge_db
+    env_file:
+      - docker.env
+    ports:
+      - "${DB_PORT}:${DB_PORT}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./BackEnd-API/Data/01-init.sql.template:/docker-entrypoint-initdb.d/01-init.sql.template
+      - ./BackEnd-API/scripts/generate_sql.sh:/docker-entrypoint-initdb.d/generate_sql.sh
+      - ./BackEnd-API/Data/create_tables.sql:/docker-entrypoint-initdb.d/create_tables.sql
+      - ./BackEnd-API/Data/seeding.sql:/docker-entrypoint-initdb.d/seeding.sql
+    command: >
+      bash -c "
+      chmod +x /docker-entrypoint-initdb.d/generate_sql.sh &&
+      /docker-entrypoint-initdb.d/generate_sql.sh &&
+      for sql_file in /docker-entrypoint-initdb.d/*.sql; do
+        if [ -f $$sql_file ]; then
+          psql -U postgres -f $$sql_file ;
+        fi;
+      done &&
+      docker-entrypoint.sh postgres
+      "
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   # adminer:
   #   image: adminer:latest
   #   # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
