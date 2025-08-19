@@ -1,5 +1,7 @@
 BEGIN;
 
+## Peut être ajouter les index pour améliorer les performances !!! 
+
 -- Suppression des tables si elles existent
 DROP TABLE IF EXISTS "role", "users", "status", "games", "categories", "platform", "challenge", "participation", "vote", "liker", "content", "support" CASCADE;
 
