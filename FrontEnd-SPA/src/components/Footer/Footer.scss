@@ -1,6 +1,4 @@
-$bg-dark: #2b1e39;
-$text-light: #51baff;
-$text-muted: #cccccc;
+@import "../../assets/styles/variables.scss";
 
 .footer {
   background: $bg-dark;
@@ -26,7 +24,7 @@ $text-muted: #cccccc;
   }
 
   &__copy {
-    color: $text-muted;
+    color: $text-light;
     font-size: 0.9rem;
   }
 }
