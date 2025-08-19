@@ -175,3 +175,7 @@ Platform.belongsToMany(Games, {
     timestamps:false,
     as: "support"
 })
+
+
+
+export { User, Status, Platform, Participation, Role, Games, Challenge, Category ,client}
