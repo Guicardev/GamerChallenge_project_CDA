@@ -1,17 +1,17 @@
 services:
-  # database:
-  #   image: postgres:latest
-  #   volumes:
-  #     - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-  #     - ./database:/var/lib/postgresql/data
-  #   env_file:
-  #     - docker.env
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "pg_isready -U dbochaos -d dbochaos"]
-  #     interval: 15s
-  #     timeout: 5s
-  #     retries: 5
-  #     start_period: 15s
+   database:
+     image: postgres:latest
+     volumes:
+       - ./BackEnd-API/data/create_db:/docker-entrypoint-initdb.d/init.sql
+       - ./database:/var/lib/postgresql/data
+     env_file:
+       - docker.env
+     healthcheck:
+       test: ["CMD-SHELL", "pg_isready -U dbochaos -d dbochaos"]
+       interval: 15s
+       timeout: 5s
+       retries: 5
+       start_period: 15s
   # adminer:
   #   image: adminer:latest
   #   # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
