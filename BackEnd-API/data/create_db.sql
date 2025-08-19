@@ -91,19 +91,51 @@ CREATE TABLE participation(
     CONSTRAINT ck_video_format CHECK (video IS NULL OR video ~ '^https?://.*')
 );
 
-/*
+CREATE TABLE challenge(
+   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+   "name" TEXT NOT NULL,
+   "description" TEXT NOT NULL,
+   "rules_games" TEXT NOT NULL,
+   "date_create" DATE NOT NULL DEFAULT CURRENT_DATE,
+   "date_open" TIMESTAMP NOT NULL,
+   "date_finish" TIMESTAMP NOT NULL,
+   "id_status" INT NOT NULL,
+   "id_games" INT NOT NULL,
+   "id_user" INTEGER NOT NULL,
+
+   # contrainte
+   CONSTRAINT fk_challenge_status FOREIGN KEY (id_status) REFERENCES status(id_status) ON DELETE RESTRICT,
+   CONSTRAINT fk_challenge_games FOREIGN KEY (id_games) REFERENCES games(id_games) ON DELETE CASCADE,
+   CONSTRAINT fk_challenge_user FOREIGN KEY (id_user) REFERENCES users(id_users) ON DELETE CASCADE,
+   CONSTRAINT ck_challenge_name_not_empty CHECK (LENGTH(TRIM(name)) > 0),
+   CONSTRAINT ck_challenge_name_length CHECK (LENGTH(name) BETWEEN 3 AND 50),
+   CONSTRAINT ck_challenge_dates CHECK (date_open IS NULL OR date_finish IS NULL OR date_open <= date_finish)
+);
+
 CREATE TABLE status(
    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-   "name" VARCHAR(50) NOT NULL,
-   "color" VARCHAR(50) NOT NULL,
+   "name" TEXT NOT NULL,
+   "color" VARCHAR(7) NOT NULL DEFAULT '#089c1b',
+
+   # contrainte
+   CONSTRAINT ck_status_name_not_empty CHECK (LENGTH(TRIM(name)) > 0),
+   CONSTRAINT ck_color_format CHECK (color ~ '^#[0-9A-Fa-f]{6}$')
 );
 
 CREATE TABLE games(
    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-   "name" VARCHAR(100) NOT NULL,
-   "description" VARCHAR(500) NOT NULL,
+   "name" TEXT NOT NULL,
+   "description" TEXT NOT NULL,
    "release_date" DATE NOT NULL,
+   "background_image" VARCHAR(50) NOT NULL, /* format de l'image en url/string mais si en binaire faudra BYTEA*/
+
+   # contrainte
+   CONSTRAINT ck_games_name_not_empty CHECK (LENGTH(TRIM(name)) > 0),
+   CONSTRAINT ck_background_image_format CHECK (background_image ~ '^https?://.*\.(jpg|jpeg|png|gif|webp)$')
 );
+
+/*
+
 
 CREATE TABLE categories(
    "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -115,18 +147,6 @@ CREATE TABLE platform(
    "name" VARCHAR(50) NOT NULL,
 );
 
-CREATE TABLE challenge(
-   "id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-   "name" VARCHAR(100) NOT NULL,
-   "description" VARCHAR(500) NOT NULL,
-   "rules_games" VARCHAR(50) NOT NULL,
-   "name_autor" VARCHAR(50) NOT NULL,
-   "date_create" DATETIME NOT NULL,
-   "date_open" DATETIME NOT NULL,
-   "date_finish" DATETIME NOT NULL,
-   "id_status" INT NOT NULL REFERENCES status(id),
-   "id_games" INT NOT NULL REFERENCES games(id),
-);
 
 
 CREATE TABLE Créer(
