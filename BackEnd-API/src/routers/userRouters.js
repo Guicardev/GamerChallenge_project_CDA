@@ -1,18 +1,18 @@
-import { Router } from "express";
+import { Router } from 'express';
 
 const userRouter = Router();
 
-
 //Routes standard User
-userRouter.route('/profile')
+userRouter
+    .route('/profile')
     .get('/:id', userController.getMyInfo)
     .patch('/:id', userController.EditUserInfo)
-    .delete('/:id', userController.deleteUserInfo)
+    .delete('/:id', userController.deleteUserInfo);
 
 //Route Leaderboard
-userRouter.get('/leaderboard',userController.getBestsUser)
+userRouter.get('/leaderboard', userController.getBestsUser);
 
 // Route de creation de compte
-userRouter.post('/register', userController.createUser)
+userRouter.post('/register', userController.createUser);
 
-export { userRouter }
+export { userRouter };
