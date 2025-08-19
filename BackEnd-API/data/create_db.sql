@@ -18,7 +18,7 @@ CREATE TABLE "users" (
     "id_user" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     "pseudo" TEXT NOT NULL UNIQUE,
     "mail" TEXT NOT NULL UNIQUE,
-    "password" TEXT NOT NULL,
+    "password" TEXT NOT NULL UNIQUE,
     "avatar" VARCHAR(255),
     "biography" TEXT,
     "profil_public" BOOLEAN NOT NULL DEFAULT false,
