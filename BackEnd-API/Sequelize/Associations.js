@@ -3,7 +3,7 @@
 import { client } from "./client.js";
 
 // Import models
-import { Category } from "./Models/Categories.js";
+import { Categories } from "./Models/Categories.js";
 import { Challenge } from "./Models/Challenge.js";
 import { Games } from "./Models/Games.js";
 import { Participation } from "./Models/Participation.js";
@@ -139,10 +139,10 @@ Status.hasMany(Challenge, {
 //? Relations Games --> *
 
 // Games --> Category (N,N)
-Games.belongsToMany(Category, {
+Games.belongsToMany(Categories, {
     through: "contains",
     foreignKey:"games_id",
-    otherKey:"category_id",
+    otherKey:"categories_id",
     onDelete:"CASCADE",
     timestamps:false,
     as: "categorized_by"
@@ -178,4 +178,4 @@ Platform.belongsToMany(Games, {
 
 
 
-export { User, Status, Platform, Participation, Role, Games, Challenge, Category , client }
+export { User, Status, Platform, Participation, Role, Games, Challenge, Categories , client }
