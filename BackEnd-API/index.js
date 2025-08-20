@@ -1,11 +1,20 @@
-import 'dotenv/config';
-import express from 'express';
-import { router } from './src/router.js';
+import "dotenv/config";
+import express from "express";
+import { router } from "./src/router.js";
+import { notFound } from "./src/middlewares/errors/notFound.js";
+import { errorHandler } from "./src/middlewares/errors/errorHandler.js";
+
 const app = express();
 
 //Congiguration Express
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+// Middleware 404
+app.use(notFound);
+
+// Middleware global des erreurs
+app.use(errorHandler);
 
 //Environment
 const port = process.env.PORT;
@@ -14,5 +23,5 @@ const port = process.env.PORT;
 app.use(router);
 
 app.listen(port, () => {
-    console.log(`listening at http://localhost:${port}`);
+  console.log(`listening at http://localhost:${port}`);
 });

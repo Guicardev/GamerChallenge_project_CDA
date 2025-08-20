@@ -3,7 +3,7 @@
 import { client } from "./client.js";
 
 // Import models
-import { Category } from "./Models/Category.js";
+import { Category } from "./Models/Categories.js";
 import { Challenge } from "./Models/Challenge.js";
 import { Games } from "./Models/Games.js";
 import { Participation } from "./Models/Participation.js";
@@ -178,4 +178,4 @@ Platform.belongsToMany(Games, {
 
 
 
-export { User, Status, Platform, Participation, Role, Games, Challenge, Category ,client}
+export { User, Status, Platform, Participation, Role, Games, Challenge, Category , client }
