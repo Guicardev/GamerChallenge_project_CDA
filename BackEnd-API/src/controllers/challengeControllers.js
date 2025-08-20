@@ -2,9 +2,10 @@
     .route('/challenge')
     .get('/', challengeController.getAllChallenge) OK
     .get('/:id', challengeController.getOneChallenge) ok
-    .post('/', challengeController.createChallenge)
+    .post('/', challengeController.createChallenge) ok 
     .patch('/:id', challengeController.updateChallenge)
-    .delete('/:id', challengeController.deleteChallenge);
+    .delete('/:id', challengeController.deleteChallenge); ok
+    ChallengeDeleteRequest nouvelle route à créer pour la partie request de la soumissions de supressions
     */
 
 import {
@@ -70,4 +71,38 @@ export async function createChallenge(req, res) {
   });
 
   return res.json(newChallenge);
+}
+
+// mise à jours d'un challenge par le créateur / un modérateur ou l'admin, seulement eux ont le droit
+
+export async function deleteChallenge(req, res, next) {
+  const { id } = req.params;
+  const challenge = await Challenge.findByPk(id);
+
+  if (!challenge) {
+    return next(); // retourne l'erreur s'il y a pas de challenge en 404
+  }
+
+  const user = req.user;
+
+  /*if (user.role === "admin" || user.role === "moderateur") {
+    await challenge.destroy();
+    return res.status(204).end();
+  }*/
+
+  if (["admin", "moderateur"].includes(user.role)) {
+    await challenge.destroy();
+    return res.status(204).end();
+  }
+
+  if (challenge.id_user === user.id) {
+    // si c'est le créateur du challenge, une demande de suppresion est envoyé à l'équipe modération
+    return res.status(202).json({
+      message:
+        "Votre demande de suppression est envoyé à l'équipe de modération, un retour sera fait sous 72heures",
+    });
+  }
+  return res
+    .status(403)
+    .json({ error: "Vous n'avez pas le droit de supprimer ce challenge" });
 }
