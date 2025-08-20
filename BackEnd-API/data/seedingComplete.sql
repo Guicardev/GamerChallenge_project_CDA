@@ -4,16 +4,8 @@ BEGIN;
 INSERT INTO role (name_role) VALUES
 ('admin'),
 ('moderateur'),
-('moderateur'),
-('moderateur'),
-('moderateur'),
 ('utilisateur'),
-('utilisateur'),
-('utilisateur'),
-('utilisateur'),
-('utilisateur'),
-('utilisateur'),
-('utilisateur');
+
 
 -- Users
 INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_role) VALUES
