@@ -1,0 +1,83 @@
+@import "../../assets/styles/variables.scss";
+
+.homePage {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.about-us {
+  background-color: $secondary-bg;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.challenge {
+  background-color: $secondary-bg;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.actuality {
+  background-color: $secondary-bg;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.leaderboard {
+  background-color: $secondary-bg;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+h2 {
+  color: $text-color;
+  margin-bottom: 1rem;
+}
+
+button {
+  display: inline-block;
+  background-color: $light-bg;
+  color: $text-color;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  margin-top: 1rem;
+
+  &:hover {
+    background-color: $accent-color;
+    color: #000;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .homePage {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 2rem;
+    grid-template-areas:
+      "about leaderboard"
+      "challenge leaderboard"
+      "actuality leaderboard";
+  }
+
+  .about-us {
+    grid-area: about;
+  }
+
+  .challenge {
+    grid-area: challenge;
+  }
+
+  .actuality {
+    grid-area: actuality;
+  }
+
+  .leaderboard {
+    grid-area: leaderboard;
+    align-self: start;
+    height: 95%;
+  }
+}
