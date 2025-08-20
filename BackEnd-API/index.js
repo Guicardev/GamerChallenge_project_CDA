@@ -1,11 +1,11 @@
 import 'dotenv/config';
-import e from 'express';
+import express from 'express';
 import { router } from './src/router.js';
-const app = e();
+const app = express();
 
 //Congiguration Express
-app.use(e.json());
-app.use(e.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 //Environment
 const port = process.env.PORT;
