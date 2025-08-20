@@ -10,7 +10,7 @@ Categories.init(
       allowNull: false,
       unique: true,
     },
-    decription: {
+    description: {
       type: DataTypes.TEXT,
       allowNull: true,
     },

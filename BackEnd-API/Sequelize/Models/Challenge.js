@@ -32,7 +32,7 @@ Challenge.init(
   },
   {
     client,
-    tablename: "challenge",
+    tableName: "challenge",
   }
 );
 
