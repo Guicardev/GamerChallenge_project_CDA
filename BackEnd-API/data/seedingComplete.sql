@@ -4,23 +4,23 @@ BEGIN;
 INSERT INTO role (name_role) VALUES
 ('admin'),
 ('moderateur'),
-('utilisateur'),
+('utilisateur');
 
 
 -- Users
 INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_role) VALUES
 ('AdminUser','admin@example.com','AdminPass123!','https://i.pravatar.cc/150?img=1','Administrateur principal',true,1),
 ('ModUser1','mod1@example.com','ModPass123!','https://i.pravatar.cc/150?img=2','Modérateur',true,2),
-('ModUser2','mod2@example.com','ModPass123!','https://i.pravatar.cc/150?img=3','Modérateur',true,3),
-('ModUser3','mod3@example.com','ModPass123!','https://i.pravatar.cc/150?img=4','Modérateur',true,4),
-('ModUser4','mod4@example.com','ModPass123!','https://i.pravatar.cc/150?img=5','Modérateur',true,5),
-('User1','user1@example.com','UserPass123!','https://i.pravatar.cc/150?img=6','Joueur passionné',true,6),
-('User2','user2@example.com','UserPass123!','https://i.pravatar.cc/150?img=7','Joueur passionné',true,7),
-('User3','user3@example.com','UserPass123!','https://i.pravatar.cc/150?img=8','Joueur passionné',true,8),
-('User4','user4@example.com','UserPass123!','https://i.pravatar.cc/150?img=9','Joueur passionné',true,9),
-('User5','user5@example.com','UserPass123!','https://i.pravatar.cc/150?img=10','Joueur passionné',true,10),
-('User6','user6@example.com','UserPass123!','https://i.pravatar.cc/150?img=11','Joueur passionné',true,11),
-('User7','user7@example.com','UserPass123!','https://i.pravatar.cc/150?img=12','Joueur passionné',true,12);
+('ModUser2','mod2@example.com','ModePass123!','https://i.pravatar.cc/150?img=3','Modérateur',true,2),
+('ModUser3','mod3@example.com','MoPass123!','https://i.pravatar.cc/150?img=4','Modérateur',true,2),
+('ModUser4','mod4@example.com','MotPass123!','https://i.pravatar.cc/150?img=5','Modérateur',true,2),
+('User1','user1@example.com','UserPass123!','https://i.pravatar.cc/150?img=6','Joueur passionné',true,3),
+('User2','user2@example.com','UserPass1234!','https://i.pravatar.cc/150?img=7','Joueur passionné',true,3),
+('User3','user3@example.com','UserPass1235!','https://i.pravatar.cc/150?img=8','Joueur passionné',true,3),
+('User4','user4@example.com','UserPass1236!','https://i.pravatar.cc/150?img=9','Joueur passionné',true,3),
+('User5','user5@example.com','UserPass1237!','https://i.pravatar.cc/150?img=10','Joueur passionné',true,3),
+('User6','user6@example.com','UserPass1238!','https://i.pravatar.cc/150?img=11','Joueur passionné',true,3),
+('User7','user7@example.com','UserPass1239!','https://i.pravatar.cc/150?img=12','Joueur passionné',true,3);
 
 -- Status
 INSERT INTO status (name_status, color) VALUES
@@ -31,7 +31,7 @@ INSERT INTO status (name_status, color) VALUES
 -- Games
 INSERT INTO games (name, description, release_date, background_image) VALUES
 ('World of Warcraft','MMORPG épique','2004-11-23','https://example.com/wow.jpg'),
-('Elden Ring','RPG d\'action','2022-02-25','https://example.com/eldenring.jpg'),
+('Elden Ring','RPG d''action','2022-02-25','https://example.com/eldenring.jpg'),
 ('Street Fighter 6','Jeu de combat','2023-06-02','https://example.com/sf6.jpg'),
 ('Last Epoch','Action RPG','2021-04-30','https://example.com/lastepoch.jpg'),
 ('Guild Wars 2','MMORPG','2012-08-28','https://example.com/gw2.jpg'),
@@ -61,9 +61,9 @@ INSERT INTO challenge (name, description, rules_games, date_open, date_finish, i
 ('WoW Mythic Key','Faire une clés mythique +20+ sans mourir','2 chest sur 8 donjons',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,1,1),
 ('Elden Ring Naked Run','Faire une run sans équipement et juste un Arc','Arc obligatoire',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,2,1),
 ('Street Fighter 6 20 Wins','Réussir 20 combats sans défaites avec le même personnage','Même personnage obligatoire',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,3,1),
-('Last Epoch Hardcore Max','Run hardcore jusqu\'au niveau max et battre le dernier boss','Mode hardcore',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,4,1),
+('Last Epoch Hardcore Max','Run hardcore jusqu''au niveau max et battre le dernier boss','Mode hardcore',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,4,1),
 ('GW2 Arena Survivor','Survivre 10 minutes sans mourir','Arène',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,5,1),
-('Helldivers 2 Max Difficulty','Ne pas mourir lors d\'une mission épique','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,6,1),
+('Helldivers 2 Max Difficulty','Ne pas mourir lors d''une mission épique','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,6,1),
 ('The Witcher 3 Max Run','Run difficulté max sans mourir','Tuer tous',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,7,1),
 ('Dark Souls 3 Speedrun','Survivre sans mourir en moins de 5h','Difficulté élevée',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,8,1),
 ('Killing Floor 3 Max','Ne pas mourir 5 parties différentes','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,9,1),

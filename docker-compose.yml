@@ -6,8 +6,8 @@ services:
      - "5433:${DB_PORT}"
    volumes:
      - postgres_data:/var/lib/postgresql/data
-     - ./BackEnd-API/Data/create_tables.sql:/docker-entrypoint-initdb.d/create_tables.sql
-     - ./BackEnd-API/Data/seeding.sql:/docker-entrypoint-initdb.d/seeding.sql
+     - ./BackEnd-API/data/create_tables.sql:/docker-entrypoint-initdb.d/create_tables.sql
+     - ./BackEnd-API/data/seeding.sql:/docker-entrypoint-initdb.d/seeding.sql
    environment:
      POSTGRES_DB: "${DB_NAME}"
      POSTGRES_USER: "${DB_USER}"
