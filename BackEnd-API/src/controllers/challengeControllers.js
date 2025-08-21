@@ -16,97 +16,98 @@ import {
   Participation,
 } from "../../Sequelize/Associations.js";
 
-// informations pas de try/catch car nous sommes en express5 qui gère automatiquement et qui bascule vers nos middleware d'erreurs
-// On vient récupérer tous les challenges
-export async function getAllChallenge(_req, res) {
-  const challenges = await Challenge.findAll({
-    include: [
-      { model: User, as: "created_by", attributes: ["id", "pseudo"] },
-      { model: Status, as: "status", attributes: ["id", "name", "color"] },
-      { model: Games, as: "concerne", attributes: ["id", "name"] },
-    ],
-  });
+const challengeController = {
+  // informations pas de try/catch car nous sommes en express5 qui gère automatiquement et qui bascule vers nos middleware d'erreurs
+  // On vient récupérer tous les challenges
+  async getAllChallenge(_req, res) {
+    const challenges = await Challenge.findAll({
+      include: [
+        { model: User, as: "created_by", attributes: ["id", "pseudo"] },
+        { model: Status, as: "status", attributes: ["id", "name", "color"] },
+        { model: Games, as: "concerne", attributes: ["id", "name"] },
+      ],
+    });
 
-  return res.json(challenges); // gère automatiquement par express
-  // res.status(200).json(challenges); forcing du code 200 ok
-}
+    return res.json(challenges); // gère automatiquement par express
+    // res.status(200).json(challenges); forcing du code 200 ok
+  },
 
-// On vient récupérer un challenge par son ID
-export async function getOneChallenge(_req, res, next) {
-  const { id } = req.params;
+  // On vient récupérer un challenge par son ID
+  async getOneChallenge(_req, res, next) {
+    const { id } = req.params;
 
-  const challenge = await Challenge.findByPk(id, {
-    include: [
-      { model: User, as: "created_by", attributes: ["id", "pseudo"] },
-      { model: Status, as: "status", attributes: ["id", "name", "color"] },
-      { model: Games, as: "concerne", attributes: ["id", "name"] },
-    ],
-  });
+    const challenge = await Challenge.findByPk(id, {
+      include: [
+        { model: User, as: "created_by", attributes: ["id", "pseudo"] },
+        { model: Status, as: "status", attributes: ["id", "name", "color"] },
+        { model: Games, as: "concerne", attributes: ["id", "name"] },
+      ],
+    });
 
-  if (!challenge) {
-    return next(); // cela passe au middleware 404 si aucun challenge n'existe
-  }
+    if (!challenge) {
+      return next(); // cela passe au middleware 404 si aucun challenge n'existe
+    }
 
-  return res.json(challenge);
-  // res.status(200).json(challenges);
-}
+    return res.json(challenge);
+    // res.status(200).json(challenges);
+  },
 
-// création d'un challenge
-export async function createChallenge(req, res) {
-  const { name, description, rules_games, date_open, date_finish, id_game } =
-    req.body;
+  // création d'un challenge
+  async createChallenge(req, res) {
+    const { name, description, rules_games, date_open, date_finish, id_game } =
+      req.body;
 
-  // utilisateur connecté et req.user contient sont id !! ne pas oublier le middleware d'authentification pour remplir le req.user
-  const id_user = req.user.id;
+    // utilisateur connecté et req.user contient sont id !! ne pas oublier le middleware d'authentification pour remplir le req.user
+    const id_user = req.user.id;
 
-  const newChallenge = await Challenge.create({
-    name,
-    description,
-    rules_games,
-    date_open,
-    date_finish,
-    date_create: new Date(), // vient prendre la date actuelle de création
-    id_user,
-    id_game,
-  });
+    const newChallenge = await Challenge.create({
+      name,
+      description,
+      rules_games,
+      date_open,
+      date_finish,
+      date_create: new Date(), // vient prendre la date actuelle de création
+      id_user,
+      id_game,
+    });
 
-  return res.json(newChallenge);
-}
+    return res.json(newChallenge);
+  },
 
-// mise à jours d'un challenge par le créateur / un modérateur ou l'admin, seulement eux ont le droit
+  // mise à jours d'un challenge par le créateur / un modérateur ou l'admin, seulement eux ont le droit
 
-export async function deleteChallenge(req, res, next) {
-  const { id } = req.params;
-  const challenge = await Challenge.findByPk(id, {
-    include: [{ model: Status, as: "status" }],
-  });
+  async deleteChallenge(req, res, next) {
+    const { id } = req.params;
+    const challenge = await Challenge.findByPk(id, {
+      include: [{ model: Status, as: "status" }],
+    });
 
-  if (!challenge) {
-    return next(); // retourne l'erreur s'il y a pas de challenge en 404
-  }
+    if (!challenge) {
+      return next(); // retourne l'erreur s'il y a pas de challenge en 404
+    }
 
-  const user = req.user;
+    const user = req.user;
 
-  /*if (user.role === "admin" || user.role === "moderateur") {
+    /*if (user.role === "admin" || user.role === "moderateur") {
     await challenge.destroy();
     return res.status(204).end();
   }*/
 
-  // Les différents status pour la suppressions
-  const statusDeleted = await Status.findOne({
-    where: { name_status: "Supprimé" },
-  });
+    // Les différents status pour la suppressions
+    const statusDeleted = await Status.findOne({
+      where: { name_status: "Supprimé" },
+    });
 
-  const statusAsk = await Status.findOne({
-    where: { name_status: "Demande de suppression" },
-  });
+    const statusAsk = await Status.findOne({
+      where: { name_status: "Demande de suppression" },
+    });
 
-  const statusRejected = await Status.findOne({
-    where: { name_status: "Demande rejetée" },
-  });
+    const statusRejected = await Status.findOne({
+      where: { name_status: "Demande rejetée" },
+    });
 
-  // Les droits de la modération avec le status supprimé - version simplifié
-  /*if (["admin", "moderateur"].includes(user.role)) {
+    // Les droits de la modération avec le status supprimé - version simplifié
+    /*if (["admin", "moderateur"].includes(user.role)) {
     challenge.id_status = statusDeleted.id_status;
     challenge.date_finish = new Date();
     await challenge.save(); // pour garder la trace dans la BDD
@@ -116,37 +117,37 @@ export async function deleteChallenge(req, res, next) {
     });
   }*/
 
-  // Admin / modération version complète et changement de status automatique
-  if (["admin", "moderateur"].includes(user.role)) {
-    switch (challenge.id_status) {
-      case statusAsk.id_status: // demande en attente
-        // Un exemple : accepter la suppression
-        challenge.id_status = statusDeleted.id_status;
+    // Admin / modération version complète et changement de status automatique
+    if (["admin", "moderateur"].includes(user.role)) {
+      switch (challenge.id_status) {
+        case statusAsk.id_status: // demande en attente
+          // Un exemple : accepter la suppression
+          challenge.id_status = statusDeleted.id_status;
 
-        challenge.date_finish = new Date();
+          challenge.date_finish = new Date();
 
-        return res.status(200).json({
-          message:
-            "La demande de suppression a été acceptée et le challenge a été supprimé.",
-        });
+          return res.status(200).json({
+            message:
+              "La demande de suppression a été acceptée et le challenge a été supprimé.",
+          });
 
-      case statusDeleted.id_status: //déjà supprimé
-        return res.status(409).json({
-          message: "Le challenge a déjà été supprimé.",
-        });
+        case statusDeleted.id_status: //déjà supprimé
+          return res.status(409).json({
+            message: "Le challenge a déjà été supprimé.",
+          });
 
-      case statusRejected.id_status: // demande rejetée
-      default: // autre statut
-        challenge.id_status = statusDeleted.id_status;
-        challenge.date_finish = new Date();
-        await challenge.save();
-        return res.status(200).json({
-          message: "Le challenge a été supprimé par l'équipe modératrice.",
-        });
+        case statusRejected.id_status: // demande rejetée
+        default: // autre statut
+          challenge.id_status = statusDeleted.id_status;
+          challenge.date_finish = new Date();
+          await challenge.save();
+          return res.status(200).json({
+            message: "Le challenge a été supprimé par l'équipe modératrice.",
+          });
+      }
     }
-  }
 
-  /*  // L'utilisateur (le créateur) fait la demande de suppression version simplifié
+    /*  // L'utilisateur (le créateur) fait la demande de suppression version simplifié
   if (challenge.id_user === user.id) {
     if (challenge.status.name_status === statusAsk.id_status) {
       // status 409 pour indiquer qu'il y a un conflit
@@ -165,34 +166,36 @@ export async function deleteChallenge(req, res, next) {
     });
   }*/
 
-  // Créateur du challenge, version plus complète et automatique
-  if (challenge.id_user === user.id) {
-    switch (challenge.id_status) {
-      case statusAsk.id_status:
-        return res.status(409).json({
-          message: "Vous avez déjà une demande de suppression en attente.",
-        });
+    // Créateur du challenge, version plus complète et automatique
+    if (challenge.id_user === user.id) {
+      switch (challenge.id_status) {
+        case statusAsk.id_status:
+          return res.status(409).json({
+            message: "Vous avez déjà une demande de suppression en attente.",
+          });
 
-      case statusDeleted.id_status:
-        return res.status(409).json({
-          message: "Le challenge a déjà été supprimé.",
-        });
+        case statusDeleted.id_status:
+          return res.status(409).json({
+            message: "Le challenge a déjà été supprimé.",
+          });
 
-      case statusRejected.id_status:
-      default:
-        challenge.id_status = statusAsk.id_status;
-        await challenge.save();
-        return res.status(202).json({
-          message:
-            "Votre demande de suppression a été envoyée à l'équipe de modération.",
-        });
+        case statusRejected.id_status:
+        default:
+          challenge.id_status = statusAsk.id_status;
+          await challenge.save();
+          return res.status(202).json({
+            message:
+              "Votre demande de suppression a été envoyée à l'équipe de modération.",
+          });
+      }
     }
-  }
 
-  // pour les utilisateurs qui n'ont pas les accès (exemple utilisateur non connecté)
-  return res
-    .status(403)
-    .json({ error: "Vous n'avez pas le droit de supprimer ce challenge" });
-}
+    // pour les utilisateurs qui n'ont pas les accès (exemple utilisateur non connecté)
+    return res
+      .status(403)
+      .json({ error: "Vous n'avez pas le droit de supprimer ce challenge" });
+  },
+};
 
+export { challengeController };
 // Une fois les schémas Joi venir mettre à jours les valdiations avant création et les updates
