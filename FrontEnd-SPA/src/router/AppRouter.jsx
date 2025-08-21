@@ -10,7 +10,7 @@ function AppRouter () {
             <Route path="/" element ={<HomePage/>} />
 
              {/* Page des Challenges */}
-        <Route path="/challenges" element={<ChallengesPage />} />
+        <Route path="/challenge" element={<ChallengesPage />} />
 
 
             </Routes>
