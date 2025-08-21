@@ -1,20 +1,20 @@
-import { Model, DataTypes } from 'sequelize';
-import { client } from '../client.js';
+import { Model, DataTypes } from "sequelize";
+import { client } from "../client.js";
 
 class Platform extends Model {}
 
 Platform.init(
-    {
-        name: {
-            type: DataTypes.TEXT,
-            allowNull: false,
-            unique: true,
-        },
+  {
+    name: {
+      type: DataTypes.TEXT,
+      allowNull: false,
+      unique: true,
     },
-    {
-        client,
-        tableName: 'platform',
-    },
+  },
+  {
+    sequelize: client,
+    tableName: "platform",
+  }
 );
 
 export { Platform };

@@ -1,24 +1,24 @@
-import { Model, DataTypes } from 'sequelize';
-import { client } from '../client.js';
+import { Model, DataTypes } from "sequelize";
+import { client } from "../client.js";
 
 class Category extends Model {}
 
 Category.init(
-    {
-        name: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            unique: true,
-        },
-        decription: {
-            type: DataTypes.TEXT,
-            allowNull: true,
-        },
+  {
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
     },
-    {
-        client,
-        tableName: 'category',
+    description: {
+      type: DataTypes.TEXT,
+      allowNull: true,
     },
+  },
+  {
+    sequelize: client,
+    tableName: "category",
+  }
 );
 
 export { Category };

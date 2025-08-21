@@ -1,11 +1,13 @@
-import { Sequelize } from 'sequelize';
+import { Sequelize } from "sequelize";
+import "dotenv/config";
 
 const client = new Sequelize(
-    'postgres://utilisateur:motdepasse@localhost:5432/nom_de_la_base',
-    {
-        dialect: 'postgres',
-        logging: false,
-    },
+  process.env.DATABASE_URL,
+
+  {
+    dialect: "postgres",
+    logging: false,
+  }
 );
 
 export { client };
