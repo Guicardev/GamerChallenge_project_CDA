@@ -11,7 +11,7 @@ function HomePage() {
 
         <p>Lorem Ipsum......</p>
 
-        <button>Voir plus</button>
+        <a href="#" className="btnVoirPlus">Voir plus</a>
       </div>
 
       <ChallengeView/>

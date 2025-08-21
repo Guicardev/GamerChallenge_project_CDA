@@ -23,7 +23,7 @@ h2 {
   margin-bottom: 1rem;
 }
 
-button {
+/*button {
   display: inline-block;
   background-color: $light-bg;
   color: $text-color;
@@ -37,7 +37,7 @@ button {
     background-color: $accent-color;
     color: #000;
   }
-}
+}*/
 
 .section-title {
     width: fit-content;
@@ -73,6 +73,6 @@ button {
   .leaderboard {
     grid-area: leaderboard;
     align-self: start;
-    height: 95%;
+    height: 100%;
   }
 }

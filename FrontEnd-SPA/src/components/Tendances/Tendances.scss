@@ -37,13 +37,7 @@
   padding: 0.5rem;
 }
 
-.section-title {
-    width: fit-content;
-    box-shadow: 0 0 8px $text-color;
-    padding: 0.5rem;
-    border-radius: 10px;
-    background-color: $bg-dark;
-}
+
 
 // Adaptation pour les écrans moyens (3 cartes par ligne)
 @media (min-width: 576px) {
