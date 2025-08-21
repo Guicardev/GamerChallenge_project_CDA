@@ -1,9 +1,9 @@
 import { Model, DataTypes } from "sequelize";
 import { client } from "../client.js";
 
-class Category extends Model {}
+class Categories extends Model {}
 
-Category.init(
+Categories.init(
   {
     name: {
       type: DataTypes.STRING,
@@ -17,8 +17,8 @@ Category.init(
   },
   {
     sequelize: client,
-    tableName: "category",
+    tableName: "categories",
   }
 );
 
-export { Category };
+export { Categories };
