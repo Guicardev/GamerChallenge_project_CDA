@@ -30,9 +30,6 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-//Environment
-const port = process.env.PORT;
-
 //Import Router / Ecoute serveur
 app.use(router);
 
@@ -42,6 +39,8 @@ app.use(notFound);
 // Middleware global des erreurs
 app.use(errorHandler);
 
+//Environment
+const port = process.env.PORT; /*|| 3000;*/
 app.listen(port, () => {
   console.log(`listening at http://localhost:${port}`);
 });

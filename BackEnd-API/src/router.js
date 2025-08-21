@@ -13,7 +13,7 @@ const router = Router();
 router.use("/api/challenge", challengeRouter);
 
 router.get("/", (req, res) => {
-  console.log("hello World!");
+  res.send("Hello people!!!!");
 });
 
 export { router };

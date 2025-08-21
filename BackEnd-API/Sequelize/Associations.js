@@ -169,7 +169,7 @@ Platform.belongsToMany(Games, {
   otherKey: "games_id",
   onDelete: "CASCADE",
   timestamps: false,
-  as: "support",
+  as: "games_supported",
 });
 
 /* const Associations = {
