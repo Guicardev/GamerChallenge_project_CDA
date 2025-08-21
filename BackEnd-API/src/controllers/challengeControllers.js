@@ -6,7 +6,7 @@
     .patch('/:id', challengeController.updateChallenge)
     .delete('/:id', challengeController.deleteChallenge); ok
     ChallengeDeleteRequest nouvelle route à créer pour la partie request de la soumissions de supressions
-    .post("/:id/request-delete", challengeDeleteRequest.createRequest);
+    .post("/:id/request-delete", challengeDeleteRequest.createRequest); > plus besoin on est passé par le status pour mettre à jours les informations de supressions 
     */
 
 import {
@@ -78,7 +78,9 @@ export async function createChallenge(req, res) {
 
 export async function deleteChallenge(req, res, next) {
   const { id } = req.params;
-  const challenge = await Challenge.findByPk(id);
+  const challenge = await Challenge.findByPk(id, {
+    include: [{ model: Status, as: "status" }],
+  });
 
   if (!challenge) {
     return next(); // retourne l'erreur s'il y a pas de challenge en 404
@@ -91,18 +93,50 @@ export async function deleteChallenge(req, res, next) {
     return res.status(204).end();
   }*/
 
+  // Les différents status pour la suppressions
+  const statusDeleted = await Status.findOne({
+    where: { name_status: "Supprimé" },
+  });
+
+  const statusAsk = await Status.findOne({
+    where: { name_status: "Demande de suppression" },
+  });
+
+  const statusRejected = await Status.findOne({
+    where: { name_status: "Demande rejetée" },
+  });
+
+  // Les droits de la modération avec le status supprimé
   if (["admin", "moderateur"].includes(user.role)) {
-    await challenge.destroy();
-    return res.status(204).end();
+    challenge.id_status = statusDeleted.id_status;
+    challenge.date_finish = new Date();
+    await challenge.save(); // pour garder la trace dans la BDD
+
+    return res.status(200).json({
+      message: "Le challenge a été supprimé par l'équipe modératrice",
+    });
   }
 
+  // L'utilisateur (le créateur) fait la demande de suppression
   if (challenge.id_user === user.id) {
-    // si c'est le créateur du challenge, une demande de suppresion est envoyé à l'équipe modération
+    if (challenge.status.name_status === statusAsk.id_status) {
+      // status 409 pour indiquer qu'il y a un conflit
+      return res.status(409).json({
+        message:
+          "Désolé vous avez déjà une demande de suppression en attente, veuillez patienter",
+      });
+    }
+
+    challenge.id_status = statusAsk.id_status;
+    await challenge.save(); // pour garder la trace dans la BDD
+
     return res.status(202).json({
       message:
         "Votre demande de suppression est envoyé à l'équipe de modération, un retour sera fait sous 72heures",
     });
   }
+
+  // pour les utilisateurs qui n'ont pas les accès (exemple utilisateur non connecté)
   return res
     .status(403)
     .json({ error: "Vous n'avez pas le droit de supprimer ce challenge" });
