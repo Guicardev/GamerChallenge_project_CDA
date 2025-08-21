@@ -5,8 +5,7 @@
     .post('/', challengeController.createChallenge) ok 
     .patch('/:id', challengeController.updateChallenge)
     .delete('/:id', challengeController.deleteChallenge); ok
-    ChallengeDeleteRequest nouvelle route à créer pour la partie request de la soumissions de supressions
-    .post("/:id/request-delete", challengeDeleteRequest.createRequest); > plus besoin on est passé par le status pour mettre à jours les informations de supressions 
+    .post("/:id/request-delete", challengeDeleteRequest.createRequest); > plus besoin on est passé par le status pour mettre à jours les informations de suppressions 
     */
 
 import {
@@ -106,8 +105,8 @@ export async function deleteChallenge(req, res, next) {
     where: { name_status: "Demande rejetée" },
   });
 
-  // Les droits de la modération avec le status supprimé
-  if (["admin", "moderateur"].includes(user.role)) {
+  // Les droits de la modération avec le status supprimé - version simplifié
+  /*if (["admin", "moderateur"].includes(user.role)) {
     challenge.id_status = statusDeleted.id_status;
     challenge.date_finish = new Date();
     await challenge.save(); // pour garder la trace dans la BDD
@@ -115,9 +114,39 @@ export async function deleteChallenge(req, res, next) {
     return res.status(200).json({
       message: "Le challenge a été supprimé par l'équipe modératrice",
     });
+  }*/
+
+  // Admin / modération version complète et changement de status automatique
+  if (["admin", "moderateur"].includes(user.role)) {
+    switch (challenge.id_status) {
+      case statusAsk.id_status: // demande en attente
+        // Un exemple : accepter la suppression
+        challenge.id_status = statusDeleted.id_status;
+
+        challenge.date_finish = new Date();
+
+        return res.status(200).json({
+          message:
+            "La demande de suppression a été acceptée et le challenge a été supprimé.",
+        });
+
+      case statusDeleted.id_status: //déjà supprimé
+        return res.status(409).json({
+          message: "Le challenge a déjà été supprimé.",
+        });
+
+      case statusRejected.id_status: // demande rejetée
+      default: // autre statut
+        challenge.id_status = statusDeleted.id_status;
+        challenge.date_finish = new Date();
+        await challenge.save();
+        return res.status(200).json({
+          message: "Le challenge a été supprimé par l'équipe modératrice.",
+        });
+    }
   }
 
-  // L'utilisateur (le créateur) fait la demande de suppression
+  /*  // L'utilisateur (le créateur) fait la demande de suppression version simplifié
   if (challenge.id_user === user.id) {
     if (challenge.status.name_status === statusAsk.id_status) {
       // status 409 pour indiquer qu'il y a un conflit
@@ -134,6 +163,30 @@ export async function deleteChallenge(req, res, next) {
       message:
         "Votre demande de suppression est envoyé à l'équipe de modération, un retour sera fait sous 72heures",
     });
+  }*/
+
+  // Créateur du challenge, version plus complète et automatique
+  if (challenge.id_user === user.id) {
+    switch (challenge.id_status) {
+      case statusAsk.id_status:
+        return res.status(409).json({
+          message: "Vous avez déjà une demande de suppression en attente.",
+        });
+
+      case statusDeleted.id_status:
+        return res.status(409).json({
+          message: "Le challenge a déjà été supprimé.",
+        });
+
+      case statusRejected.id_status:
+      default:
+        challenge.id_status = statusAsk.id_status;
+        await challenge.save();
+        return res.status(202).json({
+          message:
+            "Votre demande de suppression a été envoyée à l'équipe de modération.",
+        });
+    }
   }
 
   // pour les utilisateurs qui n'ont pas les accès (exemple utilisateur non connecté)
@@ -141,3 +194,5 @@ export async function deleteChallenge(req, res, next) {
     .status(403)
     .json({ error: "Vous n'avez pas le droit de supprimer ce challenge" });
 }
+
+// Une fois les schémas Joi venir mettre à jours les valdiations avant création et les updates
