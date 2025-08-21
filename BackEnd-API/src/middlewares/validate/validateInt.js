@@ -1,4 +1,4 @@
-// Middleware pour venir valider uniquement un entier pour tous les types d'id, en fonction de sont paramètre
+// Middleware pour venir valider uniquement un entier pour tous les types d'id (id, userid etc..), en fonction de sont paramètre
 function validatePositiveInt(paramName) {
   return function (req, _res, next) {
     const value = req.params[paramName];
