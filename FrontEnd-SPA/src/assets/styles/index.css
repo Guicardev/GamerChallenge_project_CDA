@@ -41,8 +41,8 @@ h1 {
   line-height: 1.1;
 }
 
-button {
-  border-radius: 8px;
+.btnVoirPlus {
+  border-radius: 30px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
   font-size: 1em;
@@ -51,12 +51,14 @@ button {
   background-color: #1a1a1a;
   cursor: pointer;
   transition: border-color 0.25s;
+  position: static;
+  text-align: center;
 }
-button:hover {
+.btnVoirPlus:hover {
   border-color: #646cff;
 }
-button:focus,
-button:focus-visible {
+.btnVoirPlus:focus,
+.btnVoirPlus:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
@@ -76,7 +78,7 @@ button:focus-visible {
   a:hover {
     color: #747bff;
   }
-  button {
-    background-color: #f9f9f9;
+  .btnVoirPlus {
+    background-color: #1a1a1a;
   }
 }

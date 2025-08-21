@@ -5,7 +5,7 @@ import "./Footer.scss";
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footersocials">
+      <div className="footer__socials">
         <a href="#">
           <FaTwitter />
         </a>
@@ -16,7 +16,7 @@ function Footer() {
           <MdEmail />
         </a>
       </div>
-      <p className="footercopy">Copyright et mentions légales</p>
+      <p className="footer__copy">Copyright et mentions légales</p>
     </footer>
   );
 }

@@ -1,3 +1,4 @@
+import ChallengeView from "../../components/Challenge/ChallengesView/ChallengeView";
 import "./HomePage.scss";
 
 function HomePage() {
@@ -11,11 +12,7 @@ function HomePage() {
         <button>Voir plus</button>
       </div>
 
-      <div className="challenge">
-        <h2>Top 5 des défis</h2>
-        <article>Données........</article>
-        <button>Voir plus</button>
-      </div>
+      <ChallengeView/>
 
       <div className="actuality">
         <h2>Actualité</h2>
