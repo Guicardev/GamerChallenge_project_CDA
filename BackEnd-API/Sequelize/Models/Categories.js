@@ -16,7 +16,7 @@ Categories.init(
     },
   },
   {
-    client,
+    sequelize : client,
     tableName: "categories",
   }
 );

@@ -52,7 +52,7 @@ User.init(
     },
   },
   {
-    client,
+    sequelize : client,
     tableName: "users",
   }
 );

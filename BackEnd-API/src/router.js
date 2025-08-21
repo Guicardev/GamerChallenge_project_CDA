@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { userRouter } from "./routers/userRouters.js";
+/* import { userRouter } from "./routers/userRouters.js";
 import { gamesRouter } from "./routers/gamesRouter.js";
-import { participationRouter } from "./routers/participationRouter.js";
+import { participationRouter } from "./routers/participationRouter.js"; */
 import { challengeRouter } from "./routers/challengeRouter.js";
 
 const router = Router();

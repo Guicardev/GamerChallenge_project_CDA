@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { challengeController } from "../controllers/challengeControllers.js";
-import { isPositiveInt } from "../middlewares/validate/validateInt.js";
+import { validatePositiveInt } from "../middlewares/validate/validateInt.js";
 
 const challengeRouter = Router();
 
@@ -13,7 +13,7 @@ challengeRouter
 // Routes pour les challenges spécifique > par ID
 challengeRouter
   .route("/:id")
-  .all(isPositiveInt("id"))
+  .all(validatePositiveInt("id"))
   .get(challengeController.getOneChallenge)
   .patch(challengeController.updateChallenge)
   .delete(challengeController.deleteChallenge);

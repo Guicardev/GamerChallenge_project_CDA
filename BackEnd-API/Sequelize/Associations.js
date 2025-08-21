@@ -35,7 +35,7 @@ User.belongsToMany(Participation, {
   through: "vote",
   foreignKey: "user_id",
   otherKey: "participation_id",
-  as: "vote",
+  as: "votes",
   onDelete: "CASCADE",
   timestamps: false,
 });
@@ -43,7 +43,7 @@ Participation.belongsToMany(User, {
   through: "vote",
   foreignKey: "participation_id",
   otherKey: "user_id",
-  as: "voted_by",
+  as: "voted_users",
   timestamps: false,
   onDelete: "CASCADE",
 });
@@ -55,7 +55,7 @@ User.belongsToMany(Challenge, {
   through: "like",
   foreignKey: "user_id",
   otherKey: "challenge_id",
-  as: "like",
+  as: "likes",
   onDelete: "CASCADE",
   timestamps: false,
 });
@@ -63,7 +63,7 @@ Challenge.belongsToMany(User, {
   through: "like",
   foreignKey: "challenge_id",
   otherKey: "user_id",
-  as: "like",
+  as: "liked_by",
   onDelete: "CASCADE",
   timestamps: false,
 });
@@ -143,7 +143,7 @@ Games.belongsToMany(Categories, {
   timestamps: false,
   as: "categorized_by",
 });
-Category.belongsToMany(Games, {
+Categories.belongsToMany(Games, {
   through: "contains",
   foreignKey: "category_id",
   otherKey: "games_id",

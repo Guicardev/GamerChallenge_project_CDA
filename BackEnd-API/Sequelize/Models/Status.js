@@ -26,7 +26,7 @@ Status.init(
     },
   },
   {
-    client,
+    sequelize : client,
     tableName: "status",
   }
 );

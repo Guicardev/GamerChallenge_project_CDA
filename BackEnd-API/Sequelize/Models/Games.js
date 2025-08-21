@@ -33,7 +33,7 @@ Games.init(
     },
   },
   {
-    client,
+    sequelize : client,
     tableName: "games",
   }
 );

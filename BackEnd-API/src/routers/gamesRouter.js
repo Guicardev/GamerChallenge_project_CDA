@@ -1,4 +1,4 @@
-import { Router } from 'express';
+/* import { Router } from 'express';
 
 const gamesRouter = Router();
 
@@ -10,3 +10,4 @@ gamesRouter
     .delete('/:id', gamesController.deleteGame);
 
 export { gamesRouter };
+ */

@@ -38,7 +38,7 @@ Participation.init(
     },
   },
   {
-    client,
+    sequelize : client,
     tableName: "participation",
   }
 );

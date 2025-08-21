@@ -12,7 +12,7 @@ Platform.init(
         },
     },
     {
-        client,
+        sequelize : client,
         tableName: 'platform',
     },
 );

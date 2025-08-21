@@ -31,7 +31,7 @@ Challenge.init(
     },
   },
   {
-    client,
+    sequelize : client,
     tableName: "challenge",
   }
 );
