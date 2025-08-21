@@ -3,7 +3,7 @@
     .get('/', challengeController.getAllChallenge) OK
     .get('/:id', challengeController.getOneChallenge) ok
     .post('/', challengeController.createChallenge) ok 
-    .patch('/:id', challengeController.updateChallenge) ok
+    .patch('/:id', challengeController.updateChallenge)
     .delete('/:id', challengeController.deleteChallenge); ok
     .post("/:id/request-delete", challengeDeleteRequest.createRequest); > plus besoin on est passé par le status pour mettre à jours les informations de suppressions 
     */
@@ -59,7 +59,7 @@ const challengeController = {
 
     // utilisateur connecté et req.user contient sont id !! ne pas oublier le middleware d'authentification pour remplir le req.user
     const id_user = req.user.id;
-
+    // TODO: gérer l'enregistrement ou la récupération du Game avant la création du Challenge
     const newChallenge = await Challenge.create({
       name,
       description,
@@ -198,4 +198,6 @@ const challengeController = {
 };
 
 export { challengeController };
+
+// reste la partie updateChallenge pour la partie API à faire voir schéma
 // Une fois les schémas Joi venir mettre à jours les valdiations avant création et les updates

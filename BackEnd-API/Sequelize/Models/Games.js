@@ -26,6 +26,11 @@ Games.init(
       type: DataTypes.STRING,
       allowNull: false,
     },
+    external_id: {
+      type: DataTypes.TEXT,
+      allowNull: false,
+      unique: true,
+    },
   },
   {
     client,
