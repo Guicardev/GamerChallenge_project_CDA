@@ -10,17 +10,17 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// Middleware 404
-app.use(notFound);
-
-// Middleware global des erreurs
-app.use(errorHandler);
-
 //Environment
 const port = process.env.PORT;
 
 //Import Router / Ecoute serveur
 app.use(router);
+
+// Middleware 404
+app.use(notFound);
+
+// Middleware global des erreurs
+app.use(errorHandler);
 
 app.listen(port, () => {
   console.log(`listening at http://localhost:${port}`);

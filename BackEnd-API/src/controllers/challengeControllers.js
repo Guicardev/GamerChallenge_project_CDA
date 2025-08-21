@@ -3,7 +3,7 @@
     .get('/', challengeController.getAllChallenge) OK
     .get('/:id', challengeController.getOneChallenge) ok
     .post('/', challengeController.createChallenge) ok 
-    .patch('/:id', challengeController.updateChallenge)
+    .patch('/:id', challengeController.updateChallenge) ok
     .delete('/:id', challengeController.deleteChallenge); ok
     .post("/:id/request-delete", challengeDeleteRequest.createRequest); > plus besoin on est passé par le status pour mettre à jours les informations de suppressions 
     */
