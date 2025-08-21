@@ -3,7 +3,7 @@
 import { client } from "./client.js";
 
 // Import models
-import { Category } from "./Models/Categories.js";
+import { Categories } from "./Models/Categories.js";
 import { Challenge } from "./Models/Challenge.js";
 import { Games } from "./Models/Games.js";
 import { Participation } from "./Models/Participation.js";
@@ -35,7 +35,7 @@ User.belongsToMany(Participation, {
   through: "vote",
   foreignKey: "user_id",
   otherKey: "participation_id",
-  as: "votes_made",
+  as: "votes",
   onDelete: "CASCADE",
   timestamps: false,
 });
@@ -55,7 +55,7 @@ User.belongsToMany(Challenge, {
   through: "like",
   foreignKey: "user_id",
   otherKey: "challenge_id",
-  as: "likes_made",
+  as: "likes",
   onDelete: "CASCADE",
   timestamps: false,
 });
@@ -135,7 +135,7 @@ Status.hasMany(Challenge, {
 //? Relations Games --> *
 
 // Games --> Category (N,N)
-Games.belongsToMany(Category, {
+Games.belongsToMany(Categories, {
   through: "contains",
   foreignKey: "games_id",
   otherKey: "category_id",
@@ -143,7 +143,7 @@ Games.belongsToMany(Category, {
   timestamps: false,
   as: "categorized_by",
 });
-Category.belongsToMany(Games, {
+Categories.belongsToMany(Games, {
   through: "contains",
   foreignKey: "category_id",
   otherKey: "games_id",
@@ -180,6 +180,6 @@ export {
   Role,
   Games,
   Challenge,
-  Category,
+  Categories,
   client,
 };

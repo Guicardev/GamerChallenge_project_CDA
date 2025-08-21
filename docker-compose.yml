@@ -1,22 +1,22 @@
 services:
   database:
-   image: postgres:latest
-   container_name: gamerchallenge_db
-   ports:
-     - "5433:${DB_PORT}"
-   volumes:
-     - postgres_data:/var/lib/postgresql/data
-     - ./BackEnd-API/data/create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
-     - ./BackEnd-API/data/seedingComplete.sql:/docker-entrypoint-initdb.d/seedingComplete.sql
-   environment:
-     POSTGRES_DB: "${DB_NAME}"
-     POSTGRES_USER: "${DB_USER}"
-     POSTGRES_PASSWORD: "${DB_PASSWORD}"
-   healthcheck:
-     test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
-     interval: 5s
-     timeout: 5s
-     retries: 5
+    image: postgres:latest
+    container_name: gamerchallenge_db
+    ports:
+      - "5433:${DB_PORT}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./BackEnd-API/data/create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
+      - ./BackEnd-API/data/seedingComplete.sql:/docker-entrypoint-initdb.d/seedingComplete.sql
+    environment:
+      POSTGRES_DB: "${DB_NAME}"
+      POSTGRES_USER: "${DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   # adminer:
   #   image: adminer:latest
@@ -43,8 +43,8 @@ services:
       context: ./BackEnd-API
       dockerfile: Dockerfile
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
-    #ports:
-    #  - "3000:3000"
+    ports:
+      - "3000:3000"
     # env_file:
     #   - docker.env
     volumes:

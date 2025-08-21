@@ -1,8 +1,8 @@
-import { Router } from 'express';
-import { userRouter } from './routers/userRouters.js';
-import { gamesRouter } from './routers/gamesRouter.js';
-import { participationRouter } from './routers/participationRouter.js';
-import { challengeRouter } from './routers/challengeRouter.js';
+import { Router } from "express";
+import { userRouter } from "./routers/userRouters.js";
+import { gamesRouter } from "./routers/gamesRouter.js";
+import { participationRouter } from "./routers/participationRouter.js";
+import { challengeRouter } from "./routers/challengeRouter.js";
 
 const router = Router();
 
@@ -12,8 +12,8 @@ router.use(gamesRouter);
 router.use(participationRouter);
 router.use(challengeRouter);
 
-router.get('/', (req, res) => {
-    console.log('hello World!');
+router.get("/", (req, res) => {
+  res.send("hello World!");
 });
 
 export { router };

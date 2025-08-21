@@ -58,7 +58,7 @@ const userController = {
     res.status(204).end();
   },
 
-  async getBestUser(req, res) {
+  async getBestsUser(req, res) {
     const leaderboard = await Challenge.findAll({
       attributes: ["id", "name", "description"],
       include: [
