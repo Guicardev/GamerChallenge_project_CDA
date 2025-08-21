@@ -6,6 +6,7 @@
     .patch('/:id', challengeController.updateChallenge)
     .delete('/:id', challengeController.deleteChallenge); ok
     ChallengeDeleteRequest nouvelle route à créer pour la partie request de la soumissions de supressions
+    .post("/:id/request-delete", challengeDeleteRequest.createRequest);
     */
 
 import {

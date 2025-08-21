@@ -24,9 +24,16 @@ INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_
 
 -- Status
 INSERT INTO status (name_status, color) VALUES
-('ouvert','#089c1b'),
-('fermé','#ff0000'),
-('en cours','#ffa500');
+-- Partie de status des challenges 
+('Ouvert','#089c1b'),
+('Terminé','#ff0000'),
+('En cours','#ffa500');
+
+-- Partie de status de requête de supression du challenge 
+('Supprimé','#FF0000 '), -- uniquement par les Admin ou modérateurs
+('Demande de suppression', '#FFA500') -- par l'auteur du challenge ADD
+('Demande rejetée', '#FFD700'), -- signalement de couleur une fois la demande rejeté 
+
 
 -- Games
 INSERT INTO games (name, description, release_date, background_image) VALUES
