@@ -101,13 +101,13 @@ export function TendancesView() {
             <h2 className="section-title">Tendances</h2>
             <li className="tendance-grid">
 
-                {visibleChallenges.slice(0, 5).map((challenge) => {
+                {visibleChallenges.map((challenge) => {
                     const user = users.find((u) => u.id === challenge.id);
                     return (
                         <TendancesCard
                             key={challenge.id}
                             challenge={challenge}
-                            user={user}
+                            user={user }
                         />
                     );
                 })}

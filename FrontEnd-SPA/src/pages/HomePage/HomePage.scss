@@ -14,23 +14,9 @@
   border-radius: 8px;
 }
 
-.challenge {
-  background-color: $secondary-bg;
-  padding: 1rem;
-  border-radius: 8px;
-}
 
-.actuality {
-  background-color: $secondary-bg;
-  padding: 1rem;
-  border-radius: 8px;
-}
 
-.leaderboard {
-  background-color: $secondary-bg;
-  padding: 1rem;
-  border-radius: 8px;
-}
+
 
 h2 {
   color: $text-color;
@@ -51,6 +37,14 @@ button {
     background-color: $accent-color;
     color: #000;
   }
+}
+
+.section-title {
+    width: fit-content;
+    box-shadow: 0 0 8px $text-color;
+    padding: 0.5rem;
+    border-radius: 10px;
+    background-color: $bg-dark;
 }
 
 @media screen and (min-width: 1024px) {

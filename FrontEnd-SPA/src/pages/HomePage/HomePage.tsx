@@ -1,7 +1,8 @@
 import ChallengeView from "../../components/Challenge/ChallengesView/ChallengeView";
+import Leaderboard from "../../components/Leaderboard/Leaderboard";
 import { TendancesView } from "../../components/Tendances/Tendances";
-import "./HomePage.scss";
 
+import "./HomePage.scss";
 function HomePage() {
   return (
     <div className="homePage">
@@ -17,11 +18,7 @@ function HomePage() {
 
       <TendancesView/>
 
-      
-      <div className="leaderboard">
-        <h2>Leaderboard</h2>
-        <article>Données........</article>
-      </div>
+      <Leaderboard/>
     </div>
   );
 }
