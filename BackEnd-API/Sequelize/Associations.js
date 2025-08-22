@@ -72,11 +72,11 @@ Challenge.belongsToMany(User, {
 
 //User --> Challenge (1,N)
 User.hasMany(Challenge, {
-  foreignKey: "user_id",
+  foreignKey: "id_user",
   as: "created",
 });
 Challenge.belongsTo(User, {
-  foreignKey: "user_id",
+  foreignKey: "id_user",
   as: "created_by",
 });
 
@@ -110,11 +110,11 @@ Participation.belongsTo(Challenge, {
 
 // Challenge --> Games (1,N)
 Challenge.belongsTo(Games, {
-  foreignKey: "games_id",
+  foreignKey: "id_games",
   as: "concerne",
 });
 Games.hasMany(Challenge, {
-  foreignKey: "games_id",
+  foreignKey: "id_games",
   as: "concerne",
 });
 
@@ -122,11 +122,11 @@ Games.hasMany(Challenge, {
 
 // Challenge --> Status (1,N)
 Challenge.belongsTo(Status, {
-  foreignKey: "status_id",
+  foreignKey: "id_status",
   as: "status",
 });
 Status.hasMany(Challenge, {
-  foreignKey: "status_id",
+  foreignKey: "id_status",
   as: "challenge",
 });
 
@@ -137,7 +137,7 @@ Status.hasMany(Challenge, {
 // Games --> Category (N,N)
 Games.belongsToMany(Categories, {
   through: "contains",
-  foreignKey: "games_id",
+  foreignKey: "id_games",
   otherKey: "categories_id",
   onDelete: "CASCADE",
   timestamps: false,
@@ -157,7 +157,7 @@ Categories.belongsToMany(Games, {
 // Games --> Platform (n,N)
 Games.belongsToMany(Platform, {
   through: "support",
-  foreignKey: "games_id",
+  foreignKey: "id_games",
   otherKey: "platform_id",
   onDelete: "CASCADE",
   timestamps: false,
