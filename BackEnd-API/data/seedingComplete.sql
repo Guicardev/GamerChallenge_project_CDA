@@ -29,9 +29,12 @@ INSERT INTO status (name_status, color) VALUES
 ('Terminé','#ff0000'),
 ('En cours','#ffa500'),
 -- Partie de status de requête de suppression du challenge
-('Supprimé','#FF0000'), -- uniquement par les Admin ou modérateurs
-('Demande de suppression', '#FFA500'), -- par l'auteur du challenge
-('Demande rejetée', '#FFD700'); -- signalement une fois la demande rejetée
+-- uniquement par les Admin ou modérateurs
+('Supprimé','#FF0000'),
+-- par l'auteur du challenge
+('Demande de suppression', '#FFA500'),
+-- signalement une fois la demande rejetée
+('Demande rejetée', '#FFD700'); 
 
 
 -- Games
@@ -67,9 +70,9 @@ INSERT INTO challenge (name, description, rules_games, date_open, date_finish, i
 ('WoW Mythic Key','Faire une clés mythique +20+ sans mourir','2 chest sur 8 donjons',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,1,1),
 ('Elden Ring Naked Run','Faire une run sans équipement et juste un Arc','Arc obligatoire',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,2,1),
 ('Street Fighter 6 20 Wins','Réussir 20 combats sans défaites avec le même personnage','Même personnage obligatoire',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,3,1),
-('Last Epoch Hardcore Max','Run hardcore jusqu\'au niveau max et battre le dernier boss','Mode hardcore',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,4,1),
+('Last Epoch Hardcore Max','Run hardcore jusqu''au niveau max et battre le dernier boss','Mode hardcore',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,4,1),
 ('GW2 Arena Survivor','Survivre 10 minutes sans mourir','Arène',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,5,1),
-('Helldivers 2 Max Difficulty','Ne pas mourir lors d\'une mission épique','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,6,1),
+('Helldivers 2 Max Difficulty','Ne pas mourir lors d''une mission épique','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,6,1),
 ('The Witcher 3 Max Run','Run difficulté max sans mourir','Tuer tous',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,7,1),
 ('Dark Souls 3 Speedrun','Survivre sans mourir en moins de 5h','Difficulté élevée',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,8,1),
 ('Killing Floor 3 Max','Ne pas mourir 5 parties différentes','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,9,1),
