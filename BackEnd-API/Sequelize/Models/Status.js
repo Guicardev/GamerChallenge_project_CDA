@@ -5,7 +5,7 @@ class Status extends Model {}
 
 Status.init(
   {
-    name: {
+    name_status: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,
@@ -26,7 +26,7 @@ Status.init(
     },
   },
   {
-    sequelize : client,
+    sequelize: client,
     tableName: "status",
   }
 );

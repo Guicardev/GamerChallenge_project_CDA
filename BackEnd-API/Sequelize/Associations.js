@@ -146,7 +146,7 @@ Games.belongsToMany(Categories, {
 Categories.belongsToMany(Games, {
   through: "contains",
   foreignKey: "category_id",
-  otherKey: "games_id",
+  otherKey: "id_games",
   onDelete: "CASCADE",
   timestamps: false,
   as: "categorize",

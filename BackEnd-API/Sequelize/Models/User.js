@@ -5,6 +5,12 @@ class User extends Model {}
 
 User.init(
   {
+    id_user: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+
     pseudo: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -16,6 +22,7 @@ User.init(
       allowNull: false,
       references: { model: "role", key: "id_role" },
     },
+
     mail: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -26,6 +33,7 @@ User.init(
         },
       },
     },
+
     password: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -37,22 +45,26 @@ User.init(
         },
       },
     },
+
     biography: {
       type: DataTypes.TEXT,
       allowNull: true,
     },
+
     profil_public: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,
       allowNull: false,
     },
+
     avatar: {
       type: DataTypes.STRING,
       allowNull: false,
     },
   },
+
   {
-    sequelize : client,
+    sequelize: client,
     tableName: "users",
   }
 );

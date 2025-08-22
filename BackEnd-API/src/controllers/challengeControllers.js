@@ -22,9 +22,13 @@ const challengeController = {
   async getAllChallenge(_req, res) {
     const challenges = await Challenge.findAll({
       include: [
-        { model: User, as: "created_by", attributes: ["id", "pseudo"] },
-        { model: Status, as: "status", attributes: ["id", "name", "color"] },
-        { model: Games, as: "concerne", attributes: ["id", "name"] },
+        { model: User, as: "created_by", attributes: ["id_user", "pseudo"] },
+        {
+          model: Status,
+          as: "status",
+          attributes: ["id_status", "name", "color"],
+        },
+        { model: Games, as: "concerne", attributes: ["id_games", "name"] },
       ],
     });
 
@@ -38,9 +42,13 @@ const challengeController = {
 
     const challenge = await Challenge.findByPk(id, {
       include: [
-        { model: User, as: "created_by", attributes: ["id", "pseudo"] },
-        { model: Status, as: "status", attributes: ["id", "name", "color"] },
-        { model: Games, as: "concerne", attributes: ["id", "name"] },
+        { model: User, as: "created_by", attributes: ["id_user", "pseudo"] },
+        {
+          model: Status,
+          as: "status",
+          attributes: ["id_status", "name", "color"],
+        },
+        { model: Games, as: "concerne", attributes: ["id_games", "name"] },
       ],
     });
 

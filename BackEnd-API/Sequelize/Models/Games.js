@@ -5,6 +5,12 @@ class Games extends Model {}
 
 Games.init(
   {
+    id_games: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+
     name: {
       type: DataTypes.TEXT,
       allowNull: false,
@@ -26,14 +32,14 @@ Games.init(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    external_id: {
+    /*external_id: {
       type: DataTypes.TEXT,
       allowNull: false,
       unique: true,
-    },
+    },*/
   },
   {
-    sequelize : client,
+    sequelize: client,
     tableName: "games",
   }
 );
