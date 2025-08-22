@@ -18,13 +18,13 @@ services:
       timeout: 5s
       retries: 5
 
-  # adminer:
-  #   image: adminer:latest
-  #   # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
-  #   #ports:
-  #   #  - "8080:8080"
-  #   depends_on:
-  #     - database
+  adminer:
+    image: adminer:latest
+    # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
   frontend:
     build:
       context: ./FrontEnd-SPA
@@ -51,6 +51,7 @@ services:
       - ./BackEnd-API:/app
       # Partie optionnelle (ci-dessous)
       - /app/node_modules
+
     # depends_on:
     #   database:
     #     condition: service_healthy

@@ -9,7 +9,7 @@ Participation.init(
       type: DataTypes.DATE,
       allowNull: false,
     },
-    time: {
+    time_realise: {
       type: DataTypes.TIME,
       allowNull: false,
     },
@@ -25,7 +25,7 @@ Participation.init(
     score: {
       type: DataTypes.INTEGER,
       defaultValue: 0, // Valeur par défaut
-      allowNull: false,
+      allowNull: true,
       validate: {
         min: {
           args: [0], // Valeur minimale autorisée
@@ -39,7 +39,7 @@ Participation.init(
   },
   {
     sequelize: client,
-    tablename: "participation",
+    tableName: "participation",
   }
 );
 

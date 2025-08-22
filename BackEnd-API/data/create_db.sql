@@ -8,9 +8,9 @@ DROP TABLE IF EXISTS "role", "users", "status", "games", "categories", "platform
 -- Table rôle
 CREATE TABLE "role" (
     "id_role" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "name_role" TEXT NOT NULL UNIQUE,
+    "name" TEXT NOT NULL UNIQUE,
 
-    CONSTRAINT "ck_role_name_not_empty" CHECK (LENGTH(TRIM("name_role")) > 0)
+    CONSTRAINT "ck_role_name_not_empty" CHECK (LENGTH(TRIM("name")) > 0)
 );
 
 -- Table utilisateurs
@@ -33,10 +33,10 @@ CREATE TABLE "users" (
 -- Table status
 CREATE TABLE "status" (
     "id_status" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "name_status" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
     "color" VARCHAR(7) NOT NULL DEFAULT '#089c1b',
 
-    CONSTRAINT "ck_status_name_not_empty" CHECK (LENGTH(TRIM("name_status")) > 0),
+    CONSTRAINT "ck_status_name_not_empty" CHECK (LENGTH(TRIM("name")) > 0),
     CONSTRAINT "ck_color_format" CHECK ("color" ~ '^#[0-9A-Fa-f]{6}$')
 );
 
@@ -92,7 +92,7 @@ CREATE TABLE "challenge" (
 CREATE TABLE "participation" (
     "id_participation" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     "date_inscription" DATE NOT NULL DEFAULT CURRENT_DATE,
-    "temps_realise" INTERVAL NOT NULL,
+    "time_realise" INTERVAL NOT NULL,
     "video" TEXT NOT NULL,
     "score" INT,
     "status_participation" TEXT NOT NULL DEFAULT 'registered',

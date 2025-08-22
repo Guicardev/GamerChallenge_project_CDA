@@ -24,9 +24,16 @@ const userController = {
         {
           model: Participation,
           as: "submit",
+          include: [
+            {
+              model: Challenge,
+              as: "proofs_to",
+            },
+          ],
         },
       ],
     });
+    console.log(userId);
 
     return res.json(user);
   },

@@ -1,7 +1,7 @@
 BEGIN;
 
 -- Roles
-INSERT INTO role (name_role) VALUES
+INSERT INTO role (name) VALUES
 ('admin'),
 ('moderateur'),
 ('utilisateur');
@@ -23,7 +23,7 @@ INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_
 ('User7','user7@example.com','UserPass1239!','https://i.pravatar.cc/150?img=12','Joueur passionné',true,3);
 
 -- Status
-INSERT INTO status (name_status, color) VALUES
+INSERT INTO status (name, color) VALUES
 ('ouvert','#089c1b'),
 ('fermé','#ff0000'),
 ('en cours','#ffa500');
@@ -71,7 +71,7 @@ INSERT INTO challenge (name, description, rules_games, date_open, date_finish, i
 
 -- Participation (12 utilisateurs x 10 challenges = 120 lignes)
 -- Génération automatique avec temps, score et URLs fictifs
-INSERT INTO participation (temps_realise, video, score, status_participation, id_challenge, id_user) VALUES
+INSERT INTO participation (time_realise, video, score, status_participation, id_challenge, id_user) VALUES
 -- Challenge 1
 ('02:20:00','https://youtu.be/wow1',8600,'completed',1,1),
 ('02:25:00','https://youtu.be/wow2',8500,'completed',1,2),

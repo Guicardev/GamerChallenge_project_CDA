@@ -21,10 +21,18 @@ Challenge.init(
       type: DataTypes.DATE,
       allowNull: false,
     },
+    date_finish: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
+    date_create: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
   },
   {
     sequelize: client,
-    tablename: "challenge",
+    tableName: "challenge",
   }
 );
 

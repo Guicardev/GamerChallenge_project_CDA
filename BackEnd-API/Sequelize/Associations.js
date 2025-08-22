@@ -1,7 +1,3 @@
-//import Client Sequelize
-
-import { client } from "./client.js";
-
 // Import models
 import { Categories } from "./Models/Categories.js";
 import { Challenge } from "./Models/Challenge.js";
@@ -20,11 +16,11 @@ import { User } from "./Models/User.js";
 
 // User --> Role (1,N)
 User.belongsTo(Role, {
-  foreignKey: "role_id",
+  foreignKey: "id_role",
   as: "role",
 });
 Role.hasMany(User, {
-  foreignKey: "role_id",
+  foreignKey: "id_role",
   as: "utilisateur",
 });
 
@@ -33,16 +29,16 @@ Role.hasMany(User, {
 // User --> Vote --> Participation (N,N)
 User.belongsToMany(Participation, {
   through: "vote",
-  foreignKey: "user_id",
-  otherKey: "participation_id",
+  foreignKey: "id_user",
+  otherKey: "id_participation",
   as: "votes",
   onDelete: "CASCADE",
   timestamps: false,
 });
 Participation.belongsToMany(User, {
   through: "vote",
-  foreignKey: "participation_id",
-  otherKey: "user_id",
+  foreignKey: "id_participation",
+  otherKey: "id_user",
   as: "voted_by",
   timestamps: false,
   onDelete: "CASCADE",
@@ -52,17 +48,17 @@ Participation.belongsToMany(User, {
 
 // User --> Like --> Challenge (N,N)
 User.belongsToMany(Challenge, {
-  through: "like",
-  foreignKey: "user_id",
-  otherKey: "challenge_id",
+  through: "liker",
+  foreignKey: "id_user",
+  otherKey: "id_challenge",
   as: "likes",
   onDelete: "CASCADE",
   timestamps: false,
 });
 Challenge.belongsToMany(User, {
-  through: "like",
-  foreignKey: "challenge_id",
-  otherKey: "user_id",
+  through: "liker",
+  foreignKey: "id_challenge",
+  otherKey: "id_user",
   as: "liked_by",
   onDelete: "CASCADE",
   timestamps: false,
@@ -72,11 +68,11 @@ Challenge.belongsToMany(User, {
 
 //User --> Challenge (1,N)
 User.hasMany(Challenge, {
-  foreignKey: "user_id",
+  foreignKey: "id_user",
   as: "created",
 });
 Challenge.belongsTo(User, {
-  foreignKey: "user_id",
+  foreignKey: "id_user",
   as: "created_by",
 });
 
@@ -84,11 +80,11 @@ Challenge.belongsTo(User, {
 
 // User --> Participation (1,N)
 User.hasMany(Participation, {
-  foreignKey: "user_id",
+  foreignKey: "id_user",
   as: "submit",
 });
 Participation.belongsTo(User, {
-  foreignKey: "user_id",
+  foreignKey: "id_user",
   as: "submitted_by",
 });
 
@@ -98,11 +94,11 @@ Participation.belongsTo(User, {
 
 // Challenge --> Participation (1,N)
 Challenge.hasMany(Participation, {
-  foreignKey: "challenge_id",
+  foreignKey: "id_challenge",
   as: "proofs",
 });
 Participation.belongsTo(Challenge, {
-  foreignKey: "challenge_id",
+  foreignKey: "id_challenge",
   as: "proofs_to",
 });
 
@@ -110,11 +106,11 @@ Participation.belongsTo(Challenge, {
 
 // Challenge --> Games (1,N)
 Challenge.belongsTo(Games, {
-  foreignKey: "games_id",
+  foreignKey: "id_games",
   as: "concerne",
 });
 Games.hasMany(Challenge, {
-  foreignKey: "games_id",
+  foreignKey: "id_games",
   as: "concerned_by",
 });
 
@@ -122,11 +118,11 @@ Games.hasMany(Challenge, {
 
 // Challenge --> Status (1,N)
 Challenge.belongsTo(Status, {
-  foreignKey: "status_id",
+  foreignKey: "id_status",
   as: "status",
 });
 Status.hasMany(Challenge, {
-  foreignKey: "status_id",
+  foreignKey: "id_status",
   as: "challenge",
 });
 
@@ -137,16 +133,16 @@ Status.hasMany(Challenge, {
 // Games --> Category (N,N)
 Games.belongsToMany(Categories, {
   through: "contains",
-  foreignKey: "games_id",
-  otherKey: "category_id",
+  foreignKey: "id_games",
+  otherKey: "id_categories",
   onDelete: "CASCADE",
   timestamps: false,
   as: "categorized_by",
 });
 Categories.belongsToMany(Games, {
   through: "contains",
-  foreignKey: "category_id",
-  otherKey: "games_id",
+  foreignKey: "id_categories",
+  otherKey: "id_games",
   onDelete: "CASCADE",
   timestamps: false,
   as: "categorize",
@@ -157,16 +153,16 @@ Categories.belongsToMany(Games, {
 // Games --> Platform (n,N)
 Games.belongsToMany(Platform, {
   through: "support",
-  foreignKey: "games_id",
-  otherKey: "platform_id",
+  foreignKey: "id_games",
+  otherKey: "id_platform",
   onDelete: "CASCADE",
   timestamps: false,
   as: "supported_on",
 });
 Platform.belongsToMany(Games, {
   through: "support",
-  foreignKey: "platform_id",
-  otherKey: "games_id",
+  foreignKey: "id_platform",
+  otherKey: "id_games",
   onDelete: "CASCADE",
   timestamps: false,
   as: "supports",
@@ -181,5 +177,4 @@ export {
   Games,
   Challenge,
   Categories,
-  client,
 };
