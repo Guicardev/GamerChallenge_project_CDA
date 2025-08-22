@@ -11,16 +11,16 @@ INSERT INTO role (name_role) VALUES
 INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_role) VALUES
 ('AdminUser','admin@example.com','AdminPass123!','https://i.pravatar.cc/150?img=1','Administrateur principal',true,1),
 ('ModUser1','mod1@example.com','ModPass123!','https://i.pravatar.cc/150?img=2','Modérateur',true,2),
-('ModUser2','mod2@example.com','ModPass123!','https://i.pravatar.cc/150?img=3','Modérateur',true,3),
-('ModUser3','mod3@example.com','ModPass123!','https://i.pravatar.cc/150?img=4','Modérateur',true,4),
-('ModUser4','mod4@example.com','ModPass123!','https://i.pravatar.cc/150?img=5','Modérateur',true,5),
-('User1','user1@example.com','UserPass123!','https://i.pravatar.cc/150?img=6','Joueur passionné',true,6),
-('User2','user2@example.com','UserPass123!','https://i.pravatar.cc/150?img=7','Joueur passionné',true,7),
-('User3','user3@example.com','UserPass123!','https://i.pravatar.cc/150?img=8','Joueur passionné',true,8),
-('User4','user4@example.com','UserPass123!','https://i.pravatar.cc/150?img=9','Joueur passionné',true,9),
-('User5','user5@example.com','UserPass123!','https://i.pravatar.cc/150?img=10','Joueur passionné',true,10),
-('User6','user6@example.com','UserPass123!','https://i.pravatar.cc/150?img=11','Joueur passionné',true,11),
-('User7','user7@example.com','UserPass123!','https://i.pravatar.cc/150?img=12','Joueur passionné',true,12);
+('ModUser2','mod2@example.com','ModePass123!','https://i.pravatar.cc/150?img=3','Modérateur',true,2),
+('ModUser3','mod3@example.com','MoPass123!','https://i.pravatar.cc/150?img=4','Modérateur',true,2),
+('ModUser4','mod4@example.com','MotPass123!','https://i.pravatar.cc/150?img=5','Modérateur',true,2),
+('User1','user1@example.com','UserPass123!','https://i.pravatar.cc/150?img=6','Joueur passionné',true,3),
+('User2','user2@example.com','UserPass1234!','https://i.pravatar.cc/150?img=7','Joueur passionné',true,3),
+('User3','user3@example.com','UserPass1235!','https://i.pravatar.cc/150?img=8','Joueur passionné',true,3),
+('User4','user4@example.com','UserPass1236!','https://i.pravatar.cc/150?img=9','Joueur passionné',true,3),
+('User5','user5@example.com','UserPass1237!','https://i.pravatar.cc/150?img=10','Joueur passionné',true,3),
+('User6','user6@example.com','UserPass1238!','https://i.pravatar.cc/150?img=11','Joueur passionné',true,3),
+('User7','user7@example.com','UserPass1239!','https://i.pravatar.cc/150?img=12','Joueur passionné',true,3);
 
 -- Status
 INSERT INTO status (name_status, color) VALUES
@@ -38,7 +38,7 @@ INSERT INTO status (name_status, color) VALUES
 -- Games
 INSERT INTO games (name, description, release_date, background_image) VALUES
 ('World of Warcraft','MMORPG épique','2004-11-23','https://example.com/wow.jpg'),
-('Elden Ring','RPG d\'action','2022-02-25','https://example.com/eldenring.jpg'),
+('Elden Ring','RPG d''action','2022-02-25','https://example.com/eldenring.jpg'),
 ('Street Fighter 6','Jeu de combat','2023-06-02','https://example.com/sf6.jpg'),
 ('Last Epoch','Action RPG','2021-04-30','https://example.com/lastepoch.jpg'),
 ('Guild Wars 2','MMORPG','2012-08-28','https://example.com/gw2.jpg'),

@@ -10,16 +10,16 @@ INSERT INTO "role" ("name_role") VALUES
 INSERT INTO "users" ("pseudo", "mail", "password", "avatar", "biography", "profil_public", "id_role") VALUES
 ('AdminUser', 'admin@example.com', 'AdminPass123', 'https://i.pravatar.cc/150?img=10', 'Administrateur principal', true, 1),
 ('Mod1', 'mod1@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=11', 'Modérateur', true, 2),
-('Mod2', 'mod2@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=12', 'Modérateur', true, 2),
-('Mod3', 'mod3@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=13', 'Modérateur', true, 2),
-('Mod4', 'mod4@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=14', 'Modérateur', true, 2),
+('Mod2', 'mod2@example.com', 'ModPass124', 'https://i.pravatar.cc/150?img=12', 'Modérateur', true, 2),
+('Mod3', 'mod3@example.com', 'ModPass125', 'https://i.pravatar.cc/150?img=13', 'Modérateur', true, 2),
+('Mod4', 'mod4@example.com', 'ModPass126', 'https://i.pravatar.cc/150?img=14', 'Modérateur', true, 2),
 ('User1', 'user1@example.com', 'UserPass123', 'https://i.pravatar.cc/150?img=15', 'Gamer passionné', true, 3),
-('User2', 'user2@example.com', 'UserPass123', 'https://i.pravatar.cc/150?img=16', 'Speedrunner', true, 3),
-('User3', 'user3@example.com', 'UserPass123', NULL, 'Challenge lover', true, 3),
-('User4', 'user4@example.com', 'UserPass123', NULL, 'Casual player', true, 3),
-('User5', 'user5@example.com', 'UserPass123', NULL, 'Hardcore gamer', true, 3),
-('User6', 'user6@example.com', 'UserPass123', NULL, 'Streamer', true, 3),
-('User7', 'user7@example.com', 'UserPass123', NULL, 'Competitive gamer', true, 3);
+('User2', 'user2@example.com', 'UserPass124', 'https://i.pravatar.cc/150?img=16', 'Speedrunner', true, 3),
+('User3', 'user3@example.com', 'UserPass125', NULL, 'Challenge lover', true, 3),
+('User4', 'user4@example.com', 'UserPass126', NULL, 'Casual player', true, 3),
+('User5', 'user5@example.com', 'UserPass127', NULL, 'Hardcore gamer', true, 3),
+('User6', 'user6@example.com', 'UserPass128', NULL, 'Streamer', true, 3),
+('User7', 'user7@example.com', 'UserPass129', NULL, 'Competitive gamer', true, 3);
 
 -- Status
 INSERT INTO "status" ("name_status", "color") VALUES
