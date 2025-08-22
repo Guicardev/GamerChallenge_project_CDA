@@ -14,6 +14,7 @@ Platform.init(
     {
         sequelize : client,
         tableName: 'platform',
+        timestamps: false,
     },
 );
 

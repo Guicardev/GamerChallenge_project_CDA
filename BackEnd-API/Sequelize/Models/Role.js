@@ -14,6 +14,7 @@ Role.init(
     {
         sequelize : client,
         tableName: 'role',
+        timestamps: false,
     },
 );
 

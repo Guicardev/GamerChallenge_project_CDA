@@ -5,10 +5,6 @@ class Participation extends Model {}
 
 Participation.init(
   {
-    date_inscription: {
-      type: DataTypes.DATE,
-      allowNull: false,
-    },
     time_realise: {
       type: DataTypes.TIME,
       allowNull: false,
@@ -38,7 +34,7 @@ Participation.init(
     },
   },
   {
-    sequelize : client,
+    sequelize: client,
     tableName: "participation",
   }
 );

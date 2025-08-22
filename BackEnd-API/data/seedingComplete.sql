@@ -22,7 +22,7 @@ INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_
 ('User7','user7@example.com','UserPass1239!','https://i.pravatar.cc/150?img=12','Joueur passionné',true,3);
 
 -- Status
-INSERT INTO status (name_status, color) VALUES
+INSERT INTO status (name, color) VALUES
 ('Ouvert','#089c1b'),
 ('Terminé','#ff0000'),
 ('En cours','#ffa500'),
@@ -59,20 +59,20 @@ INSERT INTO platform (name) VALUES
 ('Switch');
 
 -- Challenges
-INSERT INTO challenge (name, description, rules_games, date_create, date_open, date_finish, id_status, id_games, id_user) VALUES
-('WoW Mythic Key','Faire une clés mythique +20+ sans mourir','2 chest sur 8 donjons',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,1,1),
-('Elden Ring Naked Run','Faire une run sans équipement et juste un Arc','Arc obligatoire',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,2,1),
-('Street Fighter 6 20 Wins','Réussir 20 combats sans défaites avec le même personnage','Même personnage obligatoire',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,3,1),
-('Last Epoch Hardcore Max','Run hardcore jusqu''au niveau max et battre le dernier boss','Mode hardcore',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,4,1),
-('GW2 Arena Survivor','Survivre 10 minutes sans mourir','Arène',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,5,1),
-('Helldivers 2 Max Difficulty','Ne pas mourir lors d''une mission épique','Difficulté max',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,6,1),
-('The Witcher 3 Max Run','Run difficulté max sans mourir','Tuer tous',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,7,1),
-('Dark Souls 3 Speedrun','Survivre sans mourir en moins de 5h','Difficulté élevée',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,8,1),
-('Killing Floor 3 Max','Ne pas mourir 5 parties différentes','Difficulté max',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,9,1),
-('Skyrim Dragon Fight','Tuer le dragon sans armes','Difficulté max',CURRENT_DATE,CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,10,1);
+INSERT INTO challenge (name, description, rules_games, date_open, date_finish, id_status, id_games, id_user) VALUES
+('WoW Mythic Key','Faire une clés mythique +20+ sans mourir','2 chest sur 8 donjons',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,1,1),
+('Elden Ring Naked Run','Faire une run sans équipement et juste un Arc','Arc obligatoire',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,2,1),
+('Street Fighter 6 20 Wins','Réussir 20 combats sans défaites avec le même personnage','Même personnage obligatoire',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,3,1),
+('Last Epoch Hardcore Max','Run hardcore jusqu''au niveau max et battre le dernier boss','Mode hardcore',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,4,1),
+('GW2 Arena Survivor','Survivre 10 minutes sans mourir','Arène',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,5,1),
+('Helldivers 2 Max Difficulty','Ne pas mourir lors d''une mission épique','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,6,1),
+('The Witcher 3 Max Run','Run difficulté max sans mourir','Tuer tous',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,7,1),
+('Dark Souls 3 Speedrun','Survivre sans mourir en moins de 5h','Difficulté élevée',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,8,1),
+('Killing Floor 3 Max','Ne pas mourir 5 parties différentes','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,9,1),
+('Skyrim Dragon Fight','Tuer le dragon sans armes','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,10,1);
 
 -- Participation (12 utilisateurs x 10 challenges = 120 lignes)
-INSERT INTO participation (date_inscription, time_realise, video, score, status_participation, id_challenge, id_user) VALUES
+INSERT INTO participation (created_at, time_realise, video, score, status_participation, id_challenge, id_user) VALUES
 -- Challenge 1
 ('2025-08-22','02:20:00','https://youtu.be/wow1',8600,'completed',1,1),
 ('2025-08-22','02:25:00','https://youtu.be/wow2',8500,'completed',1,2),

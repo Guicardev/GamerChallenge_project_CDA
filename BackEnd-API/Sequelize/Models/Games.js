@@ -41,6 +41,7 @@ Games.init(
   {
     sequelize: client,
     tableName: "games",
+    timestamps: false,
   }
 );
 

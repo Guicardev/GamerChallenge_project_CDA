@@ -16,8 +16,9 @@ Categories.init(
     },
   },
   {
-    sequelize : client,
+    sequelize: client,
     tableName: "categories",
+    timestamps: false,
   }
 );
 
