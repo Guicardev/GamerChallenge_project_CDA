@@ -56,6 +56,7 @@
       max-height: 500px; // Hauteur suffisante pour afficher tous les éléments
       padding: 1rem 0; // Espace interne pour le menu
       border: 1px Solid $text-light;
+      border-radius: 10px;
     }
 
     .menu__item {
