@@ -1,19 +1,18 @@
+import Navbar from "../NavBar/Navbar";
 import "./Header.scss";
+import logo from "../../assets/icons/logo.jpg";
 
 function Header() {
   return (
     <header className="header">
       <div className="header__logo">
-        <img src="../../assets/icons/logo.jpg" alt="Logo" />
+        <a href="/">
+        <img src={logo} alt="Logo" />
+        </a>
       </div>
-      <nav className="header__nav">
-        <a href="#">Actus</a>
-        <a href="#">Jeux</a>
-        <a href="#">Tendance</a>
-        <a href="#">À propos</a>
-      </nav>
+        <Navbar />
       <div className="header__auth">
-        <a href="#">Se connecter / S’inscrire</a>
+        <a href="#" className="login">Se connecter / S’inscrire</a>
       </div>
     </header>
   );

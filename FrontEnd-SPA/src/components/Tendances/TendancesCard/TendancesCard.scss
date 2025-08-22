@@ -1,0 +1,60 @@
+@use "../../../assets/styles/variables" as *;
+
+
+
+
+
+
+.tendance-card {
+  display: block;
+  width: 100%; // ou une largeur fixe, par exemple 300px
+  max-width: 300px; // Largeur maximale pour une carte
+  height: 200px; // Hauteur fixe pour uniformiser les cartes
+  border-radius: 8px;
+  overflow: hidden; // Cache ce qui dépasse du border-radius
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  scroll-snap-align: start; // Aligne le début de la carte au début du conteneur
+
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  &__background {
+    width: 100%; // Prend toute la largeur de la carte
+    height: 100%; // Prend toute la hauteur de la carte
+    background-size: cover; // L'image couvre toute la zone, sans déformation
+    background-position: center; // Centre l'image
+    background-repeat: no-repeat; // Évite la répétition de l'image
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  &__content {
+    width: 100%;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    color: white;
+    padding: 1rem;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem 0;
+    color: white;
+  }
+
+  &__user {
+    font-size: 0.9rem;
+    margin: 0;
+    opacity: 0.9;
+  }
+}

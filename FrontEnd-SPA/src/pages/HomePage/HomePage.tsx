@@ -1,32 +1,19 @@
-import "./HomePage.scss";
+import About from "../../components/About/About";
+import ChallengeView from "../../components/Challenge/ChallengesView/ChallengeView";
+import Leaderboard from "../../components/Leaderboard/Leaderboard";
+import { TendancesView } from "../../components/Tendances/Tendances";
 
+import "./HomePage.scss";
 function HomePage() {
   return (
     <div className="homePage">
-      <div className="about-us">
-        <h2>Qui somme nous ?</h2>
+      <About/>
+      
+      <ChallengeView/>
 
-        <p>Lorem Ipsum......</p>
+      <TendancesView/>
 
-        <button>Voir plus</button>
-      </div>
-
-      <div className="challenge">
-        <h2>Top 5 des défis</h2>
-        <article>Données........</article>
-        <button>Voir plus</button>
-      </div>
-
-      <div className="actuality">
-        <h2>Actualité</h2>
-        <article>Données.....</article>
-        <button>Voir plus</button>
-      </div>
-
-      <div className="leaderboard">
-        <h2>Leaderboard</h2>
-        <article>Données........</article>
-      </div>
+      <Leaderboard/>
     </div>
   );
 }
