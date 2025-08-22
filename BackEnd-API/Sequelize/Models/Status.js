@@ -5,7 +5,13 @@ class Status extends Model {}
 
 Status.init(
   {
-    name_status: {
+    id_status: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+
+    name: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,
