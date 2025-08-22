@@ -1,0 +1,121 @@
+@use "../../assets/styles/_variables" as* ;
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: $bg-dark;
+  color: $text-color;
+  position: relative;
+
+  &__logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  &__burger {
+    cursor: pointer;
+    width: $burger-width;
+    height: 20px;
+    position: relative;
+    z-index: 1001;
+
+    .burger__line {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: $text-color;
+      margin: 4px 0;
+      transition: all $transition-speed ease-in-out;
+    }
+  }
+
+  &__menu {
+    // Styles par défaut (mobile)
+    position: absolute;
+    top: 10%; // Positionne le menu juste en dessous du burger
+    left: 25%;
+    width: 50%; // Prend toute la largeur du parent
+    max-height: 0; // Hauteur nulle par défaut
+    overflow: hidden; // Cache le contenu quand max-height = 0
+    background-color: $secondary-bg;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    transition: max-height $transition-speed ease-in-out;
+    z-index: 1000;
+    text-align: center;
+    
+    
+
+    &.active {
+      max-height: 500px; // Hauteur suffisante pour afficher tous les éléments
+      padding: 1rem 0; // Espace interne pour le menu
+      border: 1px Solid $text-light;
+      border-radius: 10px;
+    }
+
+    .menu__item {
+      margin: 1.5rem 0;
+
+      .menu__link {
+        color: $text-color;
+        text-decoration: none;
+        font-size: 1.2rem;
+        transition: color $transition-speed;
+
+        &:hover {
+          color: $primary-bg;
+        }
+      }
+    }
+  }
+
+
+  // Animation du burger (active)
+  .burger.active {
+    .burger__line {
+      &:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      &:nth-child(2) {
+        opacity: 0;
+      }
+      &:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+    }
+  }
+}
+
+// Version desktop (à partir de 768px)
+@media screen and (min-width: 768px) {
+  .navbar {
+    padding: 1rem 2rem;
+
+    &__burger {
+      display: none; // Masqué sur desktop
+    }
+
+     &__menu {
+      display: flex;
+      position: static; // Position normale dans le flux
+      max-height: none; 
+      width: auto;
+      height: auto;
+      flex-direction: row; // Menu horizontal
+      justify-content: flex-end;
+      align-items: center;
+      margin-left: auto;
+      background-color: $bg-dark;
+
+      .menu__item {
+        margin: 0 0 0 1.5rem;
+      }
+    }
+  }
+}

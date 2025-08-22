@@ -1,0 +1,75 @@
+@use '../../../assets/styles/variables' as *;
+
+// Styles par défaut (mobile : 2 cartes par ligne)
+.challenge-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  background-color: $secondary-bg;
+  border-radius: 5px;
+  border: 1px solid $light-bg;
+  box-shadow: 0 4px 6px $bg-dark;
+}
+
+.challenge-grid {
+  display: flex;
+  overflow-x: auto; 
+  padding: 0.5rem;
+  gap: 0.5rem;
+  width: 100%;
+  box-shadow: inset 0 0 8px $text-light;
+  border: 1px solid $text-color;
+  background-color: $bg-dark;
+
+  & > * {
+    min-width: calc(50% - 0.5rem); 
+    flex-shrink: 0;
+  }
+}
+
+.btnVoirPlus {
+  align-self: center;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  padding: 0.5rem;
+}
+
+
+// Adaptation pour les écrans moyens (3 cartes par ligne)
+@media (min-width: 576px) {
+  .challenge-grid {
+    & > * {
+      min-width: calc((100% - 2 * 0.5rem) / 3); // 3 cartes par ligne
+    }
+  }
+}
+
+// Adaptation pour les écrans larges (5 cartes par ligne)
+@media (min-width: 768px) {
+  .challenge-wrapper {
+    gap: 1rem;
+    padding: 1rem;
+    box-shadow: 0 8px 12px $bg-dark;
+  }
+
+  .challenge-grid {
+    overflow: hidden; // Pas de défilement sur desktop
+    padding: 1rem;
+    gap: 1rem;
+
+    & > * {
+      min-width: calc((100% - 4 * 1rem) / 5); // 5 cartes par ligne
+      flex: 1;
+    }
+  }
+
+  .btnVoirPlus {
+    align-self: flex-end;
+    width: auto;
+    margin: 0;
+    
+  }
+}
