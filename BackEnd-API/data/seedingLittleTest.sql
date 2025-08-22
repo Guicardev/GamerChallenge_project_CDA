@@ -13,15 +13,15 @@ INSERT INTO "users" ("pseudo", "mail", "password", "avatar", "biography", "profi
 ('Charlie', 'charlie@example.com', 'charliePass!', NULL, 'Challenge creator', true, 1);
 
 -- Status
-INSERT INTO "status" ("name_status", "color") VALUES
+INSERT INTO status (name_status, color) VALUES
+-- Partie de status des challenges
 ('Ouvert','#089c1b'),
 ('Terminé','#ff0000'),
-('En cours','#ffa500');
-
--- Partie de status de requête de supression du challenge 
-('Supprimé','#FF0000 '), -- uniquement par les Admin ou modérateurs
-('Demande de suppression', '#FFA500') -- par l'auteur du challenge ADD
-('Demande rejetée', '#FFD700'), -- signalement de couleur une fois la demande rejeté 
+('En cours','#ffa500'),
+-- Partie de status de requête de suppression du challenge
+('Supprimé','#FF0000'), -- uniquement par les Admin ou modérateurs
+('Demande de suppression', '#FFA500'), -- par l'auteur du challenge
+('Demande rejetée', '#FFD700'); -- signalement une fois la demande rejetée
 
 -- Games
 INSERT INTO "games" ("name", "description", "release_date", "background_image") VALUES

@@ -4,16 +4,16 @@ BEGIN;
 INSERT INTO role (name_role) VALUES
 ('admin'),
 ('moderateur'),
-('utilisateur'),
+('utilisateur');
 
 
 -- Users
 INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_role) VALUES
 ('AdminUser','admin@example.com','AdminPass123!','https://i.pravatar.cc/150?img=1','Administrateur principal',true,1),
 ('ModUser1','mod1@example.com','ModPass123!','https://i.pravatar.cc/150?img=2','Modérateur',true,2),
-('ModUser2','mod2@example.com','ModePass123!','https://i.pravatar.cc/150?img=3','Modérateur',true,2),
-('ModUser3','mod3@example.com','MoPass123!','https://i.pravatar.cc/150?img=4','Modérateur',true,2),
-('ModUser4','mod4@example.com','MotPass123!','https://i.pravatar.cc/150?img=5','Modérateur',true,2),
+('ModUser2','mod2@example.com','ModePass124!','https://i.pravatar.cc/150?img=3','Modérateur',true,2),
+('ModUser3','mod3@example.com','MoPass1235!','https://i.pravatar.cc/150?img=4','Modérateur',true,2),
+('ModUser4','mod4@example.com','MotPass124!','https://i.pravatar.cc/150?img=5','Modérateur',true,2),
 ('User1','user1@example.com','UserPass123!','https://i.pravatar.cc/150?img=6','Joueur passionné',true,3),
 ('User2','user2@example.com','UserPass1234!','https://i.pravatar.cc/150?img=7','Joueur passionné',true,3),
 ('User3','user3@example.com','UserPass1235!','https://i.pravatar.cc/150?img=8','Joueur passionné',true,3),
@@ -24,15 +24,14 @@ INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_
 
 -- Status
 INSERT INTO status (name_status, color) VALUES
--- Partie de status des challenges 
+-- Partie de status des challenges
 ('Ouvert','#089c1b'),
 ('Terminé','#ff0000'),
-('En cours','#ffa500');
-
--- Partie de status de requête de supression du challenge 
-('Supprimé','#FF0000 '), -- uniquement par les Admin ou modérateurs
-('Demande de suppression', '#FFA500') -- par l'auteur du challenge ADD
-('Demande rejetée', '#FFD700'), -- signalement de couleur une fois la demande rejeté 
+('En cours','#ffa500'),
+-- Partie de status de requête de suppression du challenge
+('Supprimé','#FF0000'), -- uniquement par les Admin ou modérateurs
+('Demande de suppression', '#FFA500'), -- par l'auteur du challenge
+('Demande rejetée', '#FFD700'); -- signalement une fois la demande rejetée
 
 
 -- Games
