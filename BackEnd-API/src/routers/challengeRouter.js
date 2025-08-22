@@ -1,12 +1,21 @@
-import { Router } from 'express';
+import { Router } from "express";
+import { challengeController } from "../controllers/challengeControllers.js";
+import { validatePositiveInt } from "../middlewares/validate/validateInt.js";
 
 const challengeRouter = Router();
 
+// Routes pour tous les challenges
 challengeRouter
-    .route('/challenge')
-    .get('/', challengeController.getAllChallenge)
-    .post('/', challengeController.createChallenge)
-    .patch('/:id', challengeController.updateChallenge)
-    .delete('/:id', challengeController.getAllChallenge);
+  .route("/")
+  .get(challengeController.getAllChallenge)
+  .post(challengeController.createChallenge);
+
+// Routes pour les challenges spécifique > par ID
+challengeRouter
+  .route("/:id")
+  .all(validatePositiveInt("id"))
+  .get(challengeController.getOneChallenge)
+  // .patch(challengeController.updateChallenge) > à faire plus tard avec API
+  .delete(challengeController.deleteChallenge);
 
 export { challengeRouter };

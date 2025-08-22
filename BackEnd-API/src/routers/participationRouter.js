@@ -1,4 +1,4 @@
-import { Router } from 'express';
+/* import { Router } from 'express';
 
 const participationRouter = Router();
 
@@ -23,3 +23,4 @@ participationRouter.delete(
 );
 
 export { participationRouter };
+ */

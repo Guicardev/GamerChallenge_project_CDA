@@ -33,10 +33,10 @@ CREATE TABLE "users" (
 -- Table status
 CREATE TABLE "status" (
     "id_status" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "name_status" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
     "color" VARCHAR(7) NOT NULL DEFAULT '#089c1b',
 
-    CONSTRAINT "ck_status_name_not_empty" CHECK (LENGTH(TRIM("name_status")) > 0),
+    CONSTRAINT "ck_status_name_not_empty" CHECK (LENGTH(TRIM("name")) > 0),
     CONSTRAINT "ck_color_format" CHECK ("color" ~ '^#[0-9A-Fa-f]{6}$')
 );
 
@@ -74,7 +74,8 @@ CREATE TABLE "challenge" (
     "name" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "rules_games" TEXT NOT NULL,
-    "date_create" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "created_at" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "updated_at" DATE NOT NULL DEFAULT CURRENT_DATE,
     "date_open" TIMESTAMP NOT NULL,
     "date_finish" TIMESTAMP NOT NULL,
     "id_status" INT NOT NULL,
@@ -91,8 +92,9 @@ CREATE TABLE "challenge" (
 -- Table participation
 CREATE TABLE "participation" (
     "id_participation" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "date_inscription" DATE NOT NULL DEFAULT CURRENT_DATE,
-    "temps_realise" INTERVAL NOT NULL,
+    "created_at" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "updated_at" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "time_realise" INTERVAL NOT NULL,
     "video" TEXT NOT NULL,
     "score" INT,
     "status_participation" TEXT NOT NULL DEFAULT 'registered',

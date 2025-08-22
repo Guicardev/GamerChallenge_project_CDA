@@ -13,10 +13,15 @@ INSERT INTO "users" ("pseudo", "mail", "password", "avatar", "biography", "profi
 ('Charlie', 'charlie@example.com', 'charliePass!', NULL, 'Challenge creator', true, 1);
 
 -- Status
-INSERT INTO "status" ("name_status", "color") VALUES
-('Open', '#089c1b'),
-('Closed', '#c10808'),
-('Ongoing', '#f4a300');
+INSERT INTO status (name_status, color) VALUES
+-- Partie de status des challenges
+('Ouvert','#089c1b'),
+('Terminé','#ff0000'),
+('En cours','#ffa500'),
+-- Partie de status de requête de suppression du challenge
+('Supprimé','#FF0000'), -- uniquement par les Admin ou modérateurs
+('Demande de suppression', '#FFA500'), -- par l'auteur du challenge
+('Demande rejetée', '#FFD700'); -- signalement une fois la demande rejetée
 
 -- Games
 INSERT INTO "games" ("name", "description", "release_date", "background_image") VALUES
@@ -41,7 +46,7 @@ INSERT INTO "challenge" ("name", "description", "rules_games", "date_open", "dat
 ('Speed Run X Marathon', 'Atteindre le score maximum', 'Utiliser uniquement les routes officielles', '2025-08-21 09:00:00', '2025-08-28 23:59:59', 3, 2, 3);
 
 -- Participation
-INSERT INTO "participation" ("temps_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
+INSERT INTO "participation" ("time_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
 ('01:45:00', 'https://youtu.be/video1', 9500, 'completed', 1, 1),
 ('01:50:30', 'https://youtu.be/video2', 9200, 'completed', 1, 2),
 ('00:25:10', 'https://youtu.be/video3', 15000, 'in_progress', 2, 1);

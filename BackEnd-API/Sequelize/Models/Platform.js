@@ -12,8 +12,9 @@ Platform.init(
         },
     },
     {
-        client,
+        sequelize : client,
         tableName: 'platform',
+        timestamps: false,
     },
 );
 

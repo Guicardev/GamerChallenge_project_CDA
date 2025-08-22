@@ -1,4 +1,4 @@
-import { Router } from 'express';
+/* import { Router } from 'express';
 
 const userRouter = Router();
 
@@ -16,3 +16,4 @@ userRouter.get('/leaderboard', userController.getBestsUser);
 userRouter.post('/register', userController.createUser);
 
 export { userRouter };
+ */

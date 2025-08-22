@@ -12,8 +12,9 @@ Role.init(
         },
     },
     {
-        client,
+        sequelize : client,
         tableName: 'role',
+        timestamps: false,
     },
 );
 
