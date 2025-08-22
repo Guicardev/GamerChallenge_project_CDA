@@ -92,7 +92,7 @@ CREATE TABLE "challenge" (
 CREATE TABLE "participation" (
     "id_participation" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     "date_inscription" DATE NOT NULL DEFAULT CURRENT_DATE,
-    "temps_realise" INTERVAL NOT NULL,
+    "time_realise" INTERVAL NOT NULL,
     "video" TEXT NOT NULL,
     "score" INT,
     "status_participation" TEXT NOT NULL DEFAULT 'registered',

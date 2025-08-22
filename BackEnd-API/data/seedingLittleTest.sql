@@ -46,7 +46,7 @@ INSERT INTO "challenge" ("name", "description", "rules_games", "date_open", "dat
 ('Speed Run X Marathon', 'Atteindre le score maximum', 'Utiliser uniquement les routes officielles', '2025-08-21 09:00:00', '2025-08-28 23:59:59', 3, 2, 3);
 
 -- Participation
-INSERT INTO "participation" ("temps_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
+INSERT INTO "participation" ("time_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
 ('01:45:00', 'https://youtu.be/video1', 9500, 'completed', 1, 1),
 ('01:50:30', 'https://youtu.be/video2', 9200, 'completed', 1, 2),
 ('00:25:10', 'https://youtu.be/video3', 15000, 'in_progress', 2, 1);

@@ -75,7 +75,7 @@ INSERT INTO "challenge" ("name", "description", "rules_games", "date_open", "dat
 ('Skyrim Dragon Challenge', 'Tuer les dragons sans armes en difficulté maximum', 'Pas utiliser d’armes', '2025-08-29 10:00:00', '2025-09-14 23:59:59', 1, 10, 1);
 
 -- Participation (exemple de quelques participations aléatoires)
-INSERT INTO "participation" ("temps_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
+INSERT INTO "participation" ("time_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
 ('02:30:00', 'https://youtu.be/wow_run1', 8500, 'completed', 1, 6),
 ('03:15:00', 'https://youtu.be/elden1', 9200, 'completed', 2, 7),
 ('01:40:00', 'https://youtu.be/sf6_1', 9800, 'completed', 3, 4),

@@ -1,7 +1,3 @@
-//import Client Sequelize
-
-import { client } from "./client.js";
-
 // Import models
 import { Categories } from "./Models/Categories.js";
 import { Challenge } from "./Models/Challenge.js";
@@ -195,5 +191,4 @@ export {
   Games,
   Challenge,
   Categories,
-  client,
 };
