@@ -6,7 +6,9 @@ function Header() {
   return (
     <header className="header">
       <div className="header__logo">
+        <a href="/">
         <img src={logo} alt="Logo" />
+        </a>
       </div>
         <Navbar />
       <div className="header__auth">
