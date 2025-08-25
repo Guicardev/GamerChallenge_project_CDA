@@ -37,7 +37,7 @@ const challengeController = {
   },
 
   // On vient récupérer un challenge par son ID
-  async getOneChallenge(_req, res, next) {
+  async getOneChallenge(req, res, next) {
     const { id } = req.params;
 
     const challenge = await Challenge.findByPk(id, {

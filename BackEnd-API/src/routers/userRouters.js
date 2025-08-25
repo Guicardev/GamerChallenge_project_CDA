@@ -3,6 +3,8 @@ import { userController } from "../controllers/userController.js";
 
 const userRouter = Router();
 
+userRouter.route("/register").post(userController.register);
+
 //Routes standard User
 userRouter
   .route("/profile/:id")
