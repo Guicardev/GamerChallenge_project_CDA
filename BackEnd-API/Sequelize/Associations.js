@@ -38,7 +38,7 @@ User.belongsToMany(Participation, {
 Participation.belongsToMany(User, {
   through: "vote",
   foreignKey: "id_participation",
-  otherKey: "user_id",
+  otherKey: "id_user",
   as: "voted_users",
   timestamps: false,
   onDelete: "CASCADE",
@@ -167,7 +167,6 @@ Platform.belongsToMany(Games, {
   timestamps: false,
   as: "games_supported",
 });
-
 
 export {
   User,
