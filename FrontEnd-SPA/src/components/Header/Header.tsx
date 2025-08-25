@@ -26,7 +26,7 @@ export default function Header() {
   const handleSubmitRegister = (data: FormData) => {
     console.log("Données du formulaire :", data);
 
-
+    
     //?  envoi des données au backend
 
 

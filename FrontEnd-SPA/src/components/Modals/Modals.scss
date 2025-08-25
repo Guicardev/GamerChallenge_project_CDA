@@ -26,7 +26,6 @@
 
 .modal-content {
   background-color: $secondary-bg;
-  
   padding: 2rem;
   border-radius: 10px;
   width: 90%;
@@ -35,6 +34,20 @@
   overflow-y: auto;
   position: relative;
   border: 1px solid $text-light;
+  z-index: 1002;
+
+  // Styles initiaux pour l'animation
+  transform: scale(0.5);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.3s ease-in-out;
+
+  // Classe pour l'instent' animé
+  &.animate-in {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .modal-close {

@@ -16,7 +16,7 @@ type RegisterModalProps = {
 
 export default function RegisterModal({ onSubmit }: RegisterModalProps) {
 
-    //Definition des donction de State React pour les données du formulaire 
+    //Definition des fonction de State React pour les données du formulaire 
     const [formData, setFormData] = useState<FormData>({
         pseudo: '',
         email: '',
