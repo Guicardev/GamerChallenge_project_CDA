@@ -40,6 +40,7 @@ export const signUpLimiter = rateLimit({
 // limiter pour la route challenge
 export const challengeLimiter = rateLimit({
   windowMs: 10 * 60 * 1000, // 10min durée de la fenêtre de limitation maximum avant la remise à 0 du compteurs
+  // Pour faire un test avec insomnia réduire le nombre de requête maximum à 5 par exemple et send rapidement
   max: 50, // c'est le nombre de requête maximum par IP
   standardHeaders: true,
   legacyHeaders: false,

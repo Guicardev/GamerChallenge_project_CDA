@@ -6,7 +6,7 @@ import { challengeLimiter } from "../middlewares/rateLimiting/rateLimiting.js";
 const challengeRouter = Router();
 
 // Applique le limiter à toutes les routes de ce router
-challengeController.use(challengeLimiter);
+challengeRouter.use(challengeLimiter);
 
 // Routes pour tous les challenges
 challengeRouter
