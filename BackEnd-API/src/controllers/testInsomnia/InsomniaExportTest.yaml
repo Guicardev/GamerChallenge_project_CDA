@@ -1,0 +1,115 @@
+type: collection.insomnia.rest/5.0
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1743596475159
+  modified: 1743596475159
+collection:
+  - url: http://localhost:3000/api/challenge/16
+    name: getOneChallenge
+    meta:
+      id: req_babbb6c3cdb64724b2b9b23788f0cb60
+      created: 1743603220472
+      modified: 1756125354210
+      isPrivate: false
+      sortKey: -1743603220472
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.0.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/challenge
+    name: getAllChallenge
+    meta:
+      id: req_79ea60448a4240a1a72e7e387c1f01bd
+      created: 1744806317786
+      modified: 1755873449765
+      isPrivate: false
+      sortKey: -1744806317786
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.0.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/challenge/
+    name: createChallenge
+    meta:
+      id: req_36555da34eca4124b343f00871623f9f
+      created: 1756114744508
+      modified: 1756125230076
+      isPrivate: false
+      sortKey: -1743603220372
+    method: POST
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "name": "Test delete",
+          "description": "Challenge pour test",
+          "rules_games": "Règles du challenge",
+          "date_open": "2025-08-25T12:00:00.000Z",
+          "date_finish": "2025-09-15T12:00:00.000Z",
+          "id_status": 1,
+          "id_games": 1,
+          "id_user": 1
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/challenge/18
+    name: deleteChallenge
+    meta:
+      id: req_69fffc498a9e4a198a36620642507794
+      created: 1756116345705
+      modified: 1756125928991
+      isPrivate: false
+      sortKey: -1743603220272
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/11.0.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1743599435761
+    modified: 1743599435761
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1743599435564
+    modified: 1743599435564
+    isPrivate: false
