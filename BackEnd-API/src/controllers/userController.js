@@ -9,16 +9,37 @@ import argon2 from "argon2";
 import { userSchema } from "../schemas/userSchema.js";
 
 import { Sequelize } from "sequelize";
+import { Op } from "sequelize";
 
 const userController = {
   async register(req, res) {
-    const { value } = userSchema.validate(req.body);
+    const { error, value } = userSchema.validate(req.body);
+
+    if (error) {
+      return res.status(400).json({
+        error: "Validation error",
+        details: error.details.map((e) => e.message),
+      });
+    }
 
     const { pseudo, mail, password, avatar, biography, profil_public } = value;
 
-    const existingUser = await User.findOne({ where: { mail } });
+    const existingUser = await User.findOne({
+      where: {
+        [Op.or]: [{ mail }, { pseudo }],
+      },
+    });
+
     if (existingUser) {
-      return res.status(409).json({ error: "Cet email est déjà utilisé." });
+      let message = "Cet utilisateur existe déjà.";
+
+      if (existingUser.mail === mail) {
+        message = "Cet email est déjà utilisé.";
+      } else if (existingUser.pseudo === pseudo) {
+        message = "Ce pseudo est déjà utilisé.";
+      }
+
+      return res.status(409).json({ error: message });
     }
 
     const hashedPassword = await argon2.hash(password);
@@ -71,22 +92,36 @@ const userController = {
   async EditUserInfo(req, res) {
     const userId = req.params.id;
 
-    const { value } = userSchema.validate(req.body);
+    const { error, value } = userSchema.validate(req.body);
+
+    if (error) {
+      return res.status(400).json({
+        error: "Validation error",
+        details: error.details.map((e) => e.message),
+      });
+    }
 
     const { pseudo, avatar, biography, profil_public, password } = value;
 
+    const existingUser = await User.findOne({
+      where: { pseudo },
+    });
+
+    if (existingUser) {
+      return res.status(409).json({ error: "Ce pseudo est déjà utilisé." });
+    }
+
     const userToUpdate = await User.findByPk(userId);
+
+    const hashedPassword = await argon2.hash(password);
 
     const updateData = {
       pseudo,
       avatar,
       biography,
       profil_public,
+      password: hashedPassword,
     };
-
-    if (password) {
-      updateData.password = await argon2.hash(password);
-    }
 
     const updatedUser = await userToUpdate.update(updateData);
 
