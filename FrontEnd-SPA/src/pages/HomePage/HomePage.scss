@@ -1,10 +1,11 @@
-@import "../../assets/styles/variables.scss";
+@use "../../assets/styles/_variables" as *;
 
 .homePage {
   display: flex;
   flex-direction: column;
   gap: 2rem;
   padding: 1rem;
+  background-color: $primary-bg;
 }
 
 .about-us {
@@ -13,30 +14,16 @@
   border-radius: 8px;
 }
 
-.challenge {
-  background-color: $secondary-bg;
-  padding: 1rem;
-  border-radius: 8px;
-}
 
-.actuality {
-  background-color: $secondary-bg;
-  padding: 1rem;
-  border-radius: 8px;
-}
 
-.leaderboard {
-  background-color: $secondary-bg;
-  padding: 1rem;
-  border-radius: 8px;
-}
+
 
 h2 {
   color: $text-color;
   margin-bottom: 1rem;
 }
 
-button {
+/*button {
   display: inline-block;
   background-color: $light-bg;
   color: $text-color;
@@ -50,6 +37,14 @@ button {
     background-color: $accent-color;
     color: #000;
   }
+}*/
+
+.section-title {
+    width: fit-content;
+    box-shadow: 0 0 8px $text-color;
+    padding: 0.5rem;
+    border-radius: 10px;
+    background-color: $bg-dark;
 }
 
 @media screen and (min-width: 1024px) {
@@ -78,6 +73,6 @@ button {
   .leaderboard {
     grid-area: leaderboard;
     align-self: start;
-    height: 95%;
+    height: 100%;
   }
 }

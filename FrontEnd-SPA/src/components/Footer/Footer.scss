@@ -1,4 +1,4 @@
-@import "../../assets/styles/variables.scss";
+@use "../../assets/styles/variables" as *;
 
 .footer {
   background: $bg-dark;
@@ -8,7 +8,8 @@
 
   &__socials {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-evenly;
     align-items: center;
     gap: 1rem;
     margin-bottom: 1rem;
