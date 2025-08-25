@@ -1,8 +1,12 @@
 import { Router } from "express";
 import { challengeController } from "../controllers/challengeControllers.js";
 import { validatePositiveInt } from "../middlewares/validate/validateInt.js";
+import { challengeLimiter } from "../middlewares/rateLimiting/rateLimiting.js";
 
 const challengeRouter = Router();
+
+// Applique le limiter à toutes les routes de ce router
+challengeRouter.use(challengeLimiter);
 
 // Routes pour tous les challenges
 challengeRouter
