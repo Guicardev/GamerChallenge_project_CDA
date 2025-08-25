@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors"; 
-import { helmet } from "./src/middlewares/helmet/helmet.js"
+import { helmetMiddleware } from "./src/middlewares/helmet/helmet.js"
 import { router } from "./src/router.js";
 import { notFound } from "./src/middlewares/errors/notFound.js";
 import { errorHandler } from "./src/middlewares/errors/errorHandler.js";
@@ -33,7 +33,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Application Helmet
-helmet(app);
+helmetMiddleware(app);
 
 //Import Router / Ecoute serveur
 app.use(router);

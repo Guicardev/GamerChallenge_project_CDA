@@ -1,4 +1,4 @@
-import helmet from 'helmet'; 
+import helmet from "helmet"; 
 
 const helmetMiddleware = (app) => {
   // Configuration par défaut
@@ -56,4 +56,4 @@ const helmetMiddleware = (app) => {
   );
 };
 
-export {helmet} ; 
+export {helmetMiddleware} ; 
