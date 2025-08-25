@@ -25,3 +25,16 @@ export const loginLimiter = rateLimit({
   },
 });
 // app.use("/api/auth/login", loginLimiter); ça sera à mettre sur cette route par exemple (futur route)
+
+// limiter pour la route challenge
+export const challengeLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 le temps données pour le maximum de requête
+  max: 50, // c'est le nombre de requête maximum par IP
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    status: 429,
+    error: "Trop de demande envoyé",
+    message: "Trop de tentative, merci de revenir plus tards",
+  },
+});
