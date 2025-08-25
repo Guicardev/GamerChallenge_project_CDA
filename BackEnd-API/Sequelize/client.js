@@ -1,12 +1,18 @@
 import { Sequelize } from "sequelize";
-import "dotenv/config";
 
-const client = new Sequelize(
-  `postgres://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_HOST}:${process.env.DB_PORT}/${process.env.DB_NAME}`,
-  {
-    dialect: "postgres",
-    logging: false,
-  }
-);
+// On récupère les variables d'environnement
+const { DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME } = process.env;
+
+// Connexion Sequelize
+const client = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
+  host: DB_HOST,
+  port: DB_PORT,
+  dialect: "postgres",
+  define: {
+    createdAt: "created_at",
+    updatedAt: "updated_at",
+    underscored: true,
+  },
+});
 
 export { client };

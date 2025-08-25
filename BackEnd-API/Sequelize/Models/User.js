@@ -66,6 +66,7 @@ User.init(
   {
     sequelize: client,
     tableName: "users",
+    timestamps: false,
   }
 );
 

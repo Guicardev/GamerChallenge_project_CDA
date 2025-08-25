@@ -74,7 +74,8 @@ CREATE TABLE "challenge" (
     "name" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "rules_games" TEXT NOT NULL,
-    "date_create" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "created_at" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "updated_at" DATE NOT NULL DEFAULT CURRENT_DATE,
     "date_open" TIMESTAMP NOT NULL,
     "date_finish" TIMESTAMP NOT NULL,
     "id_status" INT NOT NULL,
@@ -91,7 +92,8 @@ CREATE TABLE "challenge" (
 -- Table participation
 CREATE TABLE "participation" (
     "id_participation" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "date_inscription" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "created_at" DATE NOT NULL DEFAULT CURRENT_DATE,
+    "updated_at" DATE NOT NULL DEFAULT CURRENT_DATE,
     "time_realise" INTERVAL NOT NULL,
     "video" TEXT NOT NULL,
     "score" INT,

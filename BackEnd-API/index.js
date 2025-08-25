@@ -1,18 +1,46 @@
 import "dotenv/config";
 import express from "express";
+import cors from "cors";
 import { router } from "./src/router.js";
+import { notFound } from "./src/middlewares/errors/notFound.js";
+import { errorHandler } from "./src/middlewares/errors/errorHandler.js";
+
 const app = express();
+
+// Ici on vient indiquer que tous le monde à le droit à se connecter à notre API
+// app.use(
+//     cors('*')
+// );
+
+// On vient limiter par des autorisations
+app.use(
+  cors({
+    // Les URL autorisés à nous requêter
+    origin: [
+      "http://localhost:5500",
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      "http://localhost:5174",
+      "http://127.0.0.1:5174",
+    ],
+  })
+);
 
 //Congiguration Express
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-//Environment
-const port = process.env.PORT || 3000;
-
 //Import Router / Ecoute serveur
 app.use(router);
 
+// Middleware 404
+app.use(notFound);
+
+// Middleware global des erreurs
+app.use(errorHandler);
+
+//Environment
+const port = process.env.PORT; /*|| 3000;*/
 app.listen(port, () => {
   console.log(`listening at http://localhost:${port}`);
 });

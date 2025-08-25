@@ -4,11 +4,17 @@ import { client } from "../client.js";
 class Role extends Model {}
 
 Role.init(
-  {
-    name: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      unique: true,
+    {
+        name: {
+            type: DataTypes.STRING,
+            allowNull: false,
+            unique: true,
+        },
+    },
+    {
+        sequelize : client,
+        tableName: 'role',
+        timestamps: false,
     },
   },
   {

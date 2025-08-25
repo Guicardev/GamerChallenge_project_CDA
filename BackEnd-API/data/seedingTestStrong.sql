@@ -10,22 +10,27 @@ INSERT INTO "role" ("name_role") VALUES
 INSERT INTO "users" ("pseudo", "mail", "password", "avatar", "biography", "profil_public", "id_role") VALUES
 ('AdminUser', 'admin@example.com', 'AdminPass123', 'https://i.pravatar.cc/150?img=10', 'Administrateur principal', true, 1),
 ('Mod1', 'mod1@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=11', 'Modérateur', true, 2),
-('Mod2', 'mod2@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=12', 'Modérateur', true, 2),
-('Mod3', 'mod3@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=13', 'Modérateur', true, 2),
-('Mod4', 'mod4@example.com', 'ModPass123', 'https://i.pravatar.cc/150?img=14', 'Modérateur', true, 2),
+('Mod2', 'mod2@example.com', 'ModPass124', 'https://i.pravatar.cc/150?img=12', 'Modérateur', true, 2),
+('Mod3', 'mod3@example.com', 'ModPass125', 'https://i.pravatar.cc/150?img=13', 'Modérateur', true, 2),
+('Mod4', 'mod4@example.com', 'ModPass126', 'https://i.pravatar.cc/150?img=14', 'Modérateur', true, 2),
 ('User1', 'user1@example.com', 'UserPass123', 'https://i.pravatar.cc/150?img=15', 'Gamer passionné', true, 3),
-('User2', 'user2@example.com', 'UserPass123', 'https://i.pravatar.cc/150?img=16', 'Speedrunner', true, 3),
-('User3', 'user3@example.com', 'UserPass123', NULL, 'Challenge lover', true, 3),
-('User4', 'user4@example.com', 'UserPass123', NULL, 'Casual player', true, 3),
-('User5', 'user5@example.com', 'UserPass123', NULL, 'Hardcore gamer', true, 3),
-('User6', 'user6@example.com', 'UserPass123', NULL, 'Streamer', true, 3),
-('User7', 'user7@example.com', 'UserPass123', NULL, 'Competitive gamer', true, 3);
+('User2', 'user2@example.com', 'UserPass124', 'https://i.pravatar.cc/150?img=16', 'Speedrunner', true, 3),
+('User3', 'user3@example.com', 'UserPass125', NULL, 'Challenge lover', true, 3),
+('User4', 'user4@example.com', 'UserPass126', NULL, 'Casual player', true, 3),
+('User5', 'user5@example.com', 'UserPass127', NULL, 'Hardcore gamer', true, 3),
+('User6', 'user6@example.com', 'UserPass128', NULL, 'Streamer', true, 3),
+('User7', 'user7@example.com', 'UserPass129', NULL, 'Competitive gamer', true, 3);
 
 -- Status
-INSERT INTO "status" ("name_status", "color") VALUES
-('Open', '#089c1b'),
-('Ongoing', '#f4a300'),
-('Closed', '#c10808');
+INSERT INTO status (name_status, color) VALUES
+-- Partie de status des challenges
+('Ouvert','#089c1b'),
+('Terminé','#ff0000'),
+('En cours','#ffa500'),
+-- Partie de status de requête de suppression du challenge
+('Supprimé','#FF0000'), -- uniquement par les Admin ou modérateurs
+('Demande de suppression', '#FFA500'), -- par l'auteur du challenge
+('Demande rejetée', '#FFD700'); -- signalement une fois la demande rejetée 
 
 -- Games
 INSERT INTO "games" ("name", "description", "release_date", "background_image") VALUES
@@ -70,7 +75,7 @@ INSERT INTO "challenge" ("name", "description", "rules_games", "date_open", "dat
 ('Skyrim Dragon Challenge', 'Tuer les dragons sans armes en difficulté maximum', 'Pas utiliser d’armes', '2025-08-29 10:00:00', '2025-09-14 23:59:59', 1, 10, 1);
 
 -- Participation (exemple de quelques participations aléatoires)
-INSERT INTO "participation" ("temps_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
+INSERT INTO "participation" ("time_realise", "video", "score", "status_participation", "id_challenge", "id_user") VALUES
 ('02:30:00', 'https://youtu.be/wow_run1', 8500, 'completed', 1, 6),
 ('03:15:00', 'https://youtu.be/elden1', 9200, 'completed', 2, 7),
 ('01:40:00', 'https://youtu.be/sf6_1', 9800, 'completed', 3, 4),

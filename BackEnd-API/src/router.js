@@ -7,10 +7,10 @@ import { challengeRouter } from "./routers/challengeRouter.js";
 const router = Router();
 
 // Branchement des routers
-router.use(userRouter);
-router.use(gamesRouter);
-router.use(participationRouter);
-router.use(challengeRouter);
+//router.use(userRouter);
+//router.use(gamesRouter);
+//router.use(participationRouter);
+router.use("/api/challenge", challengeRouter);
 
 router.get("/", (req, res) => {
   res.send("hello World!");

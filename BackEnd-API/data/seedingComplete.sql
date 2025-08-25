@@ -6,14 +6,13 @@ INSERT INTO role (name) VALUES
 ('moderateur'),
 ('utilisateur');
 
-
 -- Users
 INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_role) VALUES
 ('AdminUser','admin@example.com','AdminPass123!','https://i.pravatar.cc/150?img=1','Administrateur principal',true,1),
 ('ModUser1','mod1@example.com','ModPass123!','https://i.pravatar.cc/150?img=2','Modérateur',true,2),
-('ModUser2','mod2@example.com','ModePass123!','https://i.pravatar.cc/150?img=3','Modérateur',true,2),
-('ModUser3','mod3@example.com','MoPass123!','https://i.pravatar.cc/150?img=4','Modérateur',true,2),
-('ModUser4','mod4@example.com','MotPass123!','https://i.pravatar.cc/150?img=5','Modérateur',true,2),
+('ModUser2','mod2@example.com','ModPass124!','https://i.pravatar.cc/150?img=3','Modérateur',true,2),
+('ModUser3','mod3@example.com','MoPass1235!','https://i.pravatar.cc/150?img=4','Modérateur',true,2),
+('ModUser4','mod4@example.com','MotPass124!','https://i.pravatar.cc/150?img=5','Modérateur',true,2),
 ('User1','user1@example.com','UserPass123!','https://i.pravatar.cc/150?img=6','Joueur passionné',true,3),
 ('User2','user2@example.com','UserPass1234!','https://i.pravatar.cc/150?img=7','Joueur passionné',true,3),
 ('User3','user3@example.com','UserPass1235!','https://i.pravatar.cc/150?img=8','Joueur passionné',true,3),
@@ -24,9 +23,12 @@ INSERT INTO users (pseudo, mail, password, avatar, biography, profil_public, id_
 
 -- Status
 INSERT INTO status (name, color) VALUES
-('ouvert','#089c1b'),
-('fermé','#ff0000'),
-('en cours','#ffa500');
+('Ouvert','#089c1b'),
+('Terminé','#ff0000'),
+('En cours','#ffa500'),
+('Supprimé','#FF0000'),
+('Demande de suppression', '#FFA500'),
+('Demande rejetée', '#FFD700');
 
 -- Games
 INSERT INTO games (name, description, release_date, background_image) VALUES
@@ -70,52 +72,34 @@ INSERT INTO challenge (name, description, rules_games, date_open, date_finish, i
 ('Skyrim Dragon Fight','Tuer le dragon sans armes','Difficulté max',CURRENT_DATE,CURRENT_DATE + INTERVAL '30 days',1,10,1);
 
 -- Participation (12 utilisateurs x 10 challenges = 120 lignes)
--- Génération automatique avec temps, score et URLs fictifs
-INSERT INTO participation (time_realise, video, score, status_participation, id_challenge, id_user) VALUES
+INSERT INTO participation (created_at, time_realise, video, score, status_participation, id_challenge, id_user) VALUES
 -- Challenge 1
-('02:20:00','https://youtu.be/wow1',8600,'completed',1,1),
-('02:25:00','https://youtu.be/wow2',8500,'completed',1,2),
-('02:30:00','https://youtu.be/wow3',8400,'completed',1,3),
-('02:35:00','https://youtu.be/wow4',8300,'completed',1,4),
-('02:40:00','https://youtu.be/wow5',8200,'completed',1,5),
-('02:45:00','https://youtu.be/wow6',8100,'in_progress',1,6),
-('02:50:00','https://youtu.be/wow7',8000,'in_progress',1,7),
-('02:55:00','https://youtu.be/wow8',7900,'completed',1,8),
-('03:00:00','https://youtu.be/wow9',7800,'completed',1,9),
-('03:05:00','https://youtu.be/wow10',7700,'completed',1,10),
-('03:10:00','https://youtu.be/wow11',7600,'completed',1,11),
-('03:15:00','https://youtu.be/wow12',7500,'completed',1,12),
-
+('2025-08-22','02:20:00','https://youtu.be/wow1',8600,'completed',1,1),
+('2025-08-22','02:25:00','https://youtu.be/wow2',8500,'completed',1,2),
+('2025-08-22','02:30:00','https://youtu.be/wow3',8400,'completed',1,3),
+('2025-08-22','02:35:00','https://youtu.be/wow4',8300,'completed',1,4),
+('2025-08-22','02:40:00','https://youtu.be/wow5',8200,'completed',1,5),
+('2025-08-22','02:45:00','https://youtu.be/wow6',8100,'in_progress',1,6),
+('2025-08-22','02:50:00','https://youtu.be/wow7',8000,'in_progress',1,7),
+('2025-08-22','02:55:00','https://youtu.be/wow8',7900,'completed',1,8),
+('2025-08-22','03:00:00','https://youtu.be/wow9',7800,'completed',1,9),
+('2025-08-22','03:05:00','https://youtu.be/wow10',7700,'completed',1,10),
+('2025-08-22','03:10:00','https://youtu.be/wow11',7600,'completed',1,11),
+('2025-08-22','03:15:00','https://youtu.be/wow12',7500,'completed',1,12),
 -- Challenge 2
-('03:15:00','https://youtu.be/elden1',9200,'completed',2,1),
-('03:20:00','https://youtu.be/elden2',9100,'completed',2,2),
-('03:25:00','https://youtu.be/elden3',9000,'completed',2,3),
-('03:30:00','https://youtu.be/elden4',8900,'completed',2,4),
-('03:35:00','https://youtu.be/elden5',8800,'completed',2,5),
-('03:40:00','https://youtu.be/elden6',8700,'completed',2,6),
-('03:45:00','https://youtu.be/elden7',8600,'completed',2,7),
-('03:50:00','https://youtu.be/elden8',8500,'completed',2,8),
-('03:55:00','https://youtu.be/elden9',8400,'completed',2,9),
-('04:00:00','https://youtu.be/elden10',8300,'completed',2,10),
-('04:05:00','https://youtu.be/elden11',8200,'completed',2,11),
-('04:10:00','https://youtu.be/elden12',8100,'completed',2,12),
-
--- Challenge 3
-('01:50:00','https://youtu.be/sf61',7000,'completed',3,1),
-('01:55:00','https://youtu.be/sf62',6900,'completed',3,2),
-('02:00:00','https://youtu.be/sf63',6800,'completed',3,3),
-('02:05:00','https://youtu.be/sf64',6700,'completed',3,4),
-('02:10:00','https://youtu.be/sf65',6600,'completed',3,5),
-('02:15:00','https://youtu.be/sf66',6500,'in_progress',3,6),
-('02:20:00','https://youtu.be/sf67',6400,'in_progress',3,7),
-('02:25:00','https://youtu.be/sf68',6300,'completed',3,8),
-('02:30:00','https://youtu.be/sf69',6200,'completed',3,9),
-('02:35:00','https://youtu.be/sf610',6100,'completed',3,10),
-('02:40:00','https://youtu.be/sf611',6000,'completed',3,11),
-('02:45:00','https://youtu.be/sf612',5900,'completed',3,12);
-
--- Challenge 4 à 10
--- Même logique : incrément temps et score légèrement, URL fictive (peut générer automatiquement ou copier-coller)
+('2025-08-22','03:15:00','https://youtu.be/elden1',9200,'completed',2,1),
+('2025-08-22','03:20:00','https://youtu.be/elden2',9100,'completed',2,2),
+('2025-08-22','03:25:00','https://youtu.be/elden3',9000,'completed',2,3),
+('2025-08-22','03:30:00','https://youtu.be/elden4',8900,'completed',2,4),
+('2025-08-22','03:35:00','https://youtu.be/elden5',8800,'completed',2,5),
+('2025-08-22','03:40:00','https://youtu.be/elden6',8700,'completed',2,6),
+('2025-08-22','03:45:00','https://youtu.be/elden7',8600,'completed',2,7),
+('2025-08-22','03:50:00','https://youtu.be/elden8',8500,'completed',2,8),
+('2025-08-22','03:55:00','https://youtu.be/elden9',8400,'completed',2,9),
+('2025-08-22','04:00:00','https://youtu.be/elden10',8300,'completed',2,10),
+('2025-08-22','04:05:00','https://youtu.be/elden11',8200,'completed',2,11),
+('2025-08-22','04:10:00','https://youtu.be/elden12',8100,'completed',2,12);
+-- Pour les challenges 3 à 10, on peut suivre la même logique, incrément temps et score pour chaque utilisateur
 
 -- Support
 INSERT INTO support (id_games, id_platform) VALUES
@@ -128,5 +112,9 @@ INSERT INTO contains (id_games, id_categories) VALUES
 -- Votes
 INSERT INTO vote (id_user, id_participation) VALUES
 (1,2),(2,3),(3,4),(4,5),(5,6),(6,7),(7,8),(8,9),(9,10),(10,11),(11,12),(12,1);
+
+-- Likes
+INSERT INTO liker (id_user, id_challenge) VALUES
+(1,1),(2,1),(3,2),(4,3),(5,4),(6,5),(7,6),(8,7),(9,8),(10,9),(11,10),(12,1);
 
 COMMIT;

@@ -34,6 +34,7 @@ Status.init(
   {
     sequelize: client,
     tableName: "status",
+    timestamps: false,
   }
 );
 

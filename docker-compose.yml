@@ -41,20 +41,19 @@ services:
   backend:
     build:
       context: ./BackEnd-API
-      dockerfile: Dockerfile
+      dockerfile: dockerfile
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
     ports:
       - "3000:3000"
-    # env_file:
-    #   - docker.env
+    #env_file:
+    #  - ./Baclend-API/.env
     volumes:
       - ./BackEnd-API:/app
       # Partie optionnelle (ci-dessous)
       - /app/node_modules
-
-    # depends_on:
-    #   database:
-    #     condition: service_healthy
+    depends_on:
+      database:
+        condition: service_healthy
 
   # reverseproxy:
   #   image: nginx:latest

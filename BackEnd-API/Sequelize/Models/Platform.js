@@ -4,11 +4,17 @@ import { client } from "../client.js";
 class Platform extends Model {}
 
 Platform.init(
-  {
-    name: {
-      type: DataTypes.TEXT,
-      allowNull: false,
-      unique: true,
+    {
+        name: {
+            type: DataTypes.TEXT,
+            allowNull: false,
+            unique: true,
+        },
+    },
+    {
+        sequelize : client,
+        tableName: 'platform',
+        timestamps: false,
     },
   },
   {

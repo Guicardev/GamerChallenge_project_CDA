@@ -38,8 +38,8 @@ User.belongsToMany(Participation, {
 Participation.belongsToMany(User, {
   through: "vote",
   foreignKey: "id_participation",
-  otherKey: "id_user",
-  as: "voted_by",
+  otherKey: "user_id",
+  as: "voted_users",
   timestamps: false,
   onDelete: "CASCADE",
 });
@@ -111,7 +111,7 @@ Challenge.belongsTo(Games, {
 });
 Games.hasMany(Challenge, {
   foreignKey: "id_games",
-  as: "concerned_by",
+  as: "concerne",
 });
 
 // -------
@@ -165,8 +165,9 @@ Platform.belongsToMany(Games, {
   otherKey: "id_games",
   onDelete: "CASCADE",
   timestamps: false,
-  as: "supports",
+  as: "games_supported",
 });
+
 
 export {
   User,
