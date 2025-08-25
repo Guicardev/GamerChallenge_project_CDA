@@ -30,11 +30,11 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// middleware de test controller car pas d'authentification encore faire à supprimer ensuite et re tester
+/* // middleware de test controller car pas d'authentification encore faire à supprimer ensuite et re tester
 app.use((req, res, next) => {
   req.user = { id: 1, role: "admin" }; // simulation du role admin
   next();
-});
+}); */
 
 //Import Router / Ecoute serveur
 app.use(router);
