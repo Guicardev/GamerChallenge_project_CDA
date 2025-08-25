@@ -74,7 +74,9 @@ const challengeController = {
     } = req.body;
 
     // utilisateur connecté et req.user contient sont id !! ne pas oublier le middleware d'authentification pour remplir le req.user
-    //const id_user = req.user.id; // a tester une fois l'authentification faite, j'ai retiré juste pour tester comme nous n'avons pas encore l'authentification
+
+    // TODO const id_user = req.user.id; // a tester une fois l'authentification faite, j'ai retiré juste pour tester comme nous n'avons pas encore l'authentification
+
     // TODO: gérer l'enregistrement ou la récupération du Game avant la création du Challenge
     const newChallenge = await Challenge.create({
       name,
@@ -112,15 +114,15 @@ const challengeController = {
 
     // Les différents status pour la suppressions
     const statusDeleted = await Status.findOne({
-      where: { name_status: "Supprimé" },
+      where: { name: "Supprimé" },
     });
 
     const statusAsk = await Status.findOne({
-      where: { name_status: "Demande de suppression" },
+      where: { name: "Demande de suppression" },
     });
 
     const statusRejected = await Status.findOne({
-      where: { name_status: "Demande rejetée" },
+      where: { name: "Demande rejetée" },
     });
 
     // Les droits de la modération avec le status supprimé - version simplifié
