@@ -7,8 +7,8 @@ export const limiter = rateLimit({
   standardHeaders: true, // Retourne les infos dans les headers RateLimit-*
   legacyHeaders: false, // Désactive les anciens headers X-RateLimit-*
   message: {
-    status: 429,
-    message: "Désolé vous avez lancer trop de requête, revenez plus tards",
+    error: "Trop de requêtes",
+    message: "Veuillez réessayer plus tard",
   },
 });
 
@@ -19,9 +19,8 @@ export const loginLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: {
-    status: 429,
     error: "Trop de demande envoyé",
-    message: "Trop de tentative, merci de revenir plus tards",
+    message: "Merci de réessayer plus tard",
   },
 });
 // app.use("/api/auth/login", loginLimiter); ça sera à mettre sur cette route par exemple (futur route)
@@ -33,8 +32,7 @@ export const challengeLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: {
-    status: 429,
     error: "Trop de demande envoyé",
-    message: "Trop de tentative, merci de revenir plus tards",
+    message: "Merci de réessayer plus tard",
   },
 });
