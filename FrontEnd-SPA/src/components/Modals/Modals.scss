@@ -1,0 +1,76 @@
+@use "../../assets/styles/_variables" as *;
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba($bg-dark, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease-in-out,
+    visibility 0s linear 0.3s;
+
+  &.open {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.modal-content {
+  background-color: $secondary-bg;
+  
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid $text-light;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: $burger-width;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+
+  &__line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: $text-color;
+    position: absolute;
+    left: 0;
+    transition: all $transition-speed ease-in-out;
+
+    &:nth-child(1) {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+  }
+
+  &:hover {
+    .modal-close__line {
+      background-color: $primary-bg;
+    }
+  }
+}
