@@ -1,0 +1,19 @@
+@use "../../../assets/styles/variables" as *;
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+label {
+    display: flex;
+    justify-content: space-between;
+    color: $text-color;
+
+}
+
+.label-name {
+    padding: 0;
+    margin: 0;
+}

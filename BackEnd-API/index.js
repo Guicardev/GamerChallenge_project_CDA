@@ -1,9 +1,11 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
+import cors from "cors"; 
+import { helmetMiddleware } from "./src/middlewares/helmet/helmet.js"
 import { router } from "./src/router.js";
 import { notFound } from "./src/middlewares/errors/notFound.js";
 import { errorHandler } from "./src/middlewares/errors/errorHandler.js";
+import { limiter } from "./src/middlewares/rateLimiting/rateLimiting.js";
 
 const app = express();
 
@@ -35,6 +37,12 @@ app.use((req, res, next) => {
   req.user = { id: 1, role: "admin" }; // simulation du role admin
   next();
 }); */
+
+// Application Helmet
+helmetMiddleware(app);
+
+// Middleware rateLiming général
+app.use(limiter);
 
 //Import Router / Ecoute serveur
 app.use(router);
