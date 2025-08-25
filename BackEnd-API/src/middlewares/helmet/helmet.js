@@ -3,7 +3,7 @@ import helmet from "helmet";
 const helmetMiddleware = (app) => {
   app.use(
     helmet({
-      // ✅ Content Security Policy
+      //  Content Security Policy
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
@@ -21,7 +21,7 @@ const helmetMiddleware = (app) => {
           styleSrc: [
             "'self'",
             "https://fonts.googleapis.com",
-            "'unsafe-inline'",
+            //"'unsafe-inline'", (faille XSS a enlever en prod)
           ],
 
           // Fonts
