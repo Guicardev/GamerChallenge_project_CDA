@@ -1,59 +1,82 @@
-import helmet from "helmet"; 
+import helmet from "helmet";
 
 const helmetMiddleware = (app) => {
-  // Configuration par défaut
-  app.use(helmet());
-
-  // Content Security Policy (CSP)
   app.use(
-    helmet.contentSecurityPolicy({
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          "https://cdn.jsdelivr.net",       // CDN libs front
-          "https://cdnjs.cloudflare.com"   // Autres scripts externes
-        ],
-        styleSrc: [
-          "'self'",
-          "https://fonts.googleapis.com",  // Google Fonts
-          "'unsafe-inline'"                // Si tu utilises du style inline
-        ],
-        fontSrc: [
-          "'self'",
-          "https://fonts.gstatic.com"      // Google Fonts
-        ],
-        imgSrc: [
-          "'self'",
-          "data:",                         // Images en base64
-          "https://images.unsplash.com",   // Exemple images externes
-          "https://cdn.jsdelivr.net"       // Images depuis CDN
-        ],
-        connectSrc: [
-          "'self'",
-          "https://api.gamerchallenge.com", // Notre API
-          "wss://api.gamerchallenge.com"    // WebSocket a utilisé
-        ],
-        frameAncestors: ["'none'"],       // Interdit d'iframe ton site
-        objectSrc: ["'none'"],            // Interdit les objets/flash
+    helmet({
+      // ✅ Content Security Policy
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+
+          // Scripts autorisés
+          scriptSrc: [
+            "'self'",
+            "https://cdn.jsdelivr.net",
+            "https://cdnjs.cloudflare.com",
+            "https://www.youtube.com",
+            "https://www.youtube-nocookie.com",
+          ],
+
+          // Styles
+          styleSrc: [
+            "'self'",
+            "https://fonts.googleapis.com",
+            "'unsafe-inline'",
+          ],
+
+          // Fonts
+          fontSrc: ["'self'", "https://fonts.gstatic.com"],
+
+          // Images
+          imgSrc: [
+            "'self'",
+            "data:",
+            "https://images.unsplash.com",
+            "https://cdn.jsdelivr.net",
+            "https://i.ytimg.com",   // miniatures YouTube
+            "https://media.rawg.io", // jaquettes RAWG
+          ],
+
+          // API externes / WebSockets
+          connectSrc: [
+            "'self'",
+            "https://api.gamerchallenge.com",
+            "wss://api.gamerchallenge.com",
+            "https://api.rawg.io", // API RAWG
+          ],
+
+          // Frames (YouTube embeds)
+          frameSrc: [
+            "'self'",
+            "https://www.youtube.com",
+            "https://www.youtube-nocookie.com",
+          ],
+
+          // Interdictions strictes
+          objectSrc: ["'none'"],
+          frameAncestors: ["'none'"],
+        },
       },
-    })
-  );
 
-  // Clickjacking protection
-  app.use(helmet.frameguard({ action: 'deny' }));
+      // Politique Referrer (vie privée)
+      referrerPolicy: { policy: "no-referrer" },
 
-  // XSS protection pour navigateurs anciens
-  app.use(helmet.xssFilter());
+      // Politiques Cross-Origin
+      crossOriginResourcePolicy: { policy: "same-origin" },
+      crossOriginOpenerPolicy: { policy: "same-origin" },
+      crossOriginEmbedderPolicy: { policy: "require-corp" },
 
-  // HSTS pour HTTPS
-  app.use(
-    helmet.hsts({
-      maxAge: 31536000,       // 1 an
-      includeSubDomains: true,
-      preload: true,
+      // HTTPS Strict Transport Security
+      strictTransportSecurity: {
+        maxAge: 31536000, // 1 an
+        includeSubDomains: true,
+        preload: true,
+      },
+
+      // Autres protections
+      xPoweredBy: false, // masquer Express
     })
   );
 };
 
-export {helmetMiddleware} ; 
+export { helmetMiddleware };
