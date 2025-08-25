@@ -50,8 +50,15 @@
       }
     }
   }
-  .login {
+  
+  .login-button{
+    width: fit-content;
     color: $accent-color;
+    box-shadow: 0 0 8px $accent-color;
+    padding: 0.5rem;
+    border-radius: 10px;
+    background-color: $secondary-bg;
+    border: 1px solid $accent-color;
     
   }
 
