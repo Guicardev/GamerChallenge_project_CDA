@@ -34,8 +34,18 @@ Challenge.init(
     date_finish: {
       type: DataTypes.DATE,
       allowNull: false,
+      validate: {
+        isAfterDateOpen(value) {
+          if (value < this.date_open) {
+            throw new Error(
+              "La date de fin doit être après la date d'ouverture"
+            );
+          }
+        },
+      },
     },
   },
+
   {
     sequelize: client,
     tableName: "challenge",
