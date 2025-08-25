@@ -1,5 +1,6 @@
 import fetch from "node-fetch";
 
+// test pour faire sur node directement sans insomnia
 const URL = "http://localhost:3000/api/challenge";
 const totalRequests = 51; // plus que le max
 
