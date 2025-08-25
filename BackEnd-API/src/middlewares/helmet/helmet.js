@@ -1,4 +1,4 @@
-const helmet = require('helmet');
+import helmet from 'helmet'; 
 
 const helmetMiddleware = (app) => {
   // Configuration par défaut
@@ -56,4 +56,4 @@ const helmetMiddleware = (app) => {
   );
 };
 
-module.exports = helmetMiddleware;
+export {helmet} ; 
