@@ -1,25 +1,15 @@
 import backgroundImage from '../../../assets/icons/logo.jpg'
+import type { Challenge, User } from '../../../utils/@types/@types';
 import './ChallengeCard.scss'
 
 
-interface User {
-  id: number;
-  pseudo: string;
-}
-interface Challenge {
-  id: number;
-  name: string;
-  imageUrl: string;
-  userId: number; 
-}
-
 
 interface ChallengeCardProps {
-  challenge: Challenge;
+  challenge: Challenge ;
   user: User;
 }
 
-export default function ChallengeCard({ challenge, user }:ChallengeCardProps) {
+export default function ChallengeCard({ challenge , user } : ChallengeCardProps) {
     return (
         <a href="#" className="challenge-card">
             <div
