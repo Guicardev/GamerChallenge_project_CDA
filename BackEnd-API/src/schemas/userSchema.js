@@ -22,4 +22,15 @@ const userSchema = joi.object({
   profil_public: joi.boolean().default(false),
 });
 
-export { userSchema };
+const loginSchema = joi.object({
+  pseudo: joi.string().min(3).max(25).required().messages({
+    "string.empty": "Le pseudo est requis",
+    "string.min": "Le pseudo doit contenir au moins 3 caractères",
+    "string.max": "Le pseudo ne peut pas dépasser 25 caractères",
+  }),
+  password: joi.string().min(8).required().messages({
+    "string.empty": "Le mot de passe est requis",
+  }),
+});
+
+export { userSchema, loginSchema };

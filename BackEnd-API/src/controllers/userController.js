@@ -6,10 +6,11 @@ import {
 } from "../../Sequelize/Associations.js";
 
 import argon2 from "argon2";
-import { userSchema } from "../schemas/userSchema.js";
+import { loginSchema, userSchema } from "../schemas/userSchema.js";
 
 import { Sequelize } from "sequelize";
 import { Op } from "sequelize";
+import jwt from "jsonwebtoken";
 
 const userController = {
   async register(req, res) {
@@ -34,7 +35,7 @@ const userController = {
       let message = "Cet utilisateur existe déjà.";
 
       if (existingUser.mail === mail) {
-        message = "Cet email est déjà utilisé.";
+        message = "Cet utilisateur existe déjà.";
       } else if (existingUser.pseudo === pseudo) {
         message = "Ce pseudo est déjà utilisé.";
       }
@@ -55,6 +56,43 @@ const userController = {
     });
 
     res.status(201).json(newUser);
+  },
+
+  async login(req, res) {
+    const { error, value } = loginSchema.validate(req.body);
+
+    if (error) {
+      return res.status(400).json({
+        error: "Validation error",
+        details: error.details.map((e) => e.message),
+      });
+    }
+
+    const { pseudo, password } = value;
+
+    const user = await User.findOne({ where: { pseudo } });
+
+    if (!user) {
+      return res
+        .status(401)
+        .json({ error: "Pseudo ou mot de passe incorrect" });
+    }
+
+    const validPassword = await argon2.verify(user.password, password);
+
+    if (!validPassword) {
+      return res
+        .status(401)
+        .json({ error: "Pseudo ou mot de passe incorrect" });
+    }
+
+    const token = jwt.sign(
+      { id: user.id_user, pseudo: user.pseudo, role: user.id_role },
+      process.env.JWT_SECRET,
+      { expiresIn: "2h" }
+    );
+
+    res.json({ token });
   },
 
   async getMyInfo(req, res) {

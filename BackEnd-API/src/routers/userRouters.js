@@ -1,9 +1,11 @@
 import { Router } from "express";
 import { userController } from "../controllers/userController.js";
+// import { authenticateToken } from "../middlewares/authentication/authenticateToken.js";
 
 const userRouter = Router();
 
 userRouter.route("/register").post(userController.register);
+userRouter.route("/login").post(userController.login);
 
 //Routes standard User
 userRouter
