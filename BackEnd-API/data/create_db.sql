@@ -8,9 +8,9 @@ DROP TABLE IF EXISTS "role", "users", "status", "games", "categories", "platform
 -- Table rôle
 CREATE TABLE "role" (
     "id_role" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "name_role" TEXT NOT NULL UNIQUE,
+    "name" TEXT NOT NULL UNIQUE,
 
-    CONSTRAINT "ck_role_name_not_empty" CHECK (LENGTH(TRIM("name_role")) > 0)
+    CONSTRAINT "ck_role_name_not_empty" CHECK (LENGTH(TRIM("name")) > 0)
 );
 
 -- Table utilisateurs

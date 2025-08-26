@@ -1,7 +1,7 @@
 BEGIN;
 
 -- Roles
-INSERT INTO role (name_role) VALUES
+INSERT INTO role (name) VALUES
 ('admin'),
 ('moderateur'),
 ('utilisateur');

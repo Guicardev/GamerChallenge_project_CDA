@@ -5,6 +5,11 @@ class Participation extends Model {}
 
 Participation.init(
   {
+    id_participation: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
     time_realise: {
       type: DataTypes.TIME,
       allowNull: false,
