@@ -32,11 +32,11 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-/* // middleware de test controller car pas d'authentification encore faire à supprimer une fois jwt
+// middleware de test controller car pas d'authentification encore faire à supprimer une fois jwt
 app.use((req, res, next) => {
   req.user = { id: 1, role: "admin" }; // simulation du role admin
   next();
-}); */
+});
 
 // Application Helmet
 helmetMiddleware(app);

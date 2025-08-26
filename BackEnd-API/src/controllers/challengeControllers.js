@@ -5,7 +5,6 @@
     .post('/', challengeController.createChallenge) ok 
     .patch('/:id', challengeController.updateChallenge) ok
     .delete('/:id', challengeController.deleteChallenge); ok
-    .post("/:id/request-delete", challengeDeleteRequest.createRequest); > plus besoin on est passé par le status pour mettre à jours les informations de suppressions 
     */
 
 import {
@@ -185,7 +184,7 @@ const challengeController = {
       }
 
       challenge.id_status = statusDeleted.id_status;
-      challenge.date_finish = new Date();
+      //challenge.date_finish = new Date(); retiré car cela change la date sur la mise à jours donc conflit
       await challenge.save();
 
       return res.status(200).json({
