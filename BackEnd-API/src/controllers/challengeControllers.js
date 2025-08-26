@@ -3,12 +3,11 @@
     .get('/', challengeController.getAllChallenge) OK
     .get('/:id', challengeController.getOneChallenge) ok
     .post('/', challengeController.createChallenge) ok 
-    .patch('/:id', challengeController.updateChallenge)
+    .patch('/:id', challengeController.updateChallenge) ok
     .delete('/:id', challengeController.deleteChallenge); ok
     .post("/:id/request-delete", challengeDeleteRequest.createRequest); > plus besoin on est passé par le status pour mettre à jours les informations de suppressions 
     */
 
-import { date } from "joi";
 import {
   Challenge,
   Games,
@@ -173,15 +172,10 @@ const challengeController = {
       return res.status(401).json({ error: "Utilisateur non authentifié" });
     }
 
-    /*if (user.role === "admin" || user.role === "moderateur") {
-    await challenge.destroy();
-    return res.status(204).end();
-  }*/
-
     // Récupération des status
     const [statusDeleted, statusAsk, statusRejected] = await Promise.all([
       Status.findOne({ where: { name: "Supprimé" } }),
-      Status.findOne({ where: { name: "Demande de suppresion" } }),
+      Status.findOne({ where: { name: "Demande de suppression" } }),
       Status.findOne({ where: { name: "Demande rejetée" } }),
     ]);
 
@@ -190,7 +184,7 @@ const challengeController = {
       if (challenge.id_status === statusDeleted.id_status) {
         return res
           .status(409)
-          .json({ message: "Le challenge a déjç été supprimé" });
+          .json({ message: "Le challenge a déjà été supprimé" });
       }
 
       challenge.id_status = statusDeleted.id_status;
@@ -198,10 +192,10 @@ const challengeController = {
       await challenge.save();
 
       return res.status(200).json({
-        message:
-          challenge.id_status === statusAsk.id_status
+        message: " Le challenge est supprimé par l'équipe de modération",
+          /*challenge.id_status === statusAsk.id_status
             ? "La demande de suppression a été acceptée et le challenge a été supprimé"
-            : " Le challenge a été supprimé par l'équipe de modération",
+            : " Le challenge a été supprimé par l'équipe de modération",*/
       });
     }
 
@@ -220,7 +214,7 @@ const challengeController = {
         });
       }
 
-      // Une créatop, de deùa,de de suppression
+      // Une création d'une demande de suppression 
       challenge.id_status = statusAsk.id_status;
       await challenge.save();
 
@@ -233,7 +227,6 @@ const challengeController = {
       return res.status(403).json({
         error: "Vous n'avez pas les accès de supprimer ce challenge",
       });
-    }
   }
 
     export { challengeController };
@@ -340,5 +333,3 @@ const challengeController = {
       .json({ error: "Vous n'avez pas le droit de supprimer ce challenge" });
   },
 };*/
-
-
