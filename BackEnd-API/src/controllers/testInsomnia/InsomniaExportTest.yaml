@@ -5,12 +5,12 @@ meta:
   created: 1743596475159
   modified: 1743596475159
 collection:
-  - url: http://localhost:3000/api/challenge/16
+  - url: http://localhost:3000/api/challenges/23
     name: getOneChallenge
     meta:
       id: req_babbb6c3cdb64724b2b9b23788f0cb60
       created: 1743603220472
-      modified: 1756125354210
+      modified: 1756208477794
       isPrivate: false
       sortKey: -1743603220472
     method: GET
@@ -25,12 +25,12 @@ collection:
         send: true
         store: true
       rebuildPath: true
-  - url: http://localhost:3000/api/challenge
+  - url: http://localhost:3000/api/challenges
     name: getAllChallenge
     meta:
       id: req_79ea60448a4240a1a72e7e387c1f01bd
       created: 1744806317786
-      modified: 1755873449765
+      modified: 1756207626373
       isPrivate: false
       sortKey: -1744806317786
     method: GET
@@ -45,28 +45,29 @@ collection:
         send: true
         store: true
       rebuildPath: true
-  - url: http://localhost:3000/api/challenge/
+  - url: http://localhost:3000/api/challenges/
     name: createChallenge
     meta:
       id: req_36555da34eca4124b343f00871623f9f
       created: 1756114744508
-      modified: 1756125230076
+      modified: 1756208008456
       isPrivate: false
       sortKey: -1743603220372
     method: POST
     body:
       mimeType: application/json
-      text: |
+      text: >+
         {
-          "name": "Test delete",
-          "description": "Challenge pour test",
-          "rules_games": "Règles du challenge",
-          "date_open": "2025-08-25T12:00:00.000Z",
-          "date_finish": "2025-09-15T12:00:00.000Z",
-          "id_status": 1,
-          "id_games": 1,
-          "id_user": 1
+          "name": "Challenge Dynamique",
+          "description": "Un challenge de test avec des dates dynamiques",
+          "rules_games": "Terminer tous les niveaux en moins de 10 minutes chacun",
+          "date_open": "2025-08-26T10:00:00.000Z",
+          "date_finish": "2025-09-02T18:00:00.000Z",
+          "id_user": 1,
+          "id_games": 2,
+          "id_status": 1
         }
+
     headers:
       - name: Content-Type
         value: application/json
@@ -80,16 +81,51 @@ collection:
         send: true
         store: true
       rebuildPath: true
-  - url: http://localhost:3000/api/challenge/18
+  - url: http://localhost:3000/api/challenges/26
     name: deleteChallenge
     meta:
       id: req_69fffc498a9e4a198a36620642507794
       created: 1756116345705
-      modified: 1756125928991
+      modified: 1756209860488
       isPrivate: false
       sortKey: -1743603220272
     method: DELETE
     headers:
+      - name: User-Agent
+        value: insomnia/11.0.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/challenges/26
+    name: updateChallenge
+    meta:
+      id: req_620f9f1798c041e7a098a4867465687a
+      created: 1756208182498
+      modified: 1756209855212
+      isPrivate: false
+      sortKey: -1743603220322
+    method: PATCH
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "name": "Challenge mis à jour",
+          "description": "TEST OK update",
+          "rules_games": "Règles mises à jour",
+          "date_open": "2025-09-01T10:00:00.000Z",
+          "date_finish": "2025-09-15T10:00:00.000Z",
+        	"id_user": 1,
+          "id_games": 1,
+          "id_status": 1
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
       - name: User-Agent
         value: insomnia/11.0.1
     settings:
