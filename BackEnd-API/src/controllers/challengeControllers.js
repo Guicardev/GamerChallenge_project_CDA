@@ -68,7 +68,6 @@ const challengeController = {
       rules_games,
       date_open,
       date_finish,
-      id_user,
       id_games,
       id_status,
     } = req.body;
@@ -85,7 +84,7 @@ const challengeController = {
       date_open,
       date_finish,
       date_create: new Date(), // vient prendre la date actuelle de création
-      id_user,
+      id_user: req.user.id,
       id_games,
       id_status,
     });

@@ -40,7 +40,7 @@ Challenge.init(
   {
     sequelize: client,
     tableName: "challenge",
-    hooks: {
+    /*     hooks: {
       beforeValidate: (challenge) => {
         // Vérifie seulement si c'est une création ou une modif classique
         if (
@@ -54,6 +54,15 @@ Challenge.init(
           }
         }
       },
+    },
+  } */
+    beforeValidate: (challenge) => {
+      const open = new Date(challenge.date_open);
+      const finish = new Date(challenge.date_finish);
+
+      if (finish <= open) {
+        throw new Error("La date de fin doit être après la date d'ouverture");
+      }
     },
   }
 );
