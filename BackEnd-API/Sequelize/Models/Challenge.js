@@ -1,5 +1,6 @@
 import { Model, DataTypes } from "sequelize";
 import { client } from "../client.js";
+import { challengeSchemas } from "../../src/schemas/challengeSchema.js";
 
 class Challenge extends Model {}
 
@@ -56,14 +57,6 @@ Challenge.init(
       },
     },
   } */
-    beforeValidate: (challenge) => {
-      const open = new Date(challenge.date_open);
-      const finish = new Date(challenge.date_finish);
-
-      if (finish <= open) {
-        throw new Error("La date de fin doit être après la date d'ouverture");
-      }
-    },
   }
 );
 
