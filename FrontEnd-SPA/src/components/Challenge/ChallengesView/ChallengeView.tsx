@@ -94,15 +94,18 @@ import type { Challenge , User } from "../../../utils/@types/@types";
 // ];
 interface ChallengeViewProps {
   challengesData: Challenge[];
+  limit? : number,
+  title: string,
+  viewMode?: "homepage" | "challenges-page";
 }
-export default function ChallengeView({ challengesData }: ChallengeViewProps ) {
-    const visibleChallenges = challengesData.slice(0,5)
+export default function ChallengeView({ challengesData, limit , title , viewMode }: ChallengeViewProps ) {
+    const visibleChallenges = limit? challengesData.slice(0,limit) : challengesData;
     return (
-        <div className="challenge-wrapper">
+        <div className={`challenge-wrapper ${viewMode}`}  >
 
-            <h2 className="section-title">Top 5 des défis</h2>
+            <h2 className="section-title">{title || "Défis"}</h2>
             <li className="challenge-grid">
-            {visibleChallenges.slice(0,5).map((challenge) => {
+            {visibleChallenges.map((challenge) => {
                 const user: User = challenge.created_by
                 return (
                     <ChallengeCard
@@ -113,7 +116,7 @@ export default function ChallengeView({ challengesData }: ChallengeViewProps ) {
                 );
             })}
             </li>
-            <a href="#" className="btnVoirPlus">Voir plus</a>
+            <a href="/challenge" className="btnVoirPlus">Voir plus</a>
         </div>
     )
 }

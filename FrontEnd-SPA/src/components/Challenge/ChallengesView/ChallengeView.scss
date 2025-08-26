@@ -1,6 +1,6 @@
 @use '../../../assets/styles/variables' as *;
 
-// Styles par défaut (mobile : 2 cartes par ligne)
+// Styles communs
 .challenge-wrapper {
   display: flex;
   flex-direction: column;
@@ -13,63 +13,101 @@
   box-shadow: 0 4px 6px $bg-dark;
 }
 
-.challenge-grid {
-  display: flex;
-  overflow-x: auto; 
-  padding: 0.5rem;
-  gap: 0.5rem;
-  width: 100%;
-  box-shadow: inset 0 0 8px $text-light;
-  border: 1px solid $text-color;
-  background-color: $bg-dark;
+.section-title {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: $text-color;
+}
 
-  & > * {
-    min-width: calc(50% - 0.5rem); 
-    flex-shrink: 0;
+// Styles spécifiques pour la homepage
+.challenge-wrapper.homepage {
+  .challenge-grid {
+    display: flex;
+    /*flex-wrap: wrap;*/
+    overflow-x: auto;
+    padding: 0.5rem;
+    gap: 0.5rem;
+    width: 100%;
+    box-shadow: inset 0 0 8px $text-light;
+    border: 1px solid $text-color;
+    background-color: $bg-dark;
+    justify-items: center;
+
+    & > * {
+      min-width: calc(50% - 0.5rem);
+      flex-shrink: 0;
+    }
+  }
+
+  .btnVoirPlus {
+    align-self: center;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    padding: 0.5rem;
   }
 }
 
-.btnVoirPlus {
-  align-self: center;
-  width: 100%;
-  max-width: 200px;
-  margin: 0 auto;
-  padding: 0.5rem;
-}
+// Styles spécifiques pour la page ChallengesPage
+.challenge-wrapper.challenges-page {
+  padding: 1rem;
 
+  .challenge-grid {
+    display: grid;
+    justify-items: center;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    padding: 2rem;
+    overflow: hidden;
+    box-shadow: inset 0 0 12px $text-light;
+    border: 1px solid $text-color;
+    background-color: transparent;
+  }
+
+  .btnVoirPlus {
+    display: none; // Masquer le bouton "Voir plus" sur la page ChallengesPage
+  }
+}
 
 // Adaptation pour les écrans moyens (3 cartes par ligne)
 @media (min-width: 576px) {
-  .challenge-grid {
-    & > * {
-      min-width: calc((100% - 2 * 0.5rem) / 3); // 3 cartes par ligne
+  .challenge-wrapper.homepage {
+    .challenge-grid {
+      & > * {
+        min-width: calc((100% - 2 * 0.5rem) / 3); // 3 cartes par ligne
+      }
     }
   }
 }
 
 // Adaptation pour les écrans larges (5 cartes par ligne)
 @media (min-width: 768px) {
-  .challenge-wrapper {
+  .challenge-wrapper.homepage {
     gap: 1rem;
     padding: 1rem;
     box-shadow: 0 8px 12px $bg-dark;
-  }
 
-  .challenge-grid {
-    overflow: hidden; // Pas de défilement sur desktop
-    padding: 1rem;
-    gap: 1rem;
+    .challenge-grid {
+      overflow: hidden;
+      padding: 1rem;
+      gap: 1rem;
 
-    & > * {
-      min-width: calc((100% - 4 * 1rem) / 5); // 5 cartes par ligne
-      flex: 1;
+      & > * {
+        min-width: calc((100% - 4 * 1rem) / 5); // 5 cartes par ligne
+        flex: 1;
+      }
     }
   }
 
-  .btnVoirPlus {
+  .challenge-wrapper.homepage .btnVoirPlus {
     align-self: flex-end;
     width: auto;
     margin: 0;
-    
+  }
+
+  .challenge-wrapper.challenges-page {
+    .challenge-grid {
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
   }
 }

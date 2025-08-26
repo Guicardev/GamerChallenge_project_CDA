@@ -39,7 +39,7 @@ function HomePage() {
     <div className="homePage">
       <About/>
       
-      <ChallengeView challengesData={challengesData} />
+      <ChallengeView challengesData={challengesData} limit={5} title="Top 5 des defis !" viewMode="homepage"/>
 
       <TendancesView challengesData={challengesData}/>
 
