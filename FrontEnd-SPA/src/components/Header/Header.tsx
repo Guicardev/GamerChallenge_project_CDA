@@ -5,15 +5,15 @@ import logo from "../../assets/icons/logo.jpg";
 import { useState, useRef } from "react";
 import Modals from "../Modals/Modals";
 import RegisterModal from "../Modals/RegisterModal/RegisterModal";
+import { registerUser } from "../../api/auth";
 
 interface FormData {
-  pseudo: string;
-  email: string;
-  password: string;
-  avatar: File | null;
-  public: boolean;
-}
-
+    pseudo: string,
+    mail: string,
+    password: string,
+    avatar: File | null,
+    profil_public: boolean 
+};
 
 
 export default function Header() {
@@ -23,15 +23,21 @@ export default function Header() {
   const handleOpenRegisterModal = () => setIsRegisterModalOpen(true);
   const handleCloseRegisterModal = () => setIsRegisterModalOpen(false);
 
-  const handleSubmitRegister = (data: FormData) => {
+  const handleSubmitRegister = async (data: FormData) => {
     console.log("Données du formulaire :", data);
 
-    
-    //?  envoi des données au backend
-
+      try {
+        const result = registerUser(data);
+        console.log("Utilisateur inscrit :", result);
+        handleCloseRegisterModal();
+      }  
+     catch (err) {
+       console.error("Erreur inscription :", err);
+      }
 
     handleCloseRegisterModal();
   };
+  
   return (
     <header className="header">
       <div className="header__logo">
