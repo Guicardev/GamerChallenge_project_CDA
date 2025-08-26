@@ -11,7 +11,7 @@ challengeRouter.use(challengeLimiter);
 // Routes pour tous les challenges
 challengeRouter
   .route("/")
-  .get(challengeController.getAllChallenge)
+  .get(challengeController.getAllChallenges)
   .post(challengeController.createChallenge);
 
 // Routes pour les challenges spécifique > par ID

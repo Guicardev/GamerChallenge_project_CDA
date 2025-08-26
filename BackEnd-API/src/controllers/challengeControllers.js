@@ -19,7 +19,7 @@ import { challengeSchemas } from "../schemas/challengeSchema.js";
 
 const challengeController = {
   // On vient récupérer tous les challenges
-  async getAllChallenge(_req, res) {
+  async getAllChallenges(_req, res) {
     const challenges = await Challenge.findAll({
       include: [
         { model: User, as: "created_by", attributes: ["id_user", "pseudo"] },
