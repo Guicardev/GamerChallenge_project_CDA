@@ -1,22 +1,13 @@
+import type { User } from "../../../utils/@types/@types"
 import "./LeaderboardListItem.scss"
 
 
-
-interface Props {
-    user:User;
-    ranking:number
+interface ItemProps {
+    user : User;
+    ranking : number
 }
 
-interface User {
-  id: number;
-  pseudo: string;
-  score: number;
-  rank?: number; 
-}
-
-
-
-export default function LeaderboardListItem({ ranking , user}:Props) {
+export default function LeaderboardListItem({ ranking , user}:ItemProps) {
     
 
     return (

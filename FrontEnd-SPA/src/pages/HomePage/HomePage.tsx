@@ -6,23 +6,34 @@ import { TendancesView } from "../../components/Tendances/Tendances";
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
 import "./HomePage.scss";
-import type { Challenge }  from "../../utils/@types/@types";
+import type { Challenge, User }  from "../../utils/@types/@types";
 
 
 
 
 function HomePage() {
   const [challengesData , setChallengesData] = useState<Challenge[]>([]) ;
-
+  const [leaderboard , setLeaderboard] = useState<User[]>([])
 
   useEffect( ()=> {
+    //fonction d'appel pour les challenges
     const fetchChallengeData= async ()=> {
-
-      const response = await api.get('/challenge')
-      console.log(response.data)
+      const response = await api.get('/api/challenge')
       setChallengesData(response.data)
     }
-    fetchChallengeData()
+    //fonction d'appel pour les user
+    const fetcHLeaderboard = async () => {
+      const response = await api.get('/leaderboard')
+      console.log(response);
+      
+      setLeaderboard(response.data)
+    }
+    const fetchAllData = async ()=> {
+      fetchChallengeData()
+      fetcHLeaderboard()
+    }
+
+    fetchAllData()
   },[]) 
   return (
     <div className="homePage">
@@ -30,9 +41,9 @@ function HomePage() {
       
       <ChallengeView challengesData={challengesData} />
 
-      <TendancesView/>
+      <TendancesView challengesData={challengesData}/>
 
-      <Leaderboard/>
+      <Leaderboard leaderboard = {leaderboard}/>
     </div>
   );
 }

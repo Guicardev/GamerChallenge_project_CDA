@@ -1,27 +1,13 @@
 import backgroundImage from '../../../assets/icons/logo.jpg'
+import type { Challenge, User } from '../../../utils/@types/@types'
 import './TendancesCard.scss'
 
 
-interface User {
-  id: number;
-  pseudo: string;
+interface TendanceCardProps {
+    challenge: Challenge;
+    user:User
 }
-interface Challenge {
-  id: number;
-  name: string;
-  imageUrl: string;
-  userId: number; 
-}
-
-
-interface ChallengeCardProps {
-  challenge: Challenge;
-  user: User;
-}
-
-
-
-export default function TendancesCard({ challenge , user}:ChallengeCardProps) {
+export default function TendancesCard({ challenge , user}:TendanceCardProps) {
     return (
         <a href="#" className="tendance-card">
             <div
