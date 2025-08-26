@@ -19,7 +19,7 @@ challengeRouter
   .route("/:id")
   .all(validatePositiveInt("id"))
   .get(challengeController.getOneChallenge)
-  // .patch(challengeController.updateChallenge) > à faire plus tard avec API
+  .patch(challengeController.updateChallenge)
   .delete(challengeController.deleteChallenge);
 
 export { challengeRouter };
