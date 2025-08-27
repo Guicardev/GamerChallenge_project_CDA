@@ -22,18 +22,23 @@ export default function Header() {
   const loginButtonRef = useRef<HTMLButtonElement>(null);
   const handleOpenRegisterModal = () => setIsRegisterModalOpen(true);
   const handleCloseRegisterModal = () => setIsRegisterModalOpen(false);
-
+  const [feedback, setFeedback] = useState<string | null>(null);
   const handleSubmitRegister = async (data: FormData) => {
     console.log("Données du formulaire :", data);
 
       try {
         const result = registerUser(data);
         console.log("Utilisateur inscrit :", result);
+
+        setFeedback("Inscription réussie !");
         handleCloseRegisterModal();
+        setFeedback(null); // ça ferme le message
       }  
      catch (err) {
        console.error("Erreur inscription :", err);
+       setFeedback ("Erreur dans l'inscription.")
       }
+
 
     handleCloseRegisterModal();
   };
@@ -63,9 +68,8 @@ export default function Header() {
       <Modals
         isOpen={isRegisterModalOpen}
         onClose={handleCloseRegisterModal}
-        
-      >
-        <RegisterModal onSubmit={handleSubmitRegister} />
+        >
+        <RegisterModal onSubmit={handleSubmitRegister} feedback={feedback} />
       </Modals>
 
     </header>

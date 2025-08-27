@@ -12,6 +12,7 @@ interface FormData {
 
 type RegisterModalProps = {
     onSubmit: (data: FormData) => void;
+    feedback?: string | null;
 };
 
 export default function RegisterModal({ onSubmit }: RegisterModalProps) {
@@ -94,6 +95,14 @@ export default function RegisterModal({ onSubmit }: RegisterModalProps) {
                     onChange={handleChange}
                 />
             </label>
+
+        {feedback && (
+
+            <p className={`feedback ${feedback.includes("Erreur") ? "error" : "success"}`}>
+          {feedback}
+         </p>
+        )}
+
             <button type="submit">S'inscrire</button>
         </form>
     )
