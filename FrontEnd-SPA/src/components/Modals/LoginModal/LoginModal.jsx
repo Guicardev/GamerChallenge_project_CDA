@@ -5,13 +5,16 @@ export default function LoginModal({ onLoginSuccessful }) {
     
     const [mail, setMail] = useState('')
     const [password, setPassword] = useState('')
+    const [feedback, setFeedback] = useState('')
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault()
-
-        loginUser({mail, password })
-
-        onLoginSuccessful()
+        try {
+            await loginUser({mail, password })
+            onLoginSuccessful()
+        } catch (error) {
+            setFeedback("La connexion a échoué. Veuillez vérifier vos informations.")
+        }
     }
 
     return (
@@ -37,6 +40,11 @@ export default function LoginModal({ onLoginSuccessful }) {
                     required
                 />
             </label>
+            {feedback && (
+                <p className="feedback error">
+                    {feedback}
+                </p>
+            )}
             <button type="submit">Me connecter</button>
         </form>
     )
