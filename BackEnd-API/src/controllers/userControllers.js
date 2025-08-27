@@ -47,7 +47,7 @@ const userController = {
     return res.json(user);
   },
 
-  async EditUserInfo(req, res) {
+  async EditUserInfo(req, res, next) {
     const userId = req.params.id;
 
     const { error, value } = userSchema.validate(req.body);
@@ -71,6 +71,10 @@ const userController = {
 
     const userToUpdate = await User.findByPk(userId);
 
+    if (!userToUpdate) {
+      return next();
+    }
+
     const hashedPassword = await argon2.hash(password);
 
     const updateData = {
@@ -86,10 +90,14 @@ const userController = {
     res.json(updatedUser);
   },
 
-  async deleteUserInfo(req, res) {
+  async deleteUserInfo(req, res, next) {
     const userId = req.params.id;
 
     const user = await User.findByPk(userId);
+
+    if (!user) {
+      return next();
+    }
 
     await user.destroy();
 
