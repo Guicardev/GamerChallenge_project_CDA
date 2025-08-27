@@ -55,12 +55,11 @@ User.init(
     profil_public: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,
-      allowNull: false,
     },
 
     avatar: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
     },
   },
 

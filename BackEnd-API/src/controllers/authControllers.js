@@ -50,7 +50,14 @@ const authController = {
       id_role: 3,
     });
 
-    res.status(201).json(newUser);
+    res.status(201).json({
+      pseudo: newUser.pseudo,
+      mail: newUser.mail,
+      avatar: newUser.avatar,
+      biography: newUser.biography,
+      profil_public: newUser.profil_public,
+      id_role: newUser.id_role
+    });
   },
 
   async login(req, res) {
