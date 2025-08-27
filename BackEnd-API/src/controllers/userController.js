@@ -11,7 +11,7 @@ import { loginSchema, userSchema } from "../schemas/userSchema.js";
 import { Op } from "sequelize";
 import jwt from "jsonwebtoken";
 import sanitizeHtml from "sanitize-html";
-import { client } from "../../Sequelize/client.js";
+import { fn, col, literal } from "sequelize";
 
 const userController = {
   async register(req, res) {
@@ -181,39 +181,26 @@ const userController = {
   },
 
   async getBestsUser(req, res) {
-    const leaderboard = await User.findAll();
+    const leaderboard = await Participation.findAll({
+      attributes: [
+        [col("Participation.id_user"), "id_user"],
+        [fn("SUM", col("score")), "total_score"],
+        [fn("COUNT", col("id_challenge")), "challenge_count"],
+      ],
+      include: [
+        {
+          model: User,
+          as: "submitted_by",
+          attributes: ["id_user", "pseudo", "avatar"],
+        },
+      ],
+      group: ["Participation.id_user", "submitted_by.id_user"],
+      order: [[literal("total_score"), "DESC"]],
+      limit: 10,
+    });
 
     res.json(leaderboard);
   },
-
-  //   async getBestsUser(req, res) {
-  //     const leaderboard = await Challenge.findAll({
-  //       attributes: ["id_challenge", "name", "description"],
-  //       include: [
-  //         {
-  //           model: Participation,
-  //           as: "proofs",
-  //           required: true,
-  //           attributes: ["id_participation", "score"],
-  //           include: [
-  //             {
-  //               model: User,
-  //               as: "submitted_by",
-  //               attributes: ["id_user", "pseudo"],
-  //             },
-  //           ],
-  //         },
-  //       ],
-  //       group: [
-  //         "Challenge.id_challenge",
-  //         "proofs.id_participation",
-  //         "proofs->submitted_by.id_user",
-  //       ],
-  //       order: [["proofs", "score", "DESC"]],
-  //     });
-
-  //     res.json(leaderboard);
-  //   },
 };
 
 export { userController };
