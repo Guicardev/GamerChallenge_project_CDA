@@ -84,8 +84,15 @@ const authController = {
       return res.status(401).json({ error: "Information incorrect" });
     }
 
+    const tokenData = {
+      id: user.id_user,
+      mail: user.mail,
+      role: user.id_role,
+      pseudo: user.pseudo
+    };
+
     const token = jwt.sign(
-      { id: user.id_user, mail: user.mail, role: user.id_role },
+      tokenData,
       process.env.JWT_SECRET,
       { expiresIn: "2h" }
     );

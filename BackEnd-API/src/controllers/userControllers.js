@@ -12,7 +12,7 @@ import sanitizeHtml from "sanitize-html";
 import { fn, col, literal } from "sequelize";
 
 const userController = {
-  async getMyInfo(req, res, next) {
+  async getUserInfo(req, res, next) {
     const userId = req.params.id;
 
     const user = await User.findByPk(userId, {
@@ -125,6 +125,10 @@ const userController = {
 
     res.json(leaderboard);
   },
+
+  async getMyInfo(req, res) {
+    return res.json(req.user);
+  }
 };
 
 export { userController };

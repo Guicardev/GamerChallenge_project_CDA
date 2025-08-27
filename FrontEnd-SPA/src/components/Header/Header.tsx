@@ -5,7 +5,7 @@ import logo from "../../assets/icons/logo.jpg"
 import { useState, useRef } from "react"
 import Modals from "../Modals/Modals"
 import AuthModal from "../Modals/AuthModal/AuthModal"
-
+import { useAuth } from "../../context/UserContext"
 
 interface FormData {
   pseudo: string,
@@ -23,6 +23,7 @@ export default function Header() {
   const handleOpenAuthModal = () => {
     setIsAuthModalOpen(true)
   }
+  const { user } = useAuth()
   const handleCloseAuthModal = () => setIsAuthModalOpen(false)
 
   return (
@@ -34,16 +35,25 @@ export default function Header() {
       </div>
       <Navbar />
       <div className="header__auth">
-        <button
-          ref={loginButtonRef}
-          className="login-button"
-          onClick={handleOpenAuthModal}
-          aria-haspopup="dialog"
-          aria-expanded={isAuthModalOpen}
-          aria-label="Se connecter ou s'inscrire"
-        >
-          Se connecter / S’inscrire
-        </button>
+        {user
+          ? (
+            <span>
+              Bonjour {user.pseudo}
+            </span>
+          )
+          : (
+            <button
+              ref={loginButtonRef}
+              className="login-button"
+              onClick={handleOpenAuthModal}
+              aria-haspopup="dialog"
+              aria-expanded={isAuthModalOpen}
+              aria-label="Se connecter ou s'inscrire"
+            >
+              Se connecter / S’inscrire
+            </button>
+          )
+        }
       </div>
 
       {/* Modale d'inscription */}
