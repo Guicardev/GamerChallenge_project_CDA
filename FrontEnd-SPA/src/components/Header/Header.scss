@@ -59,8 +59,16 @@
     border-radius: 10px;
     background-color: $secondary-bg;
     border: 1px solid $accent-color;
-    
   }
+
+  .register-button {
+    width: fit-content;
+    box-shadow: 0 0 8px $text-color;
+    padding: 0.5rem;
+    border-radius: 10px;
+    background-color: $bg-dark;
+  }
+  
 
 
   // Tablet

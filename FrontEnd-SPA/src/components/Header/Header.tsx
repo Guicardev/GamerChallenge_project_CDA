@@ -4,8 +4,8 @@ import "./Header.scss"
 import logo from "../../assets/icons/logo.jpg"
 import { useState, useRef } from "react"
 import Modals from "../Modals/Modals"
-import RegisterModal from "../Modals/RegisterModal/RegisterModal"
-import { registerUser } from "../../api/auth"
+import AuthModal from "../Modals/AuthModal/AuthModal"
+
 
 interface FormData {
   pseudo: string,
@@ -18,33 +18,12 @@ interface FormData {
 
 export default function Header() {
 
-  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false)
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
   const loginButtonRef = useRef<HTMLButtonElement>(null)
-  const handleOpenRegisterModal = () => {
-    setIsRegisterModalOpen(true)
-    setFeedback(null) // Réinitialiser le feedback à l'ouverture
+  const handleOpenAuthModal = () => {
+    setIsAuthModalOpen(true)
   }
-  const handleCloseRegisterModal = () => setIsRegisterModalOpen(false)
-  const [feedback, setFeedback] = useState<string | null>(null)
-
-  const handleSubmitRegister = async (data: FormData) => {
-    console.log("Données du formulaire :", data)
-
-    try {
-      const result = await registerUser(data)
-      console.log("Utilisateur inscrit :", result)
-      setFeedback("Inscription réussie !")
-      // Ne pas fermer la modale immédiatement pour laisser le temps de voir le feedback
-      return "Inscription réussie !" // Retourner le message de feedback 
-    }
-    catch (err) {
-      console.error("Erreur inscription :", err)
-      const errorMessage = "Erreur dans l'inscription."
-      setFeedback(errorMessage)
-      throw err // Rejeter l'erreur pour que RegisterModal puisse aussi la gérer
-    }
-
-  }
+  const handleCloseAuthModal = () => setIsAuthModalOpen(false)
 
   return (
     <header className="header">
@@ -58,9 +37,9 @@ export default function Header() {
         <button
           ref={loginButtonRef}
           className="login-button"
-          onClick={handleOpenRegisterModal}
+          onClick={handleOpenAuthModal}
           aria-haspopup="dialog"
-          aria-expanded={isRegisterModalOpen}
+          aria-expanded={isAuthModalOpen}
           aria-label="Se connecter ou s'inscrire"
         >
           Se connecter / S’inscrire
@@ -69,16 +48,10 @@ export default function Header() {
 
       {/* Modale d'inscription */}
       <Modals
-        isOpen={isRegisterModalOpen}
-        onClose={handleCloseRegisterModal}
+        isOpen={isAuthModalOpen}
+        onClose={handleCloseAuthModal}
       >
-        <RegisterModal onSubmit={handleSubmitRegister} feedback={feedback} onSuccess={() => {
-          setTimeout(() => {
-            handleCloseRegisterModal()
-            setFeedback(null)
-          }, 2000) // Fermer après 2 secondes pour laisser le temps de voir le feedback
-        }}
-        />
+        <AuthModal />
       </Modals>
 
     </header>

@@ -1,0 +1,20 @@
+@use "../../../assets/styles/variables" as *;
+
+nav {
+    display: flex;
+    flex-direction: column;
+
+    div {
+        flex-grow: 1;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    nav {
+        flex-direction: row;
+
+        div {
+            text-align: center;
+        }
+    }
+}
