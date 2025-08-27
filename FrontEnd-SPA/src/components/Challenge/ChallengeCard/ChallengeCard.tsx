@@ -11,7 +11,7 @@ interface ChallengeCardProps {
 
 export default function ChallengeCard({ challenge , user } : ChallengeCardProps) {
     return (
-        <a href="#" className="challenge-card">
+        <a href={`/challenge/:${challenge.id_challenge}`} className="challenge-card">
             <div
                 className="challenge-card__background"
                 style={{ backgroundImage: `url(${backgroundImage})` }}
