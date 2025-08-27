@@ -51,7 +51,7 @@ export default function Header() {
         isOpen={isAuthModalOpen}
         onClose={handleCloseAuthModal}
       >
-        <AuthModal />
+        <AuthModal onFinish={handleCloseAuthModal} />
       </Modals>
 
     </header>

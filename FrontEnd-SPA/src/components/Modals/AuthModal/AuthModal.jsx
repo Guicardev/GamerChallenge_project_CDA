@@ -6,7 +6,7 @@ import { registerUser } from "../../../api/auth"
 
 import LoginModal from "../LoginModal/LoginModal"
 
-export default function AuthModal() {
+export default function AuthModal({ onFinish }) {
 
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
     const openLoginModal = (event) => {
@@ -31,8 +31,6 @@ export default function AuthModal() {
             const result = await registerUser(data)
             console.log("Utilisateur inscrit :", result)
             setFeedback("Inscription réussie !")
-            // Ne pas fermer la modale immédiatement pour laisser le temps de voir le feedback
-            return "Inscription réussie !" // Retourner le message de feedback 
         }
         catch (err) {
             console.error("Erreur inscription :", err)
@@ -46,7 +44,7 @@ export default function AuthModal() {
 
     if (isLoginModalOpen) {
         modalContent = (
-            <LoginModal />
+            <LoginModal onLoginSuccessful={onFinish} />
         )
     }
     else if (isRegisterModalOpen) {

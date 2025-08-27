@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { loginUser } from "../../../api/auth"
 
-export default function LoginModal() {
+export default function LoginModal({ onLoginSuccessful }) {
     
     const [mail, setMail] = useState('')
     const [password, setPassword] = useState('')
@@ -10,6 +10,8 @@ export default function LoginModal() {
         event.preventDefault()
 
         loginUser({mail, password })
+
+        onLoginSuccessful()
     }
 
     return (
