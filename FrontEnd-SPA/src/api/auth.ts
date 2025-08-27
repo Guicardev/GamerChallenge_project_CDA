@@ -14,7 +14,7 @@ export const registerUser = async (data: RegisterData) => {
   try {
     console.log(data)
 
-    const response = await api.post("/register", data, {
+    const response = await api.post("/api/register", data, {
       headers: {
         "Content-Type": "application/json",
       },
