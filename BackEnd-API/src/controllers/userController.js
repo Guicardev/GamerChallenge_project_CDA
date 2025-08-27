@@ -8,9 +8,10 @@ import {
 import argon2 from "argon2";
 import { loginSchema, userSchema } from "../schemas/userSchema.js";
 
-import { Sequelize } from "sequelize";
 import { Op } from "sequelize";
 import jwt from "jsonwebtoken";
+import sanitizeHtml from "sanitize-html";
+import { client } from "../../Sequelize/client.js";
 
 const userController = {
   async register(req, res) {
@@ -46,11 +47,11 @@ const userController = {
     const hashedPassword = await argon2.hash(password);
 
     const newUser = await User.create({
-      pseudo,
-      mail,
+      pseudo: sanitizeHtml(pseudo),
+      mail: sanitizeHtml(mail),
       password: hashedPassword,
       avatar,
-      biography,
+      biography: sanitizeHtml(biography),
       profil_public,
       id_role: 3,
     });
@@ -95,7 +96,7 @@ const userController = {
     res.json({ token });
   },
 
-  async getMyInfo(req, res) {
+  async getMyInfo(req, res, next) {
     const userId = req.params.id;
 
     const user = await User.findByPk(userId, {
@@ -122,7 +123,10 @@ const userController = {
         },
       ],
     });
-    console.log(userId);
+
+    if (!user) {
+      return next();
+    }
 
     return res.json(user);
   },
@@ -154,9 +158,9 @@ const userController = {
     const hashedPassword = await argon2.hash(password);
 
     const updateData = {
-      pseudo,
+      pseudo: sanitizeHtml(pseudo),
       avatar,
-      biography,
+      biography: sanitizeHtml(biography),
       profil_public,
       password: hashedPassword,
     };
@@ -177,48 +181,39 @@ const userController = {
   },
 
   async getBestsUser(req, res) {
-    const leaderboard = await Challenge.findAll({
-      attributes: ["id_challenge", "name", "description"],
-      include: [
-        {
-          model: Participation,
-          as: "proofs",
-          attributes: {
-            include: [
-              [
-                Sequelize.fn(
-                  "COUNT",
-                  Sequelize.col("proofs->voted_by.id_user")
-                ),
-                "voteCount",
-              ],
-            ],
-          },
-          include: [
-            {
-              model: User,
-              as: "submitted_by",
-              attributes: ["id_user", "pseudo"],
-            },
-            {
-              model: User,
-              as: "voted_users",
-              attributes: [],
-              through: { attributes: [] },
-            },
-          ],
-        },
-      ],
-      group: [
-        "Challenge.id_challenge",
-        "proofs.id_participation",
-        "proofs->submitted_by.id_user",
-      ],
-      order: [[Sequelize.literal("voteCount"), "DESC"]],
-    });
+    const leaderboard = await User.findAll();
 
     res.json(leaderboard);
   },
+
+  //   async getBestsUser(req, res) {
+  //     const leaderboard = await Challenge.findAll({
+  //       attributes: ["id_challenge", "name", "description"],
+  //       include: [
+  //         {
+  //           model: Participation,
+  //           as: "proofs",
+  //           required: true,
+  //           attributes: ["id_participation", "score"],
+  //           include: [
+  //             {
+  //               model: User,
+  //               as: "submitted_by",
+  //               attributes: ["id_user", "pseudo"],
+  //             },
+  //           ],
+  //         },
+  //       ],
+  //       group: [
+  //         "Challenge.id_challenge",
+  //         "proofs.id_participation",
+  //         "proofs->submitted_by.id_user",
+  //       ],
+  //       order: [["proofs", "score", "DESC"]],
+  //     });
+
+  //     res.json(leaderboard);
+  //   },
 };
 
 export { userController };

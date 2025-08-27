@@ -15,7 +15,7 @@ userRouter
   .delete(userController.deleteUserInfo);
 
 //Route Leaderboard
-userRouter.get("/leaderboard", userController.getBestsUser);
+userRouter.route("/leaderboard").get(userController.getBestsUser);
 
 // Route de creation de compte
 // userRouter.post("/register", userController.createUser);
