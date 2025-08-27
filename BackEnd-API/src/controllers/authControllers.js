@@ -31,8 +31,8 @@ const authController = {
 
       if (existingUser.mail === mail) {
         message = "Cet utilisateur existe déjà.";
-      } else if (existingUser.pseudo === pseudo) {
-        message = "Ce pseudo est déjà utilisé.";
+      } else if (existingUser.mail === mail) {
+        message = "Cet utilisateur existe déjà.";
       }
 
       return res.status(409).json({ error: message });
@@ -63,26 +63,22 @@ const authController = {
       });
     }
 
-    const { pseudo, password } = value;
+    const { mail, password } = value;
 
-    const user = await User.findOne({ where: { pseudo } });
+    const user = await User.findOne({ where: { mail } });
 
     if (!user) {
-      return res
-        .status(401)
-        .json({ error: "Pseudo ou mot de passe incorrect" });
+      return res.status(401).json({ error: "Information incorrect" });
     }
 
     const validPassword = await argon2.verify(user.password, password);
 
     if (!validPassword) {
-      return res
-        .status(401)
-        .json({ error: "Pseudo ou mot de passe incorrect" });
+      return res.status(401).json({ error: "Information incorrect" });
     }
 
     const token = jwt.sign(
-      { id: user.id_user, pseudo: user.pseudo, role: user.id_role },
+      { id: user.id_user, mail: user.mail, role: user.id_role },
       process.env.JWT_SECRET,
       { expiresIn: "2h" }
     );
