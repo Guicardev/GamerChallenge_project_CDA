@@ -15,8 +15,8 @@ RUN mkdir -p /var/www/html/public \
 COPY default.conf /etc/nginx/conf.d/default.conf
 
 # Copier les fichiers de ton SPA
-# COPY ./web-content /var/www/html/public pour le dist ceci
-COPY ../../FrontEnd-SPA/dist /var/www/html/public
+COPY ./web-content /var/www/html/public
+# COPY ../../FrontEnd-SPA/dist /var/www/html/public
 
 # Exposer les ports HTTP/HTTPS
 EXPOSE 80 443
