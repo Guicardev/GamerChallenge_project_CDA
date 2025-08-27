@@ -1,5 +1,6 @@
 import { Model, DataTypes } from "sequelize";
 import { client } from "../client.js";
+import { challengeSchemas } from "../../src/schemas/challengeSchema.js";
 
 class Challenge extends Model {}
 
@@ -40,7 +41,7 @@ Challenge.init(
   {
     sequelize: client,
     tableName: "challenge",
-    hooks: {
+    /*     hooks: {
       beforeValidate: (challenge) => {
         // Vérifie seulement si c'est une création ou une modif classique
         if (
@@ -55,6 +56,7 @@ Challenge.init(
         }
       },
     },
+  } */
   }
 );
 
