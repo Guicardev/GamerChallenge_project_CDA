@@ -183,7 +183,7 @@ const userController = {
   async getBestsUser(req, res) {
     const leaderboard = await Participation.findAll({
       attributes: [
-        [col("Participation.id_user"), "id_user"],
+        "id_user",
         [fn("SUM", col("score")), "total_score"],
         [fn("COUNT", col("id_challenge")), "challenge_count"],
       ],
