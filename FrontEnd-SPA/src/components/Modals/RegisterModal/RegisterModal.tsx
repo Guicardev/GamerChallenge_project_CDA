@@ -13,9 +13,10 @@ interface FormData {
 type RegisterModalProps = {
     onSubmit: (data: FormData) => void;
     feedback?: string | null;
+    onSuccess?: () => void ;
 };
 
-export default function RegisterModal({ onSubmit }: RegisterModalProps) {
+export default function RegisterModal({ onSubmit , feedback }: RegisterModalProps) {
 
     //Definition des fonction de State React pour les données du formulaire 
     const [formData, setFormData] = useState<FormData>({

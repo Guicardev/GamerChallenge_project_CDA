@@ -20,27 +20,29 @@ export default function Header() {
 
   const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
   const loginButtonRef = useRef<HTMLButtonElement>(null);
-  const handleOpenRegisterModal = () => setIsRegisterModalOpen(true);
+  const handleOpenRegisterModal = () => {
+    setIsRegisterModalOpen(true);
+    setFeedback(null); // Réinitialiser le feedback à l'ouverture
+  };
   const handleCloseRegisterModal = () => setIsRegisterModalOpen(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const handleSubmitRegister = async (data: FormData) => {
     console.log("Données du formulaire :", data);
 
       try {
-        const result = registerUser(data);
-        console.log("Utilisateur inscrit :", result);
-
-        setFeedback("Inscription réussie !");
-        handleCloseRegisterModal();
-        setFeedback(null); // ça ferme le message
+        const result = registerUser(data); 
+      console.log("Utilisateur inscrit :", result);
+      setFeedback("Inscription réussie !");
+      // Ne pas fermer la modale immédiatement pour laisser le temps de voir le feedback
+      return "Inscription réussie !"; // Retourner le message de feedback 
       }  
      catch (err) {
-       console.error("Erreur inscription :", err);
-       setFeedback ("Erreur dans l'inscription.")
+      console.error("Erreur inscription :", err);
+       const errorMessage = "Erreur dans l'inscription.";
+      setFeedback(errorMessage);
+      throw err; // Rejeter l'erreur pour que RegisterModal puisse aussi la gérer
       }
 
-
-    handleCloseRegisterModal();
   };
   
   return (
@@ -69,7 +71,13 @@ export default function Header() {
         isOpen={isRegisterModalOpen}
         onClose={handleCloseRegisterModal}
         >
-        <RegisterModal onSubmit={handleSubmitRegister} feedback={feedback} />
+        <RegisterModal onSubmit={handleSubmitRegister} feedback={feedback} onSuccess={() => {
+            setTimeout(() => {
+              handleCloseRegisterModal();
+              setFeedback(null);
+            }, 2000); // Fermer après 2 secondes pour laisser le temps de voir le feedback
+          }}
+        />
       </Modals>
 
     </header>
