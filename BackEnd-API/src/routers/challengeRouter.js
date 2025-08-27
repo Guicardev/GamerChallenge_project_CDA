@@ -2,6 +2,7 @@ import { Router } from "express";
 import { challengeController } from "../controllers/challengeControllers.js";
 import { validatePositiveInt } from "../middlewares/validate/validateInt.js";
 import { challengeLimiter } from "../middlewares/rateLimiting/rateLimiting.js";
+import { authenticateToken } from "../middlewares/authentication/authenticateToken.js";
 
 const challengeRouter = Router();
 
@@ -12,7 +13,7 @@ challengeRouter.use(challengeLimiter);
 challengeRouter
   .route("/")
   .get(challengeController.getAllChallenges)
-  .post(challengeController.createChallenge);
+  .post(authenticateToken, challengeController.createChallenge);
 
 // Routes pour les challenges spécifique > par ID
 challengeRouter

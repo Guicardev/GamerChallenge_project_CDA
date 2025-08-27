@@ -28,7 +28,8 @@ INSERT INTO status (name, color) VALUES
 ('En cours','#ffa500'),
 ('Supprimé','#FF0000'),
 ('Demande de suppression', '#FFA500'),
-('Demande rejetée', '#FFD700');
+('Demande rejetée', '#FFD700'),
+('Demande en attente', '#FF00FF');
 
 -- Games
 INSERT INTO games (name, description, release_date, background_image) VALUES

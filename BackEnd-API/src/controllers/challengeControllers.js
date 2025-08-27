@@ -80,8 +80,7 @@ const challengeController = {
       rules_games,
       date_open,
       date_finish,
-      id_games,
-      id_status,
+      // id_games,
     } = value;
 
     const newChallenge = await Challenge.create({
@@ -91,8 +90,8 @@ const challengeController = {
       date_open,
       date_finish,
       id_user: req.user.id, // vient simuler le user middleware
-      id_games,
-      id_status,
+      //id_games,
+      id_status: 7,
     });
 
     return res.status(201).json(newChallenge);

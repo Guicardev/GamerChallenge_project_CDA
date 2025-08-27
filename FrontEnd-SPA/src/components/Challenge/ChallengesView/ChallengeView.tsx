@@ -1,5 +1,7 @@
 import "./ChallengeView.scss";
 import ChallengeCard from "../ChallengeCard/ChallengeCard"
+import { Link } from "react-router"
+import { useAuth } from "../../../context/UserContext"
 import type { Challenge , User } from "../../../utils/@types/@types";
 
 
@@ -99,12 +101,21 @@ interface ChallengeViewProps {
   viewMode?: "homepage" | "challenges-page";
 }
 export default function ChallengeView({ challengesData, limit , title , viewMode }: ChallengeViewProps ) {
+
     const visibleChallenges = limit? challengesData.slice(0,limit) : challengesData;
+
+    const { user } = useAuth()
+
     return (
         <div className={`challenge-wrapper ${viewMode}`}  >
 
             <h2 className="section-title">{title || "Défis"}</h2>
-            <li className="challenge-grid">
+
+            {user && (
+                <Link to="/challenge/new">Créer un challenge</Link>
+            )}
+
+            <div className="challenge-grid">
             {visibleChallenges.map((challenge) => {
                 const user: User = challenge.created_by
                 return (
@@ -115,7 +126,7 @@ export default function ChallengeView({ challengesData, limit , title , viewMode
                     />
                 );
             })}
-            </li>
+            </div>
             <a href="/challenge" className="btnVoirPlus">Voir plus</a>
         </div>
     )
