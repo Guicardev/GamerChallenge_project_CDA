@@ -36,9 +36,11 @@ export const loginUser = async ({ mail, password }: LoginData) => {
 
   const jwt = response.data.token
 
+  localStorage.setItem('token', jwt)
   api.defaults.headers.common["Authorization"] = `Bearer ${jwt}`
 }
 
 export const logoutUser = async () => {
+  localStorage.removeItem('token')
   api.defaults.headers.common["Authorization"] = ''
 }

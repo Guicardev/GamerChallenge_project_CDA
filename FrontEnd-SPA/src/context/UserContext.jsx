@@ -1,7 +1,6 @@
 // src/contexts/AuthContext.tsx
 import { createContext, useContext, useState } from "react";
 
-
 // Créer le contexte avec une valeur par défaut
 const AuthContext = createContext(undefined);
 
@@ -14,15 +13,21 @@ export const useAuth = () => {
   return context;
 };
 
+// on tente de récupérer les infos du user depuis le local storage
+const userData = localStorage.getItem('user')
+
 // Fournisseur du contexte
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+
+  const [user, setUser] = useState(userData ? JSON.parse(userData) : null);
 
   const login = (userData) => {
+    localStorage.setItem('user', JSON.stringify(userData))
     setUser(userData);
   };
 
   const logout = () => {
+    localStorage.removeItem('user')
     setUser(null);
   };
 

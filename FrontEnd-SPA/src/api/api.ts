@@ -7,4 +7,9 @@ const api = axios.create({
   }
 })
 
+const jwt = localStorage.getItem('token')
+if (jwt) {
+  api.defaults.headers.common["Authorization"] = `Bearer ${jwt}`
+}
+
 export default api 
