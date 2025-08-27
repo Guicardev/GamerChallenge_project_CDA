@@ -4,6 +4,8 @@ import "./AuthModal.scss"
 import RegisterModal from "../RegisterModal/RegisterModal"
 import { registerUser } from "../../../api/auth"
 
+import LoginModal from "../LoginModal/LoginModal"
+
 export default function AuthModal() {
 
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
@@ -43,8 +45,9 @@ export default function AuthModal() {
     let modalContent = null
 
     if (isLoginModalOpen) {
-        // TODO: mettre la modal de login dans modalContent
-        modalContent = (<h3>Let's login!</h3>)
+        modalContent = (
+            <LoginModal />
+        )
     }
     else if (isRegisterModalOpen) {
         modalContent = (
