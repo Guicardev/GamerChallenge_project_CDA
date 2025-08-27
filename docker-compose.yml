@@ -32,7 +32,7 @@ services:
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
     #ports:
     #  - "5173:5173"
-    # Vu qu'on est en mode dev, on va utiliser un volume
+    # Vu qu'on est en mode dev, on va utiliser un volume, à supprimer en prod le volume front
     volumes:
       - ./FrontEnd-SPA:/app
       # Partie optionnelle (ci-dessous)
