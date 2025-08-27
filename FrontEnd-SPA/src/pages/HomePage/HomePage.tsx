@@ -23,7 +23,7 @@ function HomePage() {
     }
     //fonction d'appel pour les user
     const fetcHLeaderboard = async () => {
-      const response = await api.get('/leaderboard')
+      const response = await api.get('/api/leaderboard')
       console.log(response);
       
       setLeaderboard(response.data)

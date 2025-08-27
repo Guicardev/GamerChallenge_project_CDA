@@ -1,6 +1,6 @@
-import LeaderboardListItem from "./LeaderboardListItem/LeaderboardListItem copy";
+import LeaderboardListItem from "./LeaderboardListItem/LeaderboardListItem copy"
 import "./Leaderboard.scss"
-import type { User } from "../../utils/@types/@types";
+import type { User } from "../../utils/@types/@types"
 
 // interface User {
 //   id: number;
@@ -22,11 +22,11 @@ import type { User } from "../../utils/@types/@types";
 //   { id: 12, pseudo: "OldMaster", score: 1800 }, 
 // ];
 interface leaderBoardProps {
-    leaderboard :User[],
+    leaderboard: User[],
 }
 
-export default function Leaderboard({leaderboard }: leaderBoardProps) {
-    
+export default function Leaderboard({ leaderboard }: leaderBoardProps) {
+
     const visibleUser = leaderboard.slice(0, 10)
     return (
         <section className="leaderboard">
@@ -34,14 +34,14 @@ export default function Leaderboard({leaderboard }: leaderBoardProps) {
             <ul className="leaderboard-list">
 
 
-                {visibleUser.map((user:User) => {
+                {visibleUser.map((user: User) => {
                     return (
                         <LeaderboardListItem
-                            key={user.id}
+                            key={user.id_user}
                             user={user}
-                            ranking={user.id}
+                            ranking={user.id_user}
                         />
-                    );
+                    )
                 })}
             </ul>
         </section>

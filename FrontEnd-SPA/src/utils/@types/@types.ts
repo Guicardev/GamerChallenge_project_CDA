@@ -48,7 +48,7 @@ export interface Challenge {
  */
 export interface User {
   /** Identifiant unique de l'utilisateur */
-  id: number;
+  id_user: number;
 
   /** Pseudo de l'utilisateur */
   pseudo: string;
