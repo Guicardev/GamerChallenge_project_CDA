@@ -4,25 +4,27 @@ import "./RegisterModal.scss";
 
 interface FormData {
     pseudo: string,
-    email: string,
+    mail: string,
     password: string,
     avatar: File | null,
-    public: boolean
+    profil_public: boolean 
 };
 
 type RegisterModalProps = {
     onSubmit: (data: FormData) => void;
+    feedback?: string | null;
+    onSuccess?: () => void ;
 };
 
-export default function RegisterModal({ onSubmit }: RegisterModalProps) {
+export default function RegisterModal({ onSubmit , feedback }: RegisterModalProps) {
 
     //Definition des fonction de State React pour les données du formulaire 
     const [formData, setFormData] = useState<FormData>({
         pseudo: '',
-        email: '',
+        mail: '',
         password: '',
         avatar: null,
-        public: false,
+        profil_public: false,
     });
     // Fonction de gestion d'upload de fichier Avatar 
     const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -61,8 +63,8 @@ export default function RegisterModal({ onSubmit }: RegisterModalProps) {
                 Email :
                 <input
                     type="email"
-                    name="email"
-                    value={formData.email}
+                    name="mail"
+                    value={formData.mail}
                     onChange={handleChange}
                     required
                 />
@@ -89,11 +91,19 @@ export default function RegisterModal({ onSubmit }: RegisterModalProps) {
                 Profil public :
                 <input
                     type="checkbox"
-                    name="public"
-                    checked={formData.public}
+                    name="profil_public"
+                    checked={formData.profil_public}
                     onChange={handleChange}
                 />
             </label>
+
+        {feedback && (
+
+            <p className={`feedback ${feedback.includes("Erreur") ? "error" : "success"}`}>
+          {feedback}
+         </p>
+        )}
+
             <button type="submit">S'inscrire</button>
         </form>
     )

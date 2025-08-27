@@ -3,7 +3,7 @@ import { userController } from "../controllers/userController.js";
 
 const userRouter = Router();
 
-userRouter.route("/register").post(userController.register);
+userRouter.post("/register",userController.register);
 
 //Routes standard User
 userRouter
