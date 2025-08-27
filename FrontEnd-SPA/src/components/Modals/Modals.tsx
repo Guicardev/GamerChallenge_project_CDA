@@ -2,13 +2,12 @@ import "./Modals.scss";
 import React, { useEffect, useRef } from "react";
 
 interface FormData {
-  pseudo: string;
-  email: string;
-  password: string;
-  avatar: File | null;
-  public: boolean;
-}
-
+    pseudo: string,
+    mail: string,
+    password: string,
+    avatar: File | null,
+    profil_public: boolean 
+};
 type ModalProps = {
   isOpen: boolean;
   onClose: () => void;

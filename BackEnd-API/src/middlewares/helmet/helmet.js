@@ -33,7 +33,7 @@ const helmetMiddleware = (app) => {
             "data:",
             "https://images.unsplash.com",
             "https://cdn.jsdelivr.net",
-            "https://i.ytimg.com",   // miniatures YouTube
+            "https://i.ytimg.com", // miniatures YouTube
             "https://media.rawg.io", // jaquettes RAWG
           ],
 

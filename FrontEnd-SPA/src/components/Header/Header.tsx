@@ -1,37 +1,31 @@
 
-import Navbar from "../NavBar/Navbar";
-import "./Header.scss";
-import logo from "../../assets/icons/logo.jpg";
-import { useState, useRef } from "react";
-import Modals from "../Modals/Modals";
-import RegisterModal from "../Modals/RegisterModal/RegisterModal";
+import Navbar from "../NavBar/Navbar"
+import "./Header.scss"
+import logo from "../../assets/icons/logo.jpg"
+import { useState, useRef } from "react"
+import Modals from "../Modals/Modals"
+import AuthModal from "../Modals/AuthModal/AuthModal"
+import { useAuth } from "../../context/UserContext"
 
 interface FormData {
-  pseudo: string;
-  email: string;
-  password: string;
-  avatar: File | null;
-  public: boolean;
-}
-
+  pseudo: string,
+  mail: string,
+  password: string,
+  avatar: File | null,
+  profil_public: boolean
+};
 
 
 export default function Header() {
 
-  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
-  const loginButtonRef = useRef<HTMLButtonElement>(null);
-  const handleOpenRegisterModal = () => setIsRegisterModalOpen(true);
-  const handleCloseRegisterModal = () => setIsRegisterModalOpen(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
+  const loginButtonRef = useRef<HTMLButtonElement>(null)
+  const handleOpenAuthModal = () => {
+    setIsAuthModalOpen(true)
+  }
+  const { user } = useAuth()
+  const handleCloseAuthModal = () => setIsAuthModalOpen(false)
 
-  const handleSubmitRegister = (data: FormData) => {
-    console.log("Données du formulaire :", data);
-
-    
-    //?  envoi des données au backend
-
-
-    handleCloseRegisterModal();
-  };
   return (
     <header className="header">
       <div className="header__logo">
@@ -41,29 +35,37 @@ export default function Header() {
       </div>
       <Navbar />
       <div className="header__auth">
-        <button
-          ref={loginButtonRef}
-          className="login-button"
-          onClick={handleOpenRegisterModal}
-          aria-haspopup="dialog"
-          aria-expanded={isRegisterModalOpen}
-          aria-label="Se connecter ou s'inscrire"
-        >
-          Se connecter / S’inscrire
-        </button>
+        {user
+          ? (
+            <span>
+              Bonjour {user.pseudo}
+            </span>
+          )
+          : (
+            <button
+              ref={loginButtonRef}
+              className="login-button"
+              onClick={handleOpenAuthModal}
+              aria-haspopup="dialog"
+              aria-expanded={isAuthModalOpen}
+              aria-label="Se connecter ou s'inscrire"
+            >
+              Se connecter / S’inscrire
+            </button>
+          )
+        }
       </div>
 
       {/* Modale d'inscription */}
       <Modals
-        isOpen={isRegisterModalOpen}
-        onClose={handleCloseRegisterModal}
-        
+        isOpen={isAuthModalOpen}
+        onClose={handleCloseAuthModal}
       >
-        <RegisterModal onSubmit={handleSubmitRegister} />
+        <AuthModal onFinish={handleCloseAuthModal} />
       </Modals>
 
     </header>
-  );
+  )
 }
 
 

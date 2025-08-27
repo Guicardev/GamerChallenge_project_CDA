@@ -5,20 +5,21 @@ import Footer from "./components/Footer/Footer.tsx";
 import { Route, Routes } from "react-router-dom";
 import ChallengesPage from "./pages/ChallengesPage/ChallengePage.tsx";
 import ChallengeDetailPage from "./pages/ChallengeDetailPage/ChallengeDetailPage.tsx";
+import { AuthProvider } from "./context/UserContext";
 
 
 function App() {
   return (
     <>
-      <Header />
-
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/challenge" element= {<ChallengesPage/>}/>
-        <Route path="/challenge/:id" element= {<ChallengeDetailPage/>}/>
-      </Routes>
-
-      <Footer />
+      <AuthProvider>
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/challenge" element= {<ChallengesPage/>}/>
+          <Route path="/challenge/:id" element= {<ChallengeDetailPage/>}/>
+        </Routes>
+        <Footer />
+      </AuthProvider>
     </>
   );
 }
