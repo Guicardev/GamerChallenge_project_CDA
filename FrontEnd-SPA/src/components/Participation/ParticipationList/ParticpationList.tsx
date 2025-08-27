@@ -4,9 +4,8 @@ import type { Participation } from "../../../utils/@types/@types";
 import api from "../../../utils/api";
 
 interface ParticipationListProps{
-    challengeId : number
+    challengeId : string
 }
-
 
 
 export default function ParticipationList({ challengeId }: ParticipationListProps) {
