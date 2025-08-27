@@ -1,5 +1,4 @@
-
-import api from "./axios"
+import api from "./api"
 
 interface RegisterData {
   pseudo: string,
@@ -9,16 +8,18 @@ interface RegisterData {
   profil_public: boolean
 };
 
+interface LoginData {
+  
+  mail: string,
+  password: string,
+}
+
 export const registerUser = async (data: RegisterData) => {
 
   try {
     console.log(data)
 
-    const response = await api.post("/register", data, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
+    const response = await api.post("/api/register", data)
 
     return response
 
@@ -28,7 +29,16 @@ export const registerUser = async (data: RegisterData) => {
     throw error
   }
 
+}
 
+export const loginUser = async ({ mail, password }: LoginData) => {
+  const response = await api.post('/api/login', { mail, password })
 
+  const jwt = response.data.token
 
+  api.defaults.headers.common["Authorization"] = `Bearer ${jwt}`
+}
+
+export const logoutUser = async () => {
+  api.defaults.headers.common["Authorization"] = ''
 }
