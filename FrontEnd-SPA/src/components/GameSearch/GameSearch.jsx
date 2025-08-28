@@ -2,7 +2,7 @@ import { useState } from "react"
 
 import { searchGames } from "../../api/game"
 
-export default function GameSearch() {
+export default function GameSearch({ selectGame }) {
 
     const [results, setResults] = useState([])
 
@@ -25,7 +25,7 @@ export default function GameSearch() {
             </label>
             <ul>
                 {results.map(result => (
-                    <li>
+                    <li key={result.id} onClick={() => { selectGame(result.id) }}>
                         {result.name}
                     </li>
                 ))}

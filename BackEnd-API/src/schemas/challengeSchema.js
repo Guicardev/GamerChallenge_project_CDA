@@ -32,11 +32,7 @@ const challengeSchemas = Joi.object({
     "any.required": "La date de fin est obligatoire",
   }),
 
-  // id_games: Joi.number().integer().required().messages({
-  //   "number.base": "L'identifiant du jeu doit être un nombre",
-  //   "number.integer": "L'identifiant du jeu doit être un entier",
-  //   "any.required": "L'identifiant du jeu est obligatoire",
-  // }),
+  game: Joi.number()
 
 });
 

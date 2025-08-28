@@ -12,8 +12,16 @@ export default function CreateChallengePage() {
         description: '',
         rules_games: '',
         date_open: '',
-        date_finish: ''
+        date_finish: '',
+        game: ''
     })
+
+    const updateSelectedGame = (gameId) => {
+        setChallengeData({
+            ...challengeData,
+            game: gameId
+        })
+    }
 
     const handleSubmit = (event) => {
         event.preventDefault()
@@ -80,7 +88,7 @@ export default function CreateChallengePage() {
                         <span>
                             Jeu du challenge :
                         </span>
-                        <GameSearch />
+                        <GameSearch selectGame={updateSelectedGame} />
                     </div>
 
                     <button className="validation-button" type="submit">
