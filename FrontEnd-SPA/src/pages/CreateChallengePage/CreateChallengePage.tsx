@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { createChallenge } from "../../api/challenge"
 
+import "./CreateChallengePage.scss"
+
 export default function CreateChallengePage() {
 
     const [challengeData, setChallengeData] = useState({
@@ -20,39 +22,52 @@ export default function CreateChallengePage() {
 
     return (
         <>
-            <h1>Créer un challenge</h1>
-            <form onSubmit={handleSubmit}>
-                <label>
-                    Titre du challenge :
+            <div className="challengecreationpage-container">
+
+            
+            <h1 className="page-title">Créer un challenge</h1>
+            <form className="challenge-content" onSubmit={handleSubmit}>
+                <label className="form-item">
+                    <p>
+                        Titre du challenge :
+                    </p>
                     <input type="text"
                         value={challengeData.name}
                         onInput={(event) => { setChallengeData({...challengeData, name: event.target.value}) }}
                     />
                 </label>
-                <label >
-                    Description :
+                <label className="form-item">
+                    <p>
+                        Description :
+                    </p>
                     <textarea
                         value={challengeData.description}
                         onInput={(event) => { setChallengeData({...challengeData, description: event.target.value}) }}
                     ></textarea> 
                 </label>
-                <label>
-                    Règles du challenge :
+                <label className="form-item">
+                    <p>
+                        Règles du challenge :
+                    </p>
                     <textarea 
                         value={challengeData.rules_games}
                         onInput={(event) => { setChallengeData({...challengeData, rules_games: event.target.value}) }}
                     ></textarea>
                 </label>
-                <label>
-                    date de debut :
+                <label className="form-item">
+                    <p>
+                        Date de debut :
+                    </p>
                     <input
                         type="date"
                         value={challengeData.date_open}
                         onInput={(event) => { setChallengeData({...challengeData, date_open: event.target.value}) }}
                     />
                 </label>
-                <label>
-                    Date de fin :
+                <label className="form-item">
+                    <p>
+                        Date de fin :
+                    </p>
                     <input
                         type="date"
                         value={challengeData.date_finish}
@@ -60,10 +75,11 @@ export default function CreateChallengePage() {
                     />
                 </label>
 
-                <button type="submit">
+                <button className= "validation-button"type="submit">
                     Let's go!
                 </button>
             </form>
+            </div>
         </>
     )
 }

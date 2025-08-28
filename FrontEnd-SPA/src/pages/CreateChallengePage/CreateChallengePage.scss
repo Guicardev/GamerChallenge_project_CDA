@@ -1,0 +1,52 @@
+@use "../../assets/styles/variables" as*;
+
+
+
+.challengecreationpage-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    height: 100vh;
+
+    .page-title {
+        @include section-title-style($accent-color , $accent-color , $bg-dark);
+        text-align: center;
+        
+        margin :2rem
+    }
+
+    .challenge-content {
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+        width: 90%;
+        height: 80vh;
+        justify-content: space-evenly;
+        align-items: center;
+
+    }
+    .form-item {
+        @include section-title-style($text-color , $text-light, $bg-dark);
+        margin: 0.5rem;
+        align-items: center;
+        width: inherit;
+
+        textarea{
+            width: 40%;
+            height: 10vh;
+        }
+        p {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        input{
+            height: 1.5rem;
+        }
+    }
+}
+
+
+
+
+
