@@ -10,7 +10,7 @@ const router = Router();
 // Branchement des routers
 router.use("/api", authRouter);
 router.use("/api", userRouter);
-//router.use(gamesRouter);
+router.use("/api/game", gamesRouter);
 //router.use(participationRouter);
 router.use("/api/challenge", challengeRouter);
 
