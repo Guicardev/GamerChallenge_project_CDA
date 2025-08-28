@@ -53,8 +53,11 @@ app.use(notFound);
 // Middleware global des erreurs
 app.use(errorHandler);
 
-//Environment
-const port = process.env.PORT; /*|| 3000;*/
-app.listen(port, () => {
-  console.log(`listening at http://localhost:${port}`);
+// Environment
+const internalPort = process.env.PORT_INTERNAL; /*|| 3000;*/
+const proxyPort = process.env.PORT_PROXY; /*||8080;*/
+
+app.listen(internalPort, () => {
+  console.log(`Backend listening locally at http://localhost:${internalPort}`);
+  console.log(`Access it via Nginx proxy at http://localhost:${proxyPort}/api`);
 });

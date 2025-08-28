@@ -22,7 +22,7 @@ services:
     image: adminer:latest
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
     ports:
-      - "8081:8080"
+      - "8082:8080"
     depends_on:
       - database
   frontend:
@@ -31,7 +31,7 @@ services:
       dockerfile: Dockerfile
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
     ports:
-      - "5173:5173"
+      - "5173:5173" # mapper pour le dev en nginx ça sera le dist qui prendra la releve
     # Vu qu'on est en mode dev, on va utiliser un volume, à supprimer en prod le volume front
     volumes:
       - ./FrontEnd-SPA:/app
@@ -43,8 +43,8 @@ services:
       context: ./BackEnd-API
       dockerfile: dockerfile
     # AVEC NGINX, IL N'Y A PLUS BESOIN DE MAPPER LES PORTS
-    #ports:
-    #  - "3000:3000"
+    ports:
+      - "3000:3000"
     #env_file:
     #  - ./Backend-API/.env
     volumes:
@@ -62,10 +62,10 @@ services:
       context: ./BackEnd-API/nginx
       dockerfile: nginx.dockerfile
     ports:
-      - "80:80"
-      # - "8080:80"
-      #- "8443:443"
-      #- "443:443"
+      #- "80:80"
+      - "8080:80"
+        #- "8443:443"
+        #- "443:443"
     depends_on:
       - frontend
       - backend
