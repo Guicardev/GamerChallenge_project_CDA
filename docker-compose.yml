@@ -46,7 +46,7 @@ services:
     #ports:
     #  - "3000:3000"
     #env_file:
-    #  - ./Baclend-API/.env
+    #  - ./Backend-API/.env
     volumes:
       - ./BackEnd-API:/app
       # Partie optionnelle (ci-dessous)
@@ -62,8 +62,9 @@ services:
       context: ./BackEnd-API/nginx
       dockerfile: nginx.dockerfile
     ports:
-      - "8080:80"
-      - "8443:443"
+      - "80:80"
+      # - "8080:80"
+      #- "8443:443"
       #- "443:443"
     depends_on:
       - frontend

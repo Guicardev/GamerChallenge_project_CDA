@@ -19,7 +19,7 @@ COPY ./web-content /var/www/html/public
 # COPY ../../FrontEnd-SPA/dist /var/www/html/public
 
 # Exposer les ports HTTP/HTTPS
-EXPOSE 80 443
+EXPOSE 8080 80 443
 
 # Forcer nginx à utiliser l’utilisateur non root
 # Modifier le USER de NGINX
