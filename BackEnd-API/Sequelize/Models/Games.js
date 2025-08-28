@@ -33,11 +33,11 @@ Games.init(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    /*external_id: {
-      type: DataTypes.TEXT,
-      allowNull: false,
-      unique: true,
-    },*/
+    rawg_id: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+      // unique: true,
+    },
   },
   {
     sequelize: client,

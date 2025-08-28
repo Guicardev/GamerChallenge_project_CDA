@@ -15,6 +15,7 @@ import {
   Participation,
 } from "../../Sequelize/Associations.js";
 import { challengeSchemas } from "../schemas/challengeSchema.js";
+import { getGameDetails } from "../services/rawg.js";
 
 const challengeController = {
   // On vient récupérer tous les challenges
@@ -59,7 +60,7 @@ const challengeController = {
 
   // création d'un challenge
   async createChallenge(req, res) {
-    const { error, value } = challengeSchemas.validate(req.body, {
+    const { error, value: challengeData } = challengeSchemas.validate(req.body, {
       abortEarly: false,
     }); // afin de venir récupérer tous les message d'erreur
 
@@ -74,24 +75,38 @@ const challengeController = {
     // TODO const id_user = req.user.id; // a tester une fois l'authentification faite, j'ai retiré juste pour tester comme nous n'avons pas encore l'authentification
 
     // TODO: gérer l'enregistrement ou la récupération du Game avant la création du Challenge
-    const {
-      name,
-      description,
-      rules_games,
-      date_open,
-      date_finish,
-      // id_games,
-    } = value;
+    console.info(`Recherche du jeu RAWG ${challengeData.game}...`)
+    let game = await Games.findOne({
+      where: {
+        rawg_id: challengeData.game
+      }
+    });
 
+    if (!game) {
+      console.info(`Le jeu RAWG #${challengeData.game} n'a pas été trouvé en BDD`)
+      console.info(`Récupération du jeu RAWG #${challengeData.game} depuis l'API externe`)
+      const gameData = await getGameDetails(challengeData.game);
+
+      console.info(`Enregistrement du jeu RAWG #${challengeData.game} dans la BDD`)
+      game = await Games.create({
+        name: gameData.name,
+        description: gameData.description_raw,
+        release_date: gameData.released, // "1990-07-27" 
+        background_image: gameData.background_image,
+        rawg_id: gameData.id
+      });
+    }
+
+    console.info(`Enregistrement du challenge dans la BDD`)
     const newChallenge = await Challenge.create({
-      name,
-      description,
-      rules_games,
-      date_open,
-      date_finish,
+      name: challengeData.name,
+      description: challengeData.description,
+      rules_games: challengeData.rules_games,
+      date_open: challengeData.date_open,
+      date_finish: challengeData.date_finish,
       id_user: req.user.id, // vient simuler le user middleware
-      //id_games,
       id_status: 7,
+      id_games: game.id_games
     });
 
     return res.status(201).json(newChallenge);

@@ -47,6 +47,7 @@ CREATE TABLE "games" (
     "description" TEXT NOT NULL,
     "release_date" DATE NOT NULL,
     "background_image" VARCHAR(255) NOT NULL,
+    "rawg_id" INT,
 
     CONSTRAINT "ck_games_name_not_empty" CHECK (LENGTH(TRIM("name")) > 0),
     CONSTRAINT "ck_background_image_format" CHECK ("background_image" ~ '^https?://.*\.(jpg|jpeg|png|gif|webp)$')

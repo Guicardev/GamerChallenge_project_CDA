@@ -13,3 +13,12 @@ export const searchGames = async (term) => {
 
     return data.results;
 }
+
+export const getGameDetails = async (rawgId) => {
+    const url = `${baseUrl}/games/${rawgId}?key=${apiKey}`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    return data;
+}

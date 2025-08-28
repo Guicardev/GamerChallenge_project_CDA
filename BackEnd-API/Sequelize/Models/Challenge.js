@@ -36,6 +36,11 @@ Challenge.init(
       type: DataTypes.DATE,
       allowNull: false,
     },
+
+    id_games: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    }
   },
 
   {
