@@ -6,9 +6,13 @@ import { TendancesView } from "../../components/Tendances/Tendances";
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
 import "./HomePage.scss";
-import type { Challenge, User }  from "../../utils/@types/@types";
+import type { Challenge,  }  from "../../utils/@types/@types";
 
-
+interface User {
+   id: number;
+   pseudo: string;
+   score: number; 
+ }
 
 
 function HomePage() {

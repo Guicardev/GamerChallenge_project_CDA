@@ -5,7 +5,7 @@ const gamesRouter = Router();
 
 gamesRouter
     .get('/', gameController.getAllGames)
-//     .get('/:id', gamesController.getOneGame)
+    .get('/:id', gameController.getOneGame)
 //     .patch('/:id', gamesController.editGame)
 //     .delete('/:id', gamesController.deleteGame);
 

@@ -1,3 +1,4 @@
+import { Games } from "../../Sequelize/Associations.js";
 import { searchGames } from "../services/rawg.js";
 
 export const gameController = {
@@ -7,5 +8,13 @@ export const gameController = {
         const apiGames = await searchGames(term);
 
         return res.json(apiGames);
+    },
+
+    async getOneGame(req,res) {
+        const { id } = req.params
+        const response = await Games.findByPk(id)
+        
+        
+        return res.json(response)
     }
 }

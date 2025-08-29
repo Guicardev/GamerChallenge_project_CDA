@@ -50,6 +50,8 @@ export interface User {
   /** Identifiant unique de l'utilisateur */
   id_user: number;
 
+  score:number
+
   /** Pseudo de l'utilisateur */
   pseudo: string;
 
