@@ -63,17 +63,27 @@ services:
       dockerfile: nginx.dockerfile
     ports:
       #- "80:80"
-      - "8080:80"
-        #- "8443:443"
+      - "8080:80" # HTTP
+      - "8443:443" # HTTPS local auto signé
         #- "443:443"
     depends_on:
       - frontend
       - backend
     volumes:
       - ./BackEnd-API/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./FrontEnd-SPA:/var/www/html/public # a commenté un fois le dist fait en front
+      - certbot-www:/var/www/certbot # webroot ACME
+      - letsencrypt:/etcletsencrypt # certificats LE pour la PROD
+      - .Backend-API/nginx/selSigned:/etc/nginx/selfSigned:ro #certif auto-signé pour les test local
       # - ./BackEnd-API/nginx/certs:/etc/nginx/certs:ro
-      #  - ./FrontEnd-SPA/dist:/var/www/html/public:ro
-      - ./FrontEnd-SPA:/var/www/html/public
+      #  - ./FrontEnd-SPA/dist:/var/www/html/public:ro # a remettre une fois le dist fait
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - certbot-www:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
+      # Cela ne sera pas lancé en continu uniquement en ponctuel "run"
 
   # reverseproxy:
   #   image: nginx:latest
@@ -88,3 +98,5 @@ services:
   #     - frontend
 volumes:
   postgres_data:
+  certbot-www:
+  letsencrypt:
